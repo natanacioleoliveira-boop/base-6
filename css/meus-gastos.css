@@ -1355,3 +1355,66 @@
     }
 
 }
+
+
+
+
+/* ========================================
+   CORES DAS CATEGORIAS DE GASTOS
+======================================== */
+
+.cor-alimentacao {
+    background: #d78768;
+}
+
+.cor-moradia {
+    background: #598e7b;
+}
+
+.cor-transporte {
+    background: #729bc5;
+}
+
+.cor-saude {
+    background: #9e86bd;
+}
+
+.cor-educacao {
+    background: #d5c450;
+}
+
+.cor-lazer {
+    background: #cb7fa4;
+}
+
+.cor-dividas {
+    background: #b86666;
+}
+
+.cor-outros {
+    background: #c6a765;
+}
+
+.gastos-legenda .legenda-cor {
+    flex-shrink: 0;
+}
+
+/* RESPONSIVIDADE — CELULARES */
+
+@media (max-width: 480px) {
+
+    .gastos-legenda ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #gastos-grafico-real {
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    .gastos-legenda li {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
