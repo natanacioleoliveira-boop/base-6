@@ -1580,3 +1580,71 @@
     }
 
 }
+
+
+
+/* ========================================
+   BOTÃO — EXCLUIR META
+======================================== */
+
+.metas-historico-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagina-metas .metas-botao-excluir {
+    min-height: 40px;
+    padding: 10px 16px;
+
+    background: #fce7e7;
+    color: #af3434;
+
+    border: 1px solid #edc5c5;
+    border-radius: 11px;
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.pagina-metas .metas-botao-excluir:hover {
+    background: #f5cccc;
+    color: #922727;
+}
+
+.metas-botao-excluir:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVIDADE — CELULARES */
+
+@media (max-width: 760px) {
+
+    .metas-historico-acoes {
+        width: 100%;
+    }
+
+    .metas-historico-acoes button {
+        flex: 1;
+        min-width: 0;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .metas-historico-acoes {
+        flex-direction: column;
+    }
+
+    .metas-historico-acoes button {
+        width: 100%;
+    }
+
+}

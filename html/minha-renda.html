@@ -2,248 +2,134 @@
 <html lang="pt-BR">
 
 <head>
-    <!-- ========================================
-         1. CONFIGURAÇÕES INICIAIS
-    ======================================== -->
-
+    <!-- CONFIGURAÇÕES INICIAIS -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/responsive.css">
-
     <meta name="description" content="Organize seus recebimentos na Base 6.">
-
     <title>Minha Renda | Base 6</title>
 
-    <!-- ========== FONTES ========== -->
-
+    <!-- FONTES -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- ========== ESTILOS ========== -->
-
+    <!-- ESTILOS -->
     <link rel="stylesheet" href="../css/minha-area.css">
-
     <link rel="stylesheet" href="../css/minha-renda.css">
-
     <link rel="stylesheet" href="../css/estados-financeiros.css">
+    <link rel="stylesheet" href="../css/responsive.css">
 
     <style>
-        body {
-            visibility: hidden;
-        }
+        body { visibility: hidden; }
     </style>
 </head>
 
-
 <body class="pagina-renda">
 
-    <!-- ========== ACESSIBILIDADE ========== -->
-
+    <!-- ACESSIBILIDADE -->
     <a href="#conteudo" class="pular-conteudo">
         Pular para o conteúdo principal
     </a>
 
-
-    <!-- ========================================
-         2. CABEÇALHO
-    ======================================== -->
-
+    <!-- CABEÇALHO — BASE 6 -->
     <header class="cabecalho">
-
         <div class="container cabecalho-conteudo">
 
-            <!-- ========== COROA BASE 6 ========== -->
-
+            <!-- COROA -->
             <a href="inicio.html" class="base6-coroa-link" aria-label="Voltar à página inicial da Base 6">
-
                 <svg class="base6-coroa-icone" viewBox="0 0 80 50" fill="none" aria-hidden="true">
-
-                    <path d="M5 37 L13 12 L30 26 L42 5 L55 26 L72 12 L77 37 Z" stroke="currentColor" stroke-width="5"
-                        stroke-linecap="round" stroke-linejoin="round" />
-
-                    <path d="M8 44 L75 44" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                    <path d="M5 37 L13 12 L30 26 L42 5 L55 26 L72 12 L77 37 Z" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 44 L75 44" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
                 </svg>
             </a>
 
-            <!-- ========== MENU SUPERIOR ========== -->
-
+            <!-- MENU SUPERIOR -->
             <nav class="menu-principal" aria-label="Menu principal">
-
                 <a href="inicio.html">Início</a>
                 <a href="aulas.html">Aulas</a>
-
-                <a href="minha-area.html" class="ativo">
-                    Minha Área
-                </a>
-
-                <a href="comunidade.html">
-                    Comunidade
-                </a>
+                <a href="minha-area.html" class="ativo">Minha Área</a>
+                <a href="comunidade.html">Comunidade</a>
             </nav>
 
-            <!-- ========== PERFIL ========== -->
-
-
+            <!-- PERFIL -->
             <div class="perfil-container">
-
-                <button type="button" class="perfil-usuario" id="botao-perfil" aria-expanded="false"
-                    aria-controls="menu-perfil">
+                <button type="button" class="perfil-usuario" id="botao-perfil" aria-expanded="false" aria-controls="menu-perfil">
                     <span class="perfil-icone" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
                         </svg>
                     </span>
-
-                    <span class="perfil-texto">
-                        Meu perfil
-                    </span>
+                    <span class="perfil-texto">Meu perfil</span>
                 </button>
 
                 <div class="menu-perfil" id="menu-perfil" hidden>
-                    <button type="button" id="botao-sair">
-                        Sair da conta
-                    </button>
+                    <button type="button" id="botao-sair">Sair da conta</button>
                 </div>
-
             </div>
 
         </div>
     </header>
 
-
-    <!-- ========================================
-         3. CONTEÚDO PRINCIPAL
-    ======================================== -->
-
+    <!-- CONTEÚDO PRINCIPAL -->
     <main id="conteudo">
-
         <div class="container painel-layout">
 
-            <!-- ========================================
-                 4. MENU LATERAL
-            ======================================== -->
-
+            <!-- MENU LATERAL -->
             <aside class="barra-lateral">
-
                 <nav aria-label="Navegação financeira">
-
-                    <p class="lateral-titulo">
-                        MINHA ÁREA
-                    </p>
+                    <p class="lateral-titulo">MINHA ÁREA</p>
 
                     <ul class="lista-menu">
-
-                        <!-- RESUMO -->
-
                         <li>
-                            <a href="resumo-financeiro.html" class="lateral-link">
-                                Resumo financeiro
-                            </a>
+                            <a href="resumo-financeiro.html" class="lateral-link">Resumo financeiro</a>
                         </li>
-
-                        <!-- RENDA -->
-
                         <li>
-                            <a href="minha-renda.html" class="lateral-link renda-link-ativo" aria-current="page">
-                                Minha renda
-                            </a>
+                            <a href="minha-renda.html" class="lateral-link renda-link-ativo" aria-current="page">Minha renda</a>
                         </li>
-
-                        <!-- GASTOS -->
-
                         <li>
-                            <a href="meus-gastos.html" class="lateral-link">
-                                Meus gastos
-                            </a>
+                            <a href="meus-gastos.html" class="lateral-link">Meus gastos</a>
                         </li>
-
-                        <!-- DIAGNÓSTICO -->
-
                         <li>
-                            <a href="pra-onde-foi-minha-grana.html" class="lateral-link">
-                                Pra onde foi minha grana?
-                            </a>
+                            <a href="pra-onde-foi-minha-grana.html" class="lateral-link">Pra onde foi minha grana?</a>
                         </li>
-
-                        <!-- CONTAS -->
-
                         <li>
-                            <a href="contas-vencimentos.html" class="lateral-link">
-                                Contas e vencimentos
-                            </a>
+                            <a href="contas-vencimentos.html" class="lateral-link">Contas e vencimentos</a>
                         </li>
-
-                        <!-- METAS -->
-
                         <li>
-                            <a href="minhas-metas.html" class="lateral-link">
-                                Minhas metas
-                            </a>
+                            <a href="minhas-metas.html" class="lateral-link">Minhas metas</a>
                         </li>
                     </ul>
                 </nav>
 
-                <!-- ========== MENSAGEM LATERAL ========== -->
-
                 <div class="lateral-mensagem">
                     <span aria-hidden="true">✦</span>
-
-                    <p>
-                        Cada valor recebido faz parte
-                        da sua história.
-                    </p>
+                    <p>Cada valor recebido faz parte da sua história.</p>
                 </div>
             </aside>
 
-
-            <!-- ========================================
-                 5. CONTEÚDO DA RENDA
-            ======================================== -->
-
             <div class="conteudo-area renda-conteudo">
 
-                <!-- ========================================
-                     6. APRESENTAÇÃO
-                ======================================== -->
-
+                <!-- APRESENTAÇÃO -->
                 <section class="renda-apresentacao" aria-labelledby="titulo-minha-renda">
 
                     <nav class="renda-caminho" aria-label="Localização atual">
-
-                        <a href="minha-area.html">
-                            Minha Área
-                        </a>
-
+                        <a href="minha-area.html">Minha Área</a>
                         <span aria-hidden="true">/</span>
-
-                        <span aria-current="page">
-                            Minha Renda
-                        </span>
+                        <span aria-current="page">Minha Renda</span>
                     </nav>
 
                     <header class="renda-apresentacao-topo">
-
                         <div>
-                            <p class="renda-etiqueta">
-                                O DINHEIRO QUE CHEGA ATÉ VOCÊ
-                            </p>
+                            <p class="renda-etiqueta">O DINHEIRO QUE CHEGA ATÉ VOCÊ</p>
 
                             <h1 id="titulo-minha-renda">
-                                De onde vem
-                                <span>minha grana?</span>
+                                De onde vem <span>minha grana?</span>
                             </h1>
 
                             <p class="renda-introducao">
-                                Salário, bico, vendas ou qualquer
-                                outro recebimento. Aqui você
-                                organiza o dinheiro que entra
-                                e entende melhor sua renda.
+                                Salário, bico, vendas ou qualquer outro recebimento.
+                                Aqui você organiza o dinheiro que entra e entende melhor sua renda.
                             </p>
                         </div>
 
@@ -251,309 +137,285 @@
                     </header>
                 </section>
 
-
-                <!-- ========================================
-                     7. VISÃO GERAL DA RENDA
-                ======================================== -->
-
+                <!-- VISÃO GERAL DA RENDA -->
                 <section class="renda-visao" aria-labelledby="titulo-visao">
-
                     <header class="renda-visao-topo">
-
                         <div>
-                            <p class="renda-etiqueta">
-                                VISÃO DO MÊS
-                            </p>
-
-                            <h2 id="titulo-visao">
-                                O que entrou na conta?
-                            </h2>
+                            <p class="renda-etiqueta">VISÃO DO MÊS</p>
+                            <h2 id="titulo-visao">O que entrou na conta?</h2>
                         </div>
 
-                        <span class="renda-mes" id="renda-periodo">
-                            Mês atual
-                        </span>
+                        <span class="renda-mes" id="renda-periodo">Mês atual</span>
                     </header>
 
-                    <!-- ========== INDICADORES ========== -->
-
                     <dl class="renda-valores">
-
-                        <!-- TOTAL RECEBIDO -->
-
                         <div class="renda-total">
                             <dt>Total recebido</dt>
-
-                            <dd id="renda-total-recebido">
-                                R$ —
-                            </dd>
-
-                            <p>
-                                Apenas valores que você
-                                já recebeu.
-                            </p>
+                            <dd id="renda-total-recebido">R$ —</dd>
+                            <p>Apenas valores que você já recebeu.</p>
                         </div>
-
-                        <!-- RENDA FIXA -->
 
                         <div class="renda-valor-menor">
                             <dt>Renda fixa</dt>
-
-                            <dd id="renda-total-fixa">
-                                R$ —
-                            </dd>
-
-                            <p>
-                                Salário e outros
-                                recebimentos regulares.
-                            </p>
+                            <dd id="renda-total-fixa">R$ —</dd>
+                            <p>Salário e outros recebimentos regulares.</p>
                         </div>
-
-                        <!-- RENDA VARIÁVEL -->
 
                         <div class="renda-valor-menor">
                             <dt>Renda extra e variável</dt>
-
-                            <dd id="renda-total-variavel">
-                                R$ —
-                            </dd>
-
-                            <p>
-                                Bicos, serviços, vendas
-                                e entradas ocasionais.
-                            </p>
+                            <dd id="renda-total-variavel">R$ —</dd>
+                            <p>Bicos, serviços, vendas e entradas ocasionais.</p>
                         </div>
                     </dl>
                 </section>
 
-
-                <!-- ========================================
-                     8. DINHEIRO PREVISTO
-                ======================================== -->
-
+                <!-- DINHEIRO PREVISTO -->
                 <section class="renda-prevista" aria-labelledby="titulo-prevista">
-
                     <div>
-                        <p class="renda-etiqueta">
-                            AINDA VAI ENTRAR
-                        </p>
-
-                        <h2 id="titulo-prevista">
-                            Dinheiro que estou esperando
-                        </h2>
+                        <p class="renda-etiqueta">AINDA VAI ENTRAR</p>
+                        <h2 id="titulo-prevista">Dinheiro que estou esperando</h2>
 
                         <p>
-                            Alguns pagamentos podem estar
-                            previstos, mas ainda não chegaram.
-                            Eles ficam separados do dinheiro
-                            que você já recebeu.
+                            Alguns pagamentos podem estar previstos, mas ainda não chegaram.
+                            Eles ficam separados do dinheiro que você já recebeu.
                         </p>
                     </div>
 
                     <div class="renda-prevista-valor">
                         <span>Total previsto</span>
-
-                        <strong id="renda-total-previsto">
-                            R$ —
-                        </strong>
-
-                        <small id="renda-estado-previsto">
-                            Nenhuma previsão cadastrada.
-                        </small>
+                        <strong id="renda-total-previsto">R$ —</strong>
+                        <small id="renda-estado-previsto">Nenhuma previsão cadastrada.</small>
                     </div>
                 </section>
 
-
-                <!-- ========================================
-                     9. REGISTRAR RECEBIMENTOS
-                ======================================== -->
-
+                <!-- REGISTRAR RECEBIMENTOS -->
                 <section class="renda-registros" aria-labelledby="titulo-registros">
 
                     <header class="renda-secao-topo">
-
-                        <p class="renda-etiqueta">
-                            ORGANIZE SUAS ENTRADAS
-                        </p>
-
-                        <h2 id="titulo-registros">
-                            Vamos anotar?
-                        </h2>
-
-                        <p>
-                            Registre o que já recebeu
-                            ou o dinheiro que espera receber.
-                        </p>
+                        <p class="renda-etiqueta">ORGANIZE SUAS ENTRADAS</p>
+                        <h2 id="titulo-registros">Vamos anotar?</h2>
+                        <p>Registre o que já recebeu ou o dinheiro que espera receber.</p>
                     </header>
 
                     <div class="renda-registros-grade">
 
-                        <!-- ========== RENDA RECEBIDA ========== -->
-
+                        <!-- RENDA RECEBIDA -->
                         <details class="renda-registro renda-recebida">
-
                             <summary>
                                 <span class="renda-registro-icone" aria-hidden="true">+</span>
-
                                 Registrar dinheiro recebido
                             </summary>
 
                             <form class="renda-formulario" id="form-renda-recebida">
 
                                 <div class="renda-campo">
-                                    <label for="recebido-descricao">
-                                        De onde veio o dinheiro?
-                                    </label>
-
-                                    <input type="text" id="recebido-descricao" name="descricao" maxlength="100"
-                                        placeholder="Salário, venda, bico..." required>
+                                    <label for="recebido-descricao">De onde veio o dinheiro?</label>
+                                    <input type="text" id="recebido-descricao" name="descricao" maxlength="100" placeholder="Salário, venda, bico..." required>
                                 </div>
 
                                 <div class="renda-campo">
-                                    <label for="recebido-tipo">
-                                        Tipo de renda
-                                    </label>
-
+                                    <label for="recebido-tipo">Tipo de renda</label>
                                     <select id="recebido-tipo" name="tipo" required>
-
-                                        <option value="">
-                                            Selecione
-                                        </option>
-
-                                        <option value="fixa">
-                                            Fixa
-                                        </option>
-
-                                        <option value="variavel">
-                                            Variável ou extra
-                                        </option>
+                                        <option value="">Selecione</option>
+                                        <option value="fixa">Fixa</option>
+                                        <option value="variavel">Variável ou extra</option>
                                     </select>
                                 </div>
 
                                 <div class="renda-campo">
-                                    <label for="recebido-valor">
-                                        Valor recebido (R$)
-                                    </label>
-
-                                    <input type="number" id="recebido-valor" name="valor" min="0.01" step="0.01"
-                                        inputmode="decimal" required>
+                                    <label for="recebido-valor">Valor recebido (R$)</label>
+                                    <input type="number" id="recebido-valor" name="valor" min="0.01" step="0.01" inputmode="decimal" required>
                                 </div>
 
                                 <div class="renda-campo">
-                                    <label for="recebido-data">
-                                        Quando recebeu?
-                                    </label>
-
+                                    <label for="recebido-data">Quando recebeu?</label>
                                     <input type="date" id="recebido-data" name="data" required>
                                 </div>
 
-                                <button type="submit" class="renda-salvar" id="salvar-renda-recebida"
-                                    data-acao="registrar-renda">
+                                <button type="submit" class="renda-salvar" id="salvar-renda-recebida" data-acao="registrar-renda">
                                     Salvar recebimento
                                 </button>
 
-                                <p class="mensagem-formulario" id="mensagem-renda-recebida" role="status"
-                                    aria-live="polite" hidden></p>
+                                <p class="mensagem-formulario" id="mensagem-renda-recebida" role="status" aria-live="polite" hidden></p>
                             </form>
                         </details>
 
-
-                        <!-- ========== RENDA PREVISTA ========== -->
-
+                        <!-- RENDA PREVISTA -->
                         <details class="renda-registro renda-futura">
-
                             <summary>
                                 <span class="renda-registro-icone" aria-hidden="true">+</span>
-
                                 Registrar dinheiro previsto
                             </summary>
 
                             <form class="renda-formulario" id="form-renda-prevista">
 
                                 <div class="renda-campo">
-                                    <label for="previsto-descricao">
-                                        De onde virá o dinheiro?
-                                    </label>
-
-                                    <input type="text" id="previsto-descricao" name="descricao" maxlength="100"
-                                        placeholder="Pagamento, trabalho..." required>
+                                    <label for="previsto-descricao">De onde virá o dinheiro?</label>
+                                    <input type="text" id="previsto-descricao" name="descricao" maxlength="100" placeholder="Pagamento, trabalho..." required>
                                 </div>
 
                                 <div class="renda-campo">
-                                    <label for="previsto-tipo">
-                                        Tipo de renda
-                                    </label>
-
+                                    <label for="previsto-tipo">Tipo de renda</label>
                                     <select id="previsto-tipo" name="tipo" required>
-
-                                        <option value="">
-                                            Selecione
-                                        </option>
-
-                                        <option value="fixa">
-                                            Fixa
-                                        </option>
-
-                                        <option value="variavel">
-                                            Variável ou extra
-                                        </option>
+                                        <option value="">Selecione</option>
+                                        <option value="fixa">Fixa</option>
+                                        <option value="variavel">Variável ou extra</option>
                                     </select>
                                 </div>
 
                                 <div class="renda-campo">
-                                    <label for="previsto-valor">
-                                        Valor esperado (R$)
-                                    </label>
-
-                                    <input type="number" id="previsto-valor" name="valor" min="0.01" step="0.01"
-                                        inputmode="decimal" required>
+                                    <label for="previsto-valor">Valor esperado (R$)</label>
+                                    <input type="number" id="previsto-valor" name="valor" min="0.01" step="0.01" inputmode="decimal" required>
                                 </div>
 
                                 <div class="renda-campo">
-                                    <label for="previsto-data">
-                                        Quando espera receber?
-                                    </label>
-
+                                    <label for="previsto-data">Quando espera receber?</label>
                                     <input type="date" id="previsto-data" name="data_prevista" required>
                                 </div>
 
-                                <button type="submit" class="renda-salvar" id="salvar-renda-prevista"
-                                    data-acao="registrar-previsao">
+                                <button type="submit" class="renda-salvar" id="salvar-renda-prevista" data-acao="registrar-previsao">
                                     Salvar previsão
                                 </button>
 
-                                <p class="mensagem-formulario" id="mensagem-renda-prevista" role="status"
-                                    aria-live="polite" hidden></p>
+                                <p class="mensagem-formulario" id="mensagem-renda-prevista" role="status" aria-live="polite" hidden></p>
                             </form>
                         </details>
                     </div>
                 </section>
 
+                <!-- NOVA FUNCIONALIDADE — SALÁRIO DIVIDIDO -->
+                <section class="b6-plano" aria-labelledby="renda-dividida-titulo" id="renda-dividida">
 
-                <!-- ========================================
-                     10. HISTÓRICO DE RECEBIMENTOS
-                ======================================== -->
+                    <header class="b6-plano-topo">
+                        <p class="b6-plano-etiqueta">ORGANIZE AS DATAS</p>
 
-                <section class="renda-historico" aria-labelledby="titulo-historico">
-
-                    <header class="renda-secao-topo">
-
-                        <p class="renda-etiqueta">
-                            TUDO ORGANIZADO
-                        </p>
-
-                        <h2 id="titulo-historico">
-                            Meus recebimentos
+                        <h2 id="renda-dividida-titulo">
+                            Recebo em dias diferentes
                         </h2>
 
                         <p>
-                            Consulte todas as entradas
-                            de dinheiro por data.
+                            Se você recebe salário e adiantamento em datas diferentes,
+                            organize cada entrada separadamente. Assim, fica mais fácil
+                            saber quais contas cabem antes do próximo pagamento.
                         </p>
                     </header>
 
-                    <div class="renda-tabela-area">
+                    <div class="b6-plano-nota">
+                        <strong>Já é possível registrar cada parte individualmente.</strong>
+                        <p>
+                            Use os formulários acima para registrar o valor de cada parte
+                            na data em que recebeu ou espera receber. Não registre também
+                            o salário inteiro, para não contar o mesmo dinheiro duas vezes.
+                        </p>
+                    </div>
 
+                    <details class="b6-plano-detalhes">
+                        <summary>
+                            Cadastrar duas partes de uma vez
+                            <span class="b6-plano-selo">Em integração</span>
+                        </summary>
+
+                        <form id="form-renda-dividida" class="b6-plano-form" method="post" aria-describedby="renda-dividida-aviso">
+
+                            <!-- INFORMAÇÕES DA RENDA -->
+                            <div class="b6-plano-grade">
+
+                                <div class="b6-plano-campo">
+                                    <label for="renda-dividida-descricao">Nome da renda</label>
+                                    <input id="renda-dividida-descricao" name="descricao" type="text" maxlength="100" placeholder="Ex.: Salário" required>
+                                </div>
+
+                                <div class="b6-plano-campo">
+                                    <label for="renda-dividida-tipo">Tipo de renda</label>
+                                    <select id="renda-dividida-tipo" name="tipo" required>
+                                        <option value="fixa">Fixa</option>
+                                        <option value="variavel">Variável ou extra</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="b6-plano-grade">
+
+                                <!-- PRIMEIRO PAGAMENTO -->
+                                <fieldset class="b6-plano-parcela">
+                                    <legend>Primeiro pagamento</legend>
+
+                                    <div class="b6-plano-campo">
+                                        <label for="renda-dividida-valor-1">Valor (R$)</label>
+                                        <input id="renda-dividida-valor-1" name="valor_1" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 1680,00" required>
+                                    </div>
+
+                                    <div class="b6-plano-campo">
+                                        <label for="renda-dividida-data-1">Data de recebimento</label>
+                                        <input id="renda-dividida-data-1" name="data_1" type="date" required>
+                                    </div>
+
+                                    <div class="b6-plano-campo">
+                                        <label for="renda-dividida-status-1">Situação</label>
+                                        <select id="renda-dividida-status-1" name="status_1" required>
+                                            <option value="previsto">Ainda vou receber</option>
+                                            <option value="recebido">Já recebi</option>
+                                        </select>
+                                    </div>
+                                </fieldset>
+
+                                <!-- SEGUNDO PAGAMENTO -->
+                                <fieldset class="b6-plano-parcela">
+                                    <legend>Segundo pagamento</legend>
+
+                                    <div class="b6-plano-campo">
+                                        <label for="renda-dividida-valor-2">Valor (R$)</label>
+                                        <input id="renda-dividida-valor-2" name="valor_2" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 1120,00" required>
+                                    </div>
+
+                                    <div class="b6-plano-campo">
+                                        <label for="renda-dividida-data-2">Data de recebimento</label>
+                                        <input id="renda-dividida-data-2" name="data_2" type="date" required>
+                                    </div>
+
+                                    <div class="b6-plano-campo">
+                                        <label for="renda-dividida-status-2">Situação</label>
+                                        <select id="renda-dividida-status-2" name="status_2" required>
+                                            <option value="previsto">Ainda vou receber</option>
+                                            <option value="recebido">Já recebi</option>
+                                        </select>
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- TOTAL DOS RECEBIMENTOS -->
+                            <div class="b6-plano-total">
+                                <span>Total das duas entradas</span>
+                                <output id="renda-dividida-total" for="renda-dividida-valor-1 renda-dividida-valor-2">—</output>
+                            </div>
+
+                            <!-- HABILITAR APÓS INTEGRAÇÃO DO JAVASCRIPT -->
+                            <button class="b6-plano-botao" id="renda-dividida-salvar" type="submit" disabled>
+                                Salvar os dois pagamentos
+                            </button>
+
+                            <p class="b6-plano-aviso" id="renda-dividida-aviso" role="status">
+                                O cadastro conjunto ainda aguarda integração.
+                                Por enquanto, use os dois registros individuais acima.
+                            </p>
+                        </form>
+                    </details>
+
+                    <a class="b6-plano-link" href="pra-onde-foi-minha-grana.html#planejamento-periodo">
+                        Entender meu orçamento por período →
+                    </a>
+                </section>
+
+                <!-- HISTÓRICO DE RECEBIMENTOS -->
+                <section class="renda-historico" aria-labelledby="titulo-historico">
+
+                    <header class="renda-secao-topo">
+                        <p class="renda-etiqueta">TUDO ORGANIZADO</p>
+                        <h2 id="titulo-historico">Meus recebimentos</h2>
+                        <p>Consulte todas as entradas de dinheiro por data.</p>
+                    </header>
+
+                    <div class="renda-tabela-area">
                         <table class="renda-tabela">
 
                             <caption class="sr-only">
@@ -571,169 +433,94 @@
                             </thead>
 
                             <tbody id="renda-historico-corpo">
-
-                                <!-- SEM REGISTROS -->
-
                                 <tr id="renda-historico-vazio">
                                     <td colspan="5" class="renda-tabela-vazia">
-
-                                        Você ainda não registrou
-                                        nenhum recebimento.
+                                        Você ainda não registrou nenhum recebimento.
                                     </td>
                                 </tr>
-
-                                <!--
-                                    Os registros reais serão
-                                    inseridos neste tbody.
-                                -->
+                                <!-- Os registros reais serão inseridos aqui. -->
                             </tbody>
                         </table>
                     </div>
                 </section>
 
-
-                <!-- ========================================
-                     11. RECEBIMENTOS PENDENTES
-                ======================================== -->
-
+                <!-- RECEBIMENTOS PENDENTES -->
                 <section class="renda-pendentes" aria-labelledby="titulo-pendentes">
 
                     <div>
-                        <p class="renda-etiqueta">
-                            DE OLHO NO QUE VEM
-                        </p>
-
-                        <h2 id="titulo-pendentes">
-                            Ainda estou esperando...
-                        </h2>
-
-                        <p>
-                            Acompanhe os valores previstos
-                            e confirme quando forem recebidos.
-                        </p>
+                        <p class="renda-etiqueta">DE OLHO NO QUE VEM</p>
+                        <h2 id="titulo-pendentes">Ainda estou esperando...</h2>
+                        <p>Acompanhe os valores previstos e confirme quando forem recebidos.</p>
                     </div>
-
-                    <!-- SEM PREVISÕES -->
 
                     <div class="renda-pendentes-vazio" id="renda-pendentes-vazio">
-
                         <span aria-hidden="true">◷</span>
-
-                        <p id="renda-pendentes-vazio">
-                            Nenhum recebimento previsto
-                            por enquanto.
-                        </p>
+                        <p>Nenhum recebimento previsto por enquanto.</p>
                     </div>
 
-                    <!-- COM PREVISÕES -->
-
-                    <ul id="renda-pendentes-lista" class="lista-resultado" hidden>
-                    </ul>
+                    <ul id="renda-pendentes-lista" class="lista-resultado" hidden></ul>
                 </section>
 
-
-                <!-- ========================================
-                     12. EVOLUÇÃO DA RENDA
-                ======================================== -->
-
+                <!-- EVOLUÇÃO DA RENDA -->
                 <section class="renda-evolucao" aria-labelledby="titulo-evolucao">
 
                     <div class="renda-evolucao-texto">
-
-                        <p class="renda-etiqueta">
-                            SUA JORNADA
-                        </p>
-
-                        <h2 id="titulo-evolucao">
-                            Minha renda ao longo dos meses
-                        </h2>
+                        <p class="renda-etiqueta">SUA JORNADA</p>
+                        <h2 id="titulo-evolucao">Minha renda ao longo dos meses</h2>
 
                         <p>
-                            Compare seus recebimentos
-                            para entender melhor as
-                            mudanças na sua renda.
+                            Compare seus recebimentos para entender melhor as mudanças na sua renda.
                         </p>
 
                         <p class="renda-evolucao-aviso" id="renda-evolucao-vazio">
-
-                            Registre seus recebimentos
-                            para acompanhar sua evolução.
+                            Registre seus recebimentos para acompanhar sua evolução.
                         </p>
                     </div>
 
-                    <!-- ÁREA DO GRÁFICO REAL -->
-
                     <div class="renda-evolucao-ilustracao" id="renda-grafico-container">
-
                         <p class="mensagem-grafico" id="renda-grafico-mensagem">
                             Nenhum período com dados.
                         </p>
 
-                        <div id="renda-grafico-real" class="grafico-com-dados" aria-label="Gráfico de evolução da renda"
-                            hidden>
-                        </div>
+                        <div id="renda-grafico-real" class="grafico-com-dados" aria-label="Gráfico de evolução da renda" hidden></div>
                     </div>
                 </section>
 
-
-                <!-- ========================================
-                     13. EDUCAÇÃO FINANCEIRA
-                ======================================== -->
-
+                <!-- DICA DE EDUCAÇÃO FINANCEIRA -->
                 <aside class="renda-dica">
-
                     <span class="renda-dica-icone" aria-hidden="true">✦</span>
 
                     <div>
-                        <h2>
-                            Sua renda muda todo mês?
-                        </h2>
-
+                        <h2>Sua renda muda todo mês?</h2>
                         <p>
-                            Quem faz bicos, vendas
-                            ou trabalha por conta própria
-                            pode receber valores diferentes
-                            a cada mês.
-
-                            Conhecer essas mudanças ajuda
-                            a planejar os gastos com mais
-                            cuidado, sem contar com
-                            um dinheiro que ainda não chegou.
+                            Quem faz bicos, vendas ou trabalha por conta própria
+                            pode receber valores diferentes a cada mês.
+                            Conhecer essas mudanças ajuda a planejar os gastos
+                            com mais cuidado, sem contar com um dinheiro que ainda não chegou.
                         </p>
                     </div>
                 </aside>
 
-                <!-- ========== VOLTAR ========== -->
-
                 <a href="minha-area.html" class="renda-voltar">
                     ← Voltar à Minha Área
                 </a>
+
             </div>
         </div>
     </main>
 
-
-    <!-- ========================================
-         14. RODAPÉ
-    ======================================== -->
-
+    <!-- RODAPÉ -->
     <footer class="rodape">
-
         <div class="container rodape-conteudo">
-            <p>
-                Base 6 — Educação financeira para todos.
-            </p>
-
-            <a href="inicio.html">
-                Voltar ao início
-            </a>
+            <p>Base 6 — Educação financeira para todos.</p>
+            <a href="inicio.html">Voltar ao início</a>
         </div>
     </footer>
 
+    <!-- SCRIPTS ORIGINAIS DO PROJETO -->
     <script type="module" src="../js/auth.js"></script>
     <script type="module" src="../js/minha-renda.js"></script>
-    <script src="../js/spake.js" defer></script>
     <script src="../js/acessibilidade.js" defer></script>
-</body>
 
+</body>
 </html>

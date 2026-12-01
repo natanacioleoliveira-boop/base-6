@@ -3,39 +3,27 @@
 
 <head>
 
-    <!-- ========================================
-         1. CONFIGURAÇÕES INICIAIS
-    ======================================== -->
+    <!-- CONFIGURAÇÕES INICIAIS -->
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/responsive.css">
-
     <meta name="description" content="Crie, organize e acompanhe suas metas financeiras na Base 6.">
 
     <title>Minhas Metas | Base 6</title>
 
-
-    <!-- ========== FONTES ========== -->
+    <!-- FONTES -->
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-
-    <!-- ========== CSS COMPARTILHADO ========== -->
+    <!-- ARQUIVOS CSS -->
 
     <link rel="stylesheet" href="../css/minha-area.css">
-
-
-    <!-- ========== CSS DE MINHAS METAS ========== -->
-
     <link rel="stylesheet" href="../css/minhas-metas.css">
-    
+    <link rel="stylesheet" href="../css/responsive.css">
 
     <style>
         body {
@@ -45,10 +33,9 @@
 
 </head>
 
-
 <body class="pagina-metas">
 
-    <!-- ========== ACESSIBILIDADE ========== -->
+    <!-- ACESSIBILIDADE -->
 
     <a href="#conteudo" class="pular-conteudo">
         Pular para o conteúdo principal
@@ -56,82 +43,99 @@
 
 
     <!-- ========================================
-         2. CABEÇALHO - BASE 6
+         1. CABEÇALHO — BASE 6
     ======================================== -->
 
     <header class="cabecalho">
 
         <div class="container cabecalho-conteudo">
 
+            <!-- COROA BASE 6 -->
 
-            <!-- ========== COROA BASE 6 ========== -->
+            <a href="inicio.html"
+                class="base6-coroa-link"
+                aria-label="Voltar à página inicial da Base 6">
 
-            <a href="inicio.html" class="base6-coroa-link" aria-label="Voltar à página inicial da Base 6">
+                <svg class="base6-coroa-icone"
+                    viewBox="0 0 80 50"
+                    fill="none"
+                    aria-hidden="true">
 
-                <svg class="base6-coroa-icone" viewBox="0 0 80 50" fill="none" aria-hidden="true">
+                    <path
+                        d="M5 37 L13 12 L30 26 L42 5 L55 26 L72 12 L77 37 Z"
+                        stroke="currentColor"
+                        stroke-width="5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
 
-                    <path d="M5 37 L13 12 L30 26 L42 5 L55 26 L72 12 L77 37 Z" stroke="currentColor" stroke-width="5"
-                        stroke-linecap="round" stroke-linejoin="round" />
-
-                    <path d="M8 44 L75 44" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                    <path
+                        d="M8 44 L75 44"
+                        stroke="currentColor"
+                        stroke-width="5"
+                        stroke-linecap="round"/>
 
                 </svg>
 
             </a>
 
 
-            <!-- ========== MENU PRINCIPAL ========== -->
+            <!-- MENU PRINCIPAL -->
 
             <nav class="menu-principal" aria-label="Navegação principal">
 
-                <a href="inicio.html">
-                    Início
-                </a>
+                <a href="inicio.html">Início</a>
 
-                <a href="aulas.html">
-                    Aulas
-                </a>
+                <a href="aulas.html">Aulas</a>
 
                 <a href="minha-area.html" class="ativo">
                     Minha Área
                 </a>
 
-                <a href="comunidade.html">
-                    Comunidade
-                </a>
+                <a href="comunidade.html">Comunidade</a>
 
             </nav>
 
 
-            <!-- ========== PERFIL ========== -->
-            <!-- Integração com usuário autenticado -->
-
+            <!-- PERFIL -->
 
             <div class="perfil-container">
 
-                <button type="button" class="perfil-usuario" id="botao-perfil" aria-expanded="false"
+                <button type="button"
+                    class="perfil-usuario"
+                    id="botao-perfil"
+                    aria-expanded="false"
                     aria-controls="menu-perfil">
-                    <span class="perfil-icone" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
 
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+                    <span class="perfil-icone" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8">
+
+                            <circle cx="12" cy="8" r="4"/>
+
+                            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
                         </svg>
+
                     </span>
 
                     <span class="perfil-texto">
                         Meu perfil
                     </span>
+
                 </button>
 
                 <div class="menu-perfil" id="menu-perfil" hidden>
+
                     <button type="button" id="botao-sair">
                         Sair da conta
                     </button>
+
                 </div>
 
             </div>
-
 
         </div>
 
@@ -139,7 +143,7 @@
 
 
     <!-- ========================================
-         3. ESTRUTURA PRINCIPAL
+         2. ESTRUTURA PRINCIPAL
     ======================================== -->
 
     <main id="conteudo">
@@ -148,7 +152,7 @@
 
 
             <!-- ========================================
-                 4. MENU LATERAL
+                 3. MENU LATERAL
             ======================================== -->
 
             <aside class="barra-lateral">
@@ -159,70 +163,57 @@
                         MINHA ÁREA
                     </p>
 
-
-                    <!-- ========== LINKS FINANCEIROS ========== -->
-
                     <ul class="lista-menu">
 
-                        <!-- RESUMO FINANCEIRO -->
-
                         <li>
-                            <a href="resumo-financeiro.html" class="lateral-link">
+                            <a href="resumo-financeiro.html"
+                                class="lateral-link">
 
                                 Resumo financeiro
 
                             </a>
                         </li>
 
-
-                        <!-- MINHA RENDA -->
-
                         <li>
-                            <a href="minha-renda.html" class="lateral-link">
+                            <a href="minha-renda.html"
+                                class="lateral-link">
 
                                 Minha renda
 
                             </a>
                         </li>
 
-
-                        <!-- MEUS GASTOS -->
-
                         <li>
-                            <a href="meus-gastos.html" class="lateral-link">
+                            <a href="meus-gastos.html"
+                                class="lateral-link">
 
                                 Meus gastos
 
                             </a>
                         </li>
 
-
-                        <!-- DIAGNÓSTICO FINANCEIRO -->
-
                         <li>
-                            <a href="pra-onde-foi-minha-grana.html" class="lateral-link">
+                            <a href="pra-onde-foi-minha-grana.html"
+                                class="lateral-link">
 
                                 Pra onde foi minha grana?
 
                             </a>
                         </li>
 
-
-                        <!-- CONTAS E VENCIMENTOS -->
-
                         <li>
-                            <a href="contas-vencimentos.html" class="lateral-link">
+                            <a href="contas-vencimentos.html"
+                                class="lateral-link">
 
                                 Contas e vencimentos
 
                             </a>
                         </li>
 
-
-                        <!-- MINHAS METAS -->
-
                         <li>
-                            <a href="minhas-metas.html" class="lateral-link metas-link-ativo" aria-current="page">
+                            <a href="minhas-metas.html"
+                                class="lateral-link metas-link-ativo"
+                                aria-current="page">
 
                                 Minhas metas
 
@@ -234,7 +225,7 @@
                 </nav>
 
 
-                <!-- ========== MENSAGEM LATERAL ========== -->
+                <!-- MENSAGEM LATERAL -->
 
                 <div class="lateral-mensagem">
 
@@ -251,38 +242,31 @@
 
 
             <!-- ========================================
-                 5. ÁREA DE MINHAS METAS
+                 4. CONTEÚDO DE MINHAS METAS
             ======================================== -->
 
             <div class="conteudo-area metas-conteudo">
 
 
-                <!-- ========================================
-                     6. APRESENTAÇÃO DA PÁGINA
-                ======================================== -->
+                <!-- APRESENTAÇÃO -->
 
-                <section class="metas-apresentacao" aria-labelledby="metas-titulo">
+                <section class="metas-apresentacao"
+                    aria-labelledby="metas-titulo">
 
-                    <!-- ========== CAMINHO ========== -->
-
-                    <nav class="metas-caminho" aria-label="Localização atual">
+                    <nav class="metas-caminho"
+                        aria-label="Localização atual">
 
                         <a href="minha-area.html">
                             Minha Área
                         </a>
 
-                        <span aria-hidden="true">
-                            /
-                        </span>
+                        <span aria-hidden="true">/</span>
 
                         <span aria-current="page">
                             Minhas Metas
                         </span>
 
                     </nav>
-
-
-                    <!-- ========== TÍTULO ========== -->
 
                     <div class="metas-apresentacao-linha">
 
@@ -298,28 +282,27 @@
                             </h1>
 
                             <p class="metas-introducao">
+
                                 Um curso, um computador,
                                 uma viagem ou uma reserva
                                 para imprevistos.
 
                                 Organize seus objetivos
                                 no seu ritmo e do seu jeito.
+
                             </p>
 
                         </div>
 
 
-                        <!-- ========== DECORAÇÃO ========== -->
+                        <!-- DECORAÇÃO -->
 
-                        <div class="metas-decoracao" aria-hidden="true">
+                        <div class="metas-decoracao"
+                            aria-hidden="true">
 
-                            <span class="metas-alvo">
-                                ◎
-                            </span>
+                            <span class="metas-alvo">◎</span>
 
-                            <span class="metas-estrela">
-                                ✳
-                            </span>
+                            <span class="metas-estrela">✳</span>
 
                         </div>
 
@@ -329,10 +312,11 @@
 
 
                 <!-- ========================================
-                     7. MURAL DE OBJETIVOS
+                     5. MURAL DE OBJETIVOS
                 ======================================== -->
 
-                <section class="metas-mural" aria-labelledby="metas-mural-titulo">
+                <section class="metas-mural"
+                    aria-labelledby="metas-mural-titulo">
 
                     <div class="metas-mural-conteudo">
 
@@ -347,20 +331,23 @@
                             </h2>
 
                             <p>
+
                                 Aqui, cada meta representa
                                 algo importante para você.
 
                                 Não existe um ritmo certo:
                                 o importante é encontrar
                                 o que funciona na sua realidade.
+
                             </p>
 
                         </div>
 
 
-                        <!-- ========== DECORAÇÃO ========== -->
+                        <!-- DECORAÇÃO DO MURAL -->
 
-                        <div class="metas-mural-ilustracao" aria-hidden="true">
+                        <div class="metas-mural-ilustracao"
+                            aria-hidden="true">
 
                             <span class="metas-mural-circulo">
                                 ★
@@ -375,19 +362,13 @@
                     </div>
 
 
-                    <!-- ========================================
-                         8. RESUMO DAS METAS
-                    ======================================== -->
+                    <!-- INDICADORES DAS METAS -->
 
                     <dl class="metas-indicadores">
 
-                        <!-- METAS EM ANDAMENTO -->
-
                         <div>
 
-                            <dt>
-                                Em andamento
-                            </dt>
+                            <dt>Em andamento</dt>
 
                             <dd id="metas-quantidade-ativas">
                                 —
@@ -395,14 +376,9 @@
 
                         </div>
 
-
-                        <!-- TOTAL RESERVADO -->
-
                         <div>
 
-                            <dt>
-                                Total reservado
-                            </dt>
+                            <dt>Total reservado</dt>
 
                             <dd id="metas-total-reservado">
                                 R$ —
@@ -410,14 +386,9 @@
 
                         </div>
 
-
-                        <!-- METAS CONCLUÍDAS -->
-
                         <div>
 
-                            <dt>
-                                Conquistas
-                            </dt>
+                            <dt>Conquistas</dt>
 
                             <dd id="metas-quantidade-concluidas">
                                 —
@@ -431,10 +402,11 @@
 
 
                 <!-- ========================================
-                     9. MINHAS METAS EM ANDAMENTO
+                     6. METAS EM ANDAMENTO
                 ======================================== -->
 
-                <section class="metas-andamento" aria-labelledby="metas-andamento-titulo">
+                <section class="metas-andamento"
+                    aria-labelledby="metas-andamento-titulo">
 
                     <header class="metas-secao-topo">
 
@@ -458,12 +430,16 @@
                     </header>
 
 
-                    <!-- ========== ESTADO SEM METAS ========== -->
+                    <!-- ESTADO SEM METAS -->
 
-                    <div class="metas-estado-vazio" id="metas-ativas-vazio">
+                    <div class="metas-estado-vazio"
+                        id="metas-ativas-vazio">
 
-                        <div class="metas-vazio-simbolo" aria-hidden="true">
+                        <div class="metas-vazio-simbolo"
+                            aria-hidden="true">
+
                             ✳
+
                         </div>
 
                         <div>
@@ -473,15 +449,18 @@
                             </h3>
 
                             <p>
+
                                 Você ainda não cadastrou
                                 nenhuma meta em andamento.
 
                                 Escolha um objetivo importante
                                 para você e comece
                                 a organizar seus próximos passos.
+
                             </p>
 
-                            <a href="#criar-meta" class="metas-link-criar">
+                            <a href="#criar-meta"
+                                class="metas-link-criar">
 
                                 Criar minha primeira meta
                                 <span aria-hidden="true">→</span>
@@ -493,44 +472,27 @@
                     </div>
 
 
-                    <!-- ========== LISTA COM METAS REAIS ========== -->
+                    <!-- LISTA DE METAS ATIVAS -->
 
-                    <ul class="metas-lista" id="metas-lista-ativas" aria-label="Metas em andamento" hidden>
+                    <ul class="metas-lista"
+                        id="metas-lista-ativas"
+                        aria-label="Metas em andamento"
+                        hidden>
                     </ul>
 
                 </section>
 
 
                 <!-- ========================================
-                     10. MODELO DE CARTÃO DE META
+                     7. MODELO DE CARTÃO DE META
                 ======================================== -->
-
-                <!--
-                    Este template NÃO aparece na tela.
-
-                    O JavaScript deverá copiar este modelo
-                    para cada meta cadastrada.
-
-                    Dados necessários:
-                    - ID da meta
-                    - Título
-                    - Categoria
-                    - Valor objetivo
-                    - Valor reservado
-                    - Valor restante
-                    - Progresso em porcentagem
-                    - Prazo, quando existir
-                    - Situação da meta
-
-                    A porcentagem deve ser calculada
-                    com dados reais, sem valores fictícios.
-                -->
 
                 <template id="metas-modelo-cartao">
 
                     <li class="metas-cartao">
 
-                        <!-- ========== TOPO DO CARTÃO ========== -->
+
+                        <!-- TOPO DO CARTÃO -->
 
                         <div class="metas-cartao-topo">
 
@@ -544,22 +506,23 @@
 
                             </div>
 
-                            <span class="metas-cartao-icone" aria-hidden="true">
+                            <span class="metas-cartao-icone"
+                                aria-hidden="true">
+
                                 ✦
+
                             </span>
 
                         </div>
 
 
-                        <!-- ========== VALORES ========== -->
+                        <!-- VALORES -->
 
                         <div class="metas-cartao-valores">
 
                             <div>
 
-                                <span>
-                                    Já reservado
-                                </span>
+                                <span>Já reservado</span>
 
                                 <strong class="metas-cartao-reservado">
                                 </strong>
@@ -568,9 +531,7 @@
 
                             <div>
 
-                                <span>
-                                    Objetivo
-                                </span>
+                                <span>Objetivo</span>
 
                                 <strong class="metas-cartao-objetivo">
                                 </strong>
@@ -580,11 +541,14 @@
                         </div>
 
 
-                        <!-- ========== PROGRESSO ========== -->
+                        <!-- PROGRESSO -->
 
                         <div class="metas-progresso-area">
 
-                            <progress class="metas-progresso" value="0" max="100" aria-label="Progresso da meta">
+                            <progress class="metas-progresso"
+                                value="0"
+                                max="100"
+                                aria-label="Progresso da meta">
                             </progress>
 
                             <div class="metas-progresso-textos">
@@ -600,29 +564,35 @@
                         </div>
 
 
-                        <!-- ========== PRAZO OPCIONAL ========== -->
+                        <!-- PRAZO -->
 
                         <p class="metas-cartao-prazo" hidden>
                         </p>
 
 
-                        <!-- ========== AÇÕES DA META ========== -->
+                        <!-- AÇÕES PRINCIPAIS -->
 
                         <div class="metas-cartao-acoes">
 
-                            <button type="button" class="metas-acao-primaria" data-acao="adicionar-valor">
+                            <button type="button"
+                                class="metas-acao-primaria"
+                                data-acao="adicionar-valor">
 
                                 + Adicionar valor
 
                             </button>
 
-                            <button type="button" class="metas-acao-secundaria" data-acao="retirar-valor">
+                            <button type="button"
+                                class="metas-acao-secundaria"
+                                data-acao="retirar-valor">
 
                                 Retirar valor
 
                             </button>
 
-                            <button type="button" class="metas-acao-secundaria" data-acao="editar-meta">
+                            <button type="button"
+                                class="metas-acao-secundaria"
+                                data-acao="editar-meta">
 
                                 Editar
 
@@ -631,19 +601,31 @@
                         </div>
 
 
-                        <!-- ========== OUTRAS OPÇÕES ========== -->
+                        <!-- PAUSAR, CONCLUIR E EXCLUIR -->
 
                         <div class="metas-cartao-opcoes">
 
-                            <button type="button" data-acao="pausar-meta">
+                            <button type="button"
+                                data-acao="pausar-meta">
 
                                 Pausar
 
                             </button>
 
-                            <button type="button" data-acao="concluir-meta">
+                            <button type="button"
+                                data-acao="concluir-meta">
 
                                 Concluir meta
+
+                            </button>
+
+                            <!-- NOVO BOTÃO DE EXCLUSÃO -->
+
+                            <button type="button"
+                                class="metas-botao-excluir"
+                                data-acao="excluir-meta">
+
+                                Excluir meta
 
                             </button>
 
@@ -655,10 +637,12 @@
 
 
                 <!-- ========================================
-                     11. CRIAR UMA NOVA META
+                     8. CRIAR UMA NOVA META
                 ======================================== -->
 
-                <section class="metas-criacao" id="criar-meta" aria-labelledby="metas-criacao-titulo">
+                <section class="metas-criacao"
+                    id="criar-meta"
+                    aria-labelledby="metas-criacao-titulo">
 
                     <header class="metas-secao-topo">
 
@@ -671,19 +655,23 @@
                         </h2>
 
                         <p>
+
                             Dê um nome ao seu plano
                             e escolha quanto deseja reservar.
 
                             Você pode mudar as informações
                             mais tarde, se precisar.
+
                         </p>
 
                     </header>
 
 
-                    <!-- ========== FORMULÁRIO DE NOVA META ========== -->
+                    <!-- FORMULÁRIO DE CADASTRO -->
 
-                    <form class="metas-formulario" id="metas-form-criar">
+                    <form class="metas-formulario"
+                        id="metas-form-criar">
+
 
                         <!-- NOME DA META -->
 
@@ -693,8 +681,12 @@
                                 Nome da meta
                             </label>
 
-                            <input type="text" id="meta-nome" name="nome" maxlength="100"
-                                placeholder="Ex.: comprar meu computador" required>
+                            <input type="text"
+                                id="meta-nome"
+                                name="nome"
+                                maxlength="100"
+                                placeholder="Ex.: comprar meu computador"
+                                required>
 
                         </div>
 
@@ -707,7 +699,9 @@
                                 Categoria
                             </label>
 
-                            <select id="meta-categoria" name="categoria" required>
+                            <select id="meta-categoria"
+                                name="categoria"
+                                required>
 
                                 <option value="">
                                     Selecione
@@ -754,8 +748,14 @@
                                 Quanto deseja juntar? (R$)
                             </label>
 
-                            <input type="number" id="meta-valor-objetivo" name="valor_objetivo" min="0.01" step="0.01"
-                                inputmode="decimal" placeholder="0,00" required>
+                            <input type="number"
+                                id="meta-valor-objetivo"
+                                name="valor_objetivo"
+                                min="0.01"
+                                step="0.01"
+                                inputmode="decimal"
+                                placeholder="0,00"
+                                required>
 
                         </div>
 
@@ -769,13 +769,18 @@
                                 (opcional)
                             </label>
 
-                            <input type="number" id="meta-valor-inicial" name="valor_inicial" min="0" step="0.01"
-                                inputmode="decimal" placeholder="0,00">
+                            <input type="number"
+                                id="meta-valor-inicial"
+                                name="valor_inicial"
+                                min="0"
+                                step="0.01"
+                                inputmode="decimal"
+                                placeholder="0,00">
 
                         </div>
 
 
-                        <!-- PRAZO OPCIONAL -->
+                        <!-- PRAZO -->
 
                         <div class="metas-campo">
 
@@ -784,12 +789,14 @@
                                 (opcional)
                             </label>
 
-                            <input type="date" id="meta-prazo" name="prazo">
+                            <input type="date"
+                                id="meta-prazo"
+                                name="prazo">
 
                         </div>
 
 
-                        <!-- DESCRIÇÃO OPCIONAL -->
+                        <!-- DESCRIÇÃO -->
 
                         <div class="metas-campo metas-campo-largo">
 
@@ -798,31 +805,34 @@
                                 (opcional)
                             </label>
 
-                            <textarea id="meta-descricao" name="descricao" rows="3" maxlength="400"
-                                placeholder="Escreva o que esse objetivo significa para você.">
-                            </textarea>
+                            <textarea
+                                id="meta-descricao"
+                                name="descricao"
+                                rows="3"
+                                maxlength="400"
+                                placeholder="Escreva o que esse objetivo significa para você."></textarea>
 
                         </div>
 
 
-                        <!-- ========== SALVAR META ========== -->
+                        <!-- BOTÃO DE CADASTRO -->
 
                         <div class="metas-formulario-rodape">
 
-                            <!--
-                                O JavaScript deverá validar
-                                e salvar a meta antes de
-                                habilitar este botão.
-                            -->
-
-                            <button type="submit" class="metas-botao-salvar" id="metas-salvar-nova" disabled>
+                            <button type="submit"
+                                class="metas-botao-salvar"
+                                id="metas-salvar-nova"
+                                disabled>
 
                                 Criar minha meta
 
                             </button>
 
-                            <p class="metas-mensagem-formulario" id="metas-mensagem-criacao" role="status"
-                                aria-live="polite" hidden>
+                            <p class="metas-mensagem-formulario"
+                                id="metas-mensagem-criacao"
+                                role="status"
+                                aria-live="polite"
+                                hidden>
                             </p>
 
                         </div>
@@ -833,10 +843,11 @@
 
 
                 <!-- ========================================
-                     12. PLANEJAR MEU RITMO
+                     9. PLANEJAMENTO FINANCEIRO
                 ======================================== -->
 
-                <section class="metas-planejamento" aria-labelledby="metas-planejamento-titulo">
+                <section class="metas-planejamento"
+                    aria-labelledby="metas-planejamento-titulo">
 
                     <div class="metas-planejamento-texto">
 
@@ -849,6 +860,7 @@
                         </h2>
 
                         <p>
+
                             Se você quiser, pode planejar
                             quanto gostaria de reservar
                             mensalmente para uma meta.
@@ -856,18 +868,18 @@
                             Isso ajuda a visualizar
                             possibilidades, sem transformar
                             o planejamento em uma obrigação.
+
                         </p>
 
                     </div>
 
 
-                    <!-- ========== SEM METAS CADASTRADAS ========== -->
+                    <!-- ESTADO SEM METAS -->
 
-                    <div class="metas-planejamento-vazio" id="metas-planejamento-vazio">
+                    <div class="metas-planejamento-vazio"
+                        id="metas-planejamento-vazio">
 
-                        <span aria-hidden="true">
-                            ◎
-                        </span>
+                        <span aria-hidden="true">◎</span>
 
                         <p>
                             Crie uma meta para começar
@@ -877,16 +889,12 @@
                     </div>
 
 
-                    <!-- ========== SIMULADOR DE PLANEJAMENTO ========== -->
-                    <!--
-                        Será exibido quando existir
-                        pelo menos uma meta ativa.
+                    <!-- SIMULADOR -->
 
-                        O resultado é uma estimativa
-                        sem juros ou rendimentos.
-                    -->
+                    <form class="metas-simulador"
+                        id="metas-form-simulador"
+                        hidden>
 
-                    <form class="metas-simulador" id="metas-form-simulador" hidden>
 
                         <!-- ESCOLHER META -->
 
@@ -896,7 +904,9 @@
                                 Qual meta deseja planejar?
                             </label>
 
-                            <select id="simulador-meta" name="meta_id" required>
+                            <select id="simulador-meta"
+                                name="meta_id"
+                                required>
 
                                 <option value="">
                                     Selecione sua meta
@@ -916,25 +926,36 @@
                                 por mês? (R$)
                             </label>
 
-                            <input type="number" id="simulador-valor" name="valor_mensal" min="0.01" step="0.01"
-                                inputmode="decimal" required>
+                            <input type="number"
+                                id="simulador-valor"
+                                name="valor_mensal"
+                                min="0.01"
+                                step="0.01"
+                                inputmode="decimal"
+                                required>
 
                         </div>
 
 
-                        <!-- BOTÃO CALCULAR -->
+                        <!-- CALCULAR PRAZO -->
 
-                        <button type="submit" class="metas-botao-simular" id="metas-calcular-prazo" disabled>
+                        <button type="submit"
+                            class="metas-botao-simular"
+                            id="metas-calcular-prazo"
+                            disabled>
 
                             Calcular meu prazo
 
                         </button>
 
 
-                        <!-- RESULTADO DA SIMULAÇÃO -->
+                        <!-- RESULTADO -->
 
-                        <output class="metas-simulador-resultado" id="metas-resultado-simulacao"
-                            for="simulador-meta simulador-valor" aria-live="polite" hidden>
+                        <output class="metas-simulador-resultado"
+                            id="metas-resultado-simulacao"
+                            for="simulador-meta simulador-valor"
+                            aria-live="polite"
+                            hidden>
 
                             <span>
                                 Tempo estimado
@@ -944,9 +965,11 @@
                             </strong>
 
                             <small>
+
                                 Estimativa considerando
                                 contribuições regulares,
                                 sem rendimentos.
+
                             </small>
 
                         </output>
@@ -957,26 +980,15 @@
 
 
                 <!-- ========================================
-                     13. MOVIMENTAR DINHEIRO DE UMA META
+                     10. ADICIONAR OU RETIRAR VALORES
                 ======================================== -->
 
-                <!--
-                    Este diálogo será aberto pelo JavaScript
-                    ao clicar em "Adicionar valor"
-                    ou "Retirar valor" de uma meta.
-
-                    O sistema deverá registrar cada
-                    movimentação no histórico da meta.
-
-                    Reservar dinheiro para uma meta
-                    NÃO deve gerar automaticamente
-                    uma despesa em Meus Gastos.
-                -->
-
-                <dialog class="metas-dialogo" id="metas-dialogo-movimentacao"
+                <dialog class="metas-dialogo"
+                    id="metas-dialogo-movimentacao"
                     aria-labelledby="metas-dialogo-movimento-titulo">
 
-                    <form class="metas-dialogo-formulario" id="metas-form-movimentacao">
+                    <form class="metas-dialogo-formulario"
+                        id="metas-form-movimentacao">
 
                         <h2 id="metas-dialogo-movimento-titulo">
                             Movimentar valor da meta
@@ -986,9 +998,12 @@
                             Meta selecionada
                         </p>
 
-                        <!-- IDENTIFICAÇÃO DA META -->
 
-                        <input type="hidden" id="metas-movimento-id" name="meta_id">
+                        <!-- ID DA META -->
+
+                        <input type="hidden"
+                            id="metas-movimento-id"
+                            name="meta_id">
 
 
                         <!-- TIPO DE MOVIMENTAÇÃO -->
@@ -999,7 +1014,9 @@
                                 O que deseja fazer?
                             </label>
 
-                            <select id="metas-movimento-tipo" name="tipo" required>
+                            <select id="metas-movimento-tipo"
+                                name="tipo"
+                                required>
 
                                 <option value="adicionar">
                                     Adicionar dinheiro
@@ -1022,8 +1039,13 @@
                                 Valor (R$)
                             </label>
 
-                            <input type="number" id="metas-movimento-valor" name="valor" min="0.01" step="0.01"
-                                inputmode="decimal" required>
+                            <input type="number"
+                                id="metas-movimento-valor"
+                                name="valor"
+                                min="0.01"
+                                step="0.01"
+                                inputmode="decimal"
+                                required>
 
                         </div>
 
@@ -1036,7 +1058,10 @@
                                 Data da movimentação
                             </label>
 
-                            <input type="date" id="metas-movimento-data" name="data" required>
+                            <input type="date"
+                                id="metas-movimento-data"
+                                name="data"
+                                required>
 
                         </div>
 
@@ -1049,8 +1074,11 @@
                                 Observação (opcional)
                             </label>
 
-                            <textarea id="metas-movimento-nota" name="observacao" rows="2" maxlength="200">
-                            </textarea>
+                            <textarea
+                                id="metas-movimento-nota"
+                                name="observacao"
+                                rows="2"
+                                maxlength="200"></textarea>
 
                         </div>
 
@@ -1059,13 +1087,18 @@
 
                         <div class="metas-dialogo-acoes">
 
-                            <button type="button" class="metas-botao-cancelar" id="metas-cancelar-movimentacao">
+                            <button type="button"
+                                class="metas-botao-cancelar"
+                                id="metas-cancelar-movimentacao">
 
                                 Cancelar
 
                             </button>
 
-                            <button type="submit" class="metas-botao-salvar" id="metas-salvar-movimentacao" disabled>
+                            <button type="submit"
+                                class="metas-botao-salvar"
+                                id="metas-salvar-movimentacao"
+                                disabled>
 
                                 Confirmar valor
 
@@ -1073,8 +1106,11 @@
 
                         </div>
 
-                        <p class="metas-mensagem-formulario" id="metas-mensagem-movimentacao" role="status"
-                            aria-live="polite" hidden>
+                        <p class="metas-mensagem-formulario"
+                            id="metas-mensagem-movimentacao"
+                            role="status"
+                            aria-live="polite"
+                            hidden>
                         </p>
 
                     </form>
@@ -1083,28 +1119,26 @@
 
 
                 <!-- ========================================
-                     14. EDITAR UMA META
+                     11. EDITAR META
                 ======================================== -->
 
-                <!--
-                    Este diálogo permitirá editar
-                    os dados de uma meta existente.
+                <dialog class="metas-dialogo"
+                    id="metas-dialogo-edicao"
+                    aria-labelledby="metas-dialogo-edicao-titulo">
 
-                    A edição não deve apagar o
-                    histórico de valores reservados.
-                -->
-
-                <dialog class="metas-dialogo" id="metas-dialogo-edicao" aria-labelledby="metas-dialogo-edicao-titulo">
-
-                    <form class="metas-dialogo-formulario" id="metas-form-edicao">
+                    <form class="metas-dialogo-formulario"
+                        id="metas-form-edicao">
 
                         <h2 id="metas-dialogo-edicao-titulo">
                             Editar minha meta
                         </h2>
 
+
                         <!-- ID DA META -->
 
-                        <input type="hidden" id="metas-edicao-id" name="meta_id">
+                        <input type="hidden"
+                            id="metas-edicao-id"
+                            name="meta_id">
 
 
                         <!-- NOME -->
@@ -1115,7 +1149,11 @@
                                 Nome da meta
                             </label>
 
-                            <input type="text" id="metas-edicao-nome" name="nome" maxlength="100" required>
+                            <input type="text"
+                                id="metas-edicao-nome"
+                                name="nome"
+                                maxlength="100"
+                                required>
 
                         </div>
 
@@ -1128,8 +1166,13 @@
                                 Valor objetivo (R$)
                             </label>
 
-                            <input type="number" id="metas-edicao-valor" name="valor_objetivo" min="0.01" step="0.01"
-                                inputmode="decimal" required>
+                            <input type="number"
+                                id="metas-edicao-valor"
+                                name="valor_objetivo"
+                                min="0.01"
+                                step="0.01"
+                                inputmode="decimal"
+                                required>
 
                         </div>
 
@@ -1142,22 +1185,29 @@
                                 Prazo (opcional)
                             </label>
 
-                            <input type="date" id="metas-edicao-prazo" name="prazo">
+                            <input type="date"
+                                id="metas-edicao-prazo"
+                                name="prazo">
 
                         </div>
 
 
-                        <!-- AÇÕES -->
+                        <!-- BOTÕES -->
 
                         <div class="metas-dialogo-acoes">
 
-                            <button type="button" class="metas-botao-cancelar" id="metas-cancelar-edicao">
+                            <button type="button"
+                                class="metas-botao-cancelar"
+                                id="metas-cancelar-edicao">
 
                                 Cancelar
 
                             </button>
 
-                            <button type="submit" class="metas-botao-salvar" id="metas-salvar-edicao" disabled>
+                            <button type="submit"
+                                class="metas-botao-salvar"
+                                id="metas-salvar-edicao"
+                                disabled>
 
                                 Salvar alterações
 
@@ -1165,7 +1215,10 @@
 
                         </div>
 
-                        <p class="metas-mensagem-formulario" id="metas-mensagem-edicao" role="status" aria-live="polite"
+                        <p class="metas-mensagem-formulario"
+                            id="metas-mensagem-edicao"
+                            role="status"
+                            aria-live="polite"
                             hidden>
                         </p>
 
@@ -1175,10 +1228,11 @@
 
 
                 <!-- ========================================
-                     15. METAS PAUSADAS
+                     12. METAS PAUSADAS
                 ======================================== -->
 
-                <section class="metas-historico metas-pausadas" aria-labelledby="metas-pausadas-titulo">
+                <section class="metas-historico metas-pausadas"
+                    aria-labelledby="metas-pausadas-titulo">
 
                     <div class="metas-historico-topo">
 
@@ -1193,9 +1247,11 @@
                             </h2>
 
                             <p>
-                                Você pode interromper
-                                temporariamente um objetivo
-                                e retomá-lo quando quiser.
+
+                                Você pode retomar seus objetivos
+                                ou excluir aqueles que não fazem
+                                mais parte dos seus planos.
+
                             </p>
 
                         </div>
@@ -1203,28 +1259,32 @@
                     </div>
 
 
-                    <!-- ========== SEM METAS PAUSADAS ========== -->
+                    <!-- ESTADO VAZIO -->
 
-                    <div class="metas-historico-vazio" id="metas-pausadas-vazio">
+                    <div class="metas-historico-vazio"
+                        id="metas-pausadas-vazio">
 
                         Nenhuma meta pausada por enquanto.
 
                     </div>
 
 
-                    <!-- ========== LISTA DE METAS PAUSADAS ========== -->
+                    <!-- LISTA DE METAS PAUSADAS -->
 
-                    <ul class="metas-lista-historico" id="metas-lista-pausadas" hidden>
+                    <ul class="metas-lista-historico"
+                        id="metas-lista-pausadas"
+                        hidden>
                     </ul>
 
                 </section>
 
 
                 <!-- ========================================
-                     16. METAS CONCLUÍDAS
+                     13. METAS CONCLUÍDAS
                 ======================================== -->
 
-                <section class="metas-historico metas-concluidas" aria-labelledby="metas-concluidas-titulo">
+                <section class="metas-historico metas-concluidas"
+                    aria-labelledby="metas-concluidas-titulo">
 
                     <div class="metas-historico-topo">
 
@@ -1239,8 +1299,10 @@
                             </h2>
 
                             <p>
+
                                 Um espaço para olhar
                                 o caminho que você já percorreu.
+
                             </p>
 
                         </div>
@@ -1248,9 +1310,10 @@
                     </div>
 
 
-                    <!-- ========== SEM METAS CONCLUÍDAS ========== -->
+                    <!-- ESTADO VAZIO -->
 
-                    <div class="metas-historico-vazio" id="metas-concluidas-vazio">
+                    <div class="metas-historico-vazio"
+                        id="metas-concluidas-vazio">
 
                         Suas metas concluídas
                         aparecerão aqui.
@@ -1258,32 +1321,25 @@
                     </div>
 
 
-                    <!-- ========== LISTA DE METAS CONCLUÍDAS ========== -->
+                    <!-- LISTA DE METAS CONCLUÍDAS -->
 
-                    <ul class="metas-lista-historico" id="metas-lista-concluidas" hidden>
+                    <ul class="metas-lista-historico"
+                        id="metas-lista-concluidas"
+                        hidden>
                     </ul>
 
                 </section>
 
 
                 <!-- ========================================
-                     17. MODELO DE META PAUSADA OU CONCLUÍDA
+                     14. MODELO DE METAS DO HISTÓRICO
                 ======================================== -->
-
-                <!--
-                    O JavaScript preencherá este modelo
-                    com os dados reais de cada meta.
-
-                    Para metas pausadas, poderá mostrar
-                    um botão "Retomar meta".
-
-                    Para metas concluídas, deverá
-                    preservar o histórico da conquista.
-                -->
 
                 <template id="metas-modelo-historico">
 
                     <li class="metas-historico-item">
+
+                        <!-- INFORMAÇÕES DA META -->
 
                         <div>
 
@@ -1295,11 +1351,31 @@
 
                         </div>
 
-                        <button type="button" class="metas-botao-retomar" data-acao="retomar-meta">
 
-                            Retomar meta
+                        <!-- RETOMAR E EXCLUIR META -->
 
-                        </button>
+                        <div class="metas-historico-acoes">
+
+                            <button type="button"
+                                class="metas-botao-retomar"
+                                data-acao="retomar-meta">
+
+                                Retomar meta
+
+                            </button>
+
+
+                            <!-- NOVO BOTÃO DE EXCLUSÃO -->
+
+                            <button type="button"
+                                class="metas-botao-excluir"
+                                data-acao="excluir-meta">
+
+                                Excluir meta
+
+                            </button>
+
+                        </div>
 
                     </li>
 
@@ -1307,13 +1383,16 @@
 
 
                 <!-- ========================================
-                     18. ORIENTAÇÃO FINAL
+                     15. ORIENTAÇÃO FINAL
                 ======================================== -->
 
                 <aside class="metas-orientacao">
 
-                    <span class="metas-orientacao-icone" aria-hidden="true">
+                    <span class="metas-orientacao-icone"
+                        aria-hidden="true">
+
                         ✦
+
                     </span>
 
                     <div>
@@ -1323,6 +1402,7 @@
                         </h2>
 
                         <p>
+
                             Guardar dinheiro é importante,
                             mas suas necessidades do presente
                             também merecem atenção.
@@ -1331,6 +1411,7 @@
                             ou mudar um objetivo,
                             tudo bem: planejar também
                             é saber se adaptar.
+
                         </p>
 
                     </div>
@@ -1338,9 +1419,10 @@
                 </aside>
 
 
-                <!-- ========== VOLTAR À MINHA ÁREA ========== -->
+                <!-- VOLTAR À MINHA ÁREA -->
 
-                <a href="minha-area.html" class="metas-voltar">
+                <a href="minha-area.html"
+                    class="metas-voltar">
 
                     ← Voltar à Minha Área
 
@@ -1354,7 +1436,7 @@
 
 
     <!-- ========================================
-         19. RODAPÉ - BASE 6
+         16. RODAPÉ — BASE 6
     ======================================== -->
 
     <footer class="rodape">
@@ -1373,9 +1455,13 @@
 
     </footer>
 
+
+    <!-- SCRIPTS ORIGINAIS DO PROJETO -->
+
     <script type="module" src="../js/auth.js"></script>
+
     <script type="module" src="../js/minhas-metas.js"></script>
-    <script src="../js/spake.js" defer></script>
+
     <script src="../js/acessibilidade.js" defer></script>
 
 </body>

@@ -1,12 +1,8 @@
-
 /* ========================================
-   BASE 6 - MINHA RENDA
+   BASE 6 — MINHA RENDA
 ======================================== */
 
-
-/* ========================================
-   1. IDENTIDADE VISUAL
-======================================== */
+/* IDENTIDADE VISUAL */
 
 .pagina-renda {
     --renda-petroleo: #193f49;
@@ -16,42 +12,30 @@
     --renda-lavanda: #e8e2f2;
     --renda-texto: #19382b;
     --renda-suave: #617166;
-
     background: var(--renda-bege);
 }
 
-
-/* ========================================
-   2. ORGANIZAÇÃO PRINCIPAL
-======================================== */
+/* ORGANIZAÇÃO PRINCIPAL */
 
 .pagina-renda .painel-layout {
     width: min(1400px, calc(100% - 48px));
-
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 32px;
-
     padding-top: 42px;
 }
 
 .renda-conteudo {
     min-width: 0;
-
     display: flex;
     flex-direction: column;
-
     gap: 35px;
 }
 
-
-/* ========================================
-   3. MENU LATERAL - PÁGINA ATIVA
-======================================== */
+/* MENU LATERAL */
 
 .pagina-renda .renda-link-ativo {
     background: #c7f238;
     color: #173528;
-
     font-weight: 800;
 }
 
@@ -60,25 +44,17 @@
     color: #173528;
 }
 
-
-/* ========================================
-   4. APRESENTAÇÃO DA MINHA RENDA
-======================================== */
+/* APRESENTAÇÃO */
 
 .renda-apresentacao {
     padding: 5px 0 9px;
 }
 
-
-/* ========== CAMINHO DE NAVEGAÇÃO ========== */
-
 .renda-caminho {
     display: flex;
     align-items: center;
-
     gap: 10px;
     margin-bottom: 28px;
-
     color: #6a7b70;
     font-size: 0.85rem;
 }
@@ -92,22 +68,16 @@
     text-decoration: underline;
 }
 
-
-/* ========== TÍTULO E TEXTO ========== */
-
 .renda-apresentacao-topo {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 35px;
 }
 
 .renda-etiqueta {
     margin-bottom: 10px;
-
     color: #467453;
-
     font-size: 0.73rem;
     font-weight: 800;
     letter-spacing: 1.2px;
@@ -115,10 +85,8 @@
 
 .renda-apresentacao h1 {
     color: #19392d;
-
     font-size: clamp(2.5rem, 4vw, 4rem);
     font-weight: 800;
-
     letter-spacing: -1.8px;
     line-height: 1.15;
 }
@@ -129,70 +97,44 @@
 
 .renda-introducao {
     max-width: 700px;
-
     margin-top: 20px;
-
     color: #5e7165;
-
     font-size: 1rem;
     line-height: 1.8;
 }
 
-
-/* ========== DETALHE DECORATIVO ========== */
-
 .renda-detalhe {
     display: grid;
     place-items: center;
-
     width: 125px;
     height: 125px;
-
     flex-shrink: 0;
-
     background: #dcebc8;
     color: #3e865b;
-
     border-radius: 35% 60% 45% 55%;
-
     font-size: 5rem;
     font-weight: 800;
-
     transform: rotate(-9deg);
 }
 
-
-/* ========================================
-   5. VISÃO GERAL DO MÊS
-======================================== */
+/* VISÃO GERAL DO MÊS */
 
 .renda-visao {
     padding: 35px;
-
-    background:
-        radial-gradient(
-            circle at 100% 0%,
-            rgba(114, 178, 181, 0.25),
-            transparent 40%
-        ),
-        var(--renda-petroleo);
-
+    background: radial-gradient(
+        circle at 100% 0%,
+        rgba(114, 178, 181, 0.25),
+        transparent 40%
+    ), var(--renda-petroleo);
     color: #ffffff;
-
     border-radius: 29px;
-
-    box-shadow:
-        0 12px 30px rgba(25, 63, 73, 0.10);
+    box-shadow: 0 12px 30px rgba(25, 63, 73, 0.10);
 }
-
-
-/* ========== CABEÇALHO ========== */
 
 .renda-visao-topo {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
     margin-bottom: 32px;
 }
@@ -208,35 +150,22 @@
 
 .renda-mes {
     padding: 9px 16px;
-
     background: rgba(255, 255, 255, 0.12);
-
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 30px;
-
     color: #e3f0ed;
-
     font-size: 0.82rem;
     font-weight: 700;
-
     white-space: nowrap;
 }
 
-
-/* ========================================
-   6. VALORES DA RENDA
-======================================== */
+/* VALORES DA RENDA */
 
 .renda-valores {
     display: grid;
-
     grid-template-columns: 1.35fr 1fr 1fr;
-
     gap: 0;
 }
-
-
-/* ========== ORGANIZAÇÃO DOS VALORES ========== */
 
 .renda-valores > div {
     min-width: 0;
@@ -251,24 +180,15 @@
     border-left: 1px solid #496b73;
 }
 
-
-/* ========== NOME DOS VALORES ========== */
-
 .renda-valores dt {
     margin-bottom: 15px;
-
     color: #d9e8ea;
-
     font-size: 0.87rem;
     font-weight: 700;
 }
 
-
-/* ========== VALORES FINANCEIROS ========== */
-
 .renda-valores dd {
     margin: 0;
-
     font-weight: 800;
     line-height: 1.2;
 }
@@ -283,33 +203,22 @@
     font-size: clamp(1.35rem, 2.2vw, 2rem);
 }
 
-
-/* ========== DESCRIÇÕES ========== */
-
 .renda-valores p {
     margin-top: 13px;
-
     color: #bed1d3;
-
     font-size: 0.82rem;
     line-height: 1.55;
 }
 
-
-/* ========================================
-   7. DINHEIRO PREVISTO
-======================================== */
+/* DINHEIRO PREVISTO */
 
 .renda-prevista {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 35px;
     padding: 29px 33px;
-
     background: #e8e2f2;
-
     border: 1px solid #d9cdec;
     border-radius: 25px;
 }
@@ -320,47 +229,35 @@
 
 .renda-prevista h2 {
     margin-bottom: 11px;
-
     color: #4f456b;
-
     font-size: clamp(1.35rem, 2.3vw, 1.85rem);
     line-height: 1.3;
 }
 
 .renda-prevista p:not(.renda-etiqueta) {
     color: #6d6281;
-
     font-size: 0.92rem;
     line-height: 1.7;
 }
 
-
-/* ========== QUADRO DE PREVISÃO ========== */
-
 .renda-prevista-valor {
     display: flex;
     flex-direction: column;
-
     gap: 5px;
-
     min-width: 175px;
     padding: 19px 22px;
-
     background: rgba(255, 255, 255, 0.65);
-
     border-radius: 18px;
 }
 
 .renda-prevista-valor span {
     color: #6e6384;
-
     font-size: 0.79rem;
     font-weight: 700;
 }
 
 .renda-prevista-valor strong {
     color: #4f456b;
-
     font-size: 1.7rem;
     line-height: 1.25;
 }
@@ -370,10 +267,7 @@
     font-size: 0.76rem;
 }
 
-
-/* ========================================
-   8. REGISTRAR RECEBIMENTOS
-======================================== */
+/* REGISTRAR RECEBIMENTOS */
 
 .renda-secao-topo {
     margin-bottom: 22px;
@@ -381,79 +275,52 @@
 
 .renda-secao-topo h2 {
     color: #19382b;
-
     font-size: clamp(1.6rem, 2.7vw, 2.2rem);
     line-height: 1.25;
 }
 
 .renda-secao-topo > p:last-child {
     margin-top: 10px;
-
     color: #617166;
-
     font-size: 0.94rem;
     line-height: 1.7;
 }
 
-
-/* ========== ORGANIZAÇÃO DOS FORMULÁRIOS ========== */
-
 .renda-registros-grade {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     align-items: start;
     gap: 19px;
 }
 
-
-/* ========================================
-   9. REGISTROS EXPANSÍVEIS
-======================================== */
+/* REGISTROS EXPANSÍVEIS */
 
 .renda-registro {
     min-width: 0;
-
     overflow: hidden;
-
     border: 1px solid transparent;
     border-radius: 23px;
 }
-
-
-/* ========== RENDA RECEBIDA ========== */
 
 .renda-recebida {
     background: #dfeccc;
     border-color: #c9dfb7;
 }
 
-
-/* ========== RENDA PREVISTA ========== */
-
 .renda-futura {
     background: #f5d9c8;
     border-color: #eac9b5;
 }
 
-
-/* ========== ÁREA CLICÁVEL ========== */
-
 .renda-registro summary {
     display: flex;
     align-items: center;
-
     gap: 15px;
-
     min-height: 89px;
     padding: 23px;
-
     color: #19382b;
-
     font-size: 1rem;
     font-weight: 800;
-
     cursor: pointer;
     list-style: none;
 }
@@ -466,22 +333,14 @@
     content: "";
 }
 
-
-/* ========== SÍMBOLO DE MAIS ========== */
-
 .renda-registro-icone {
     display: grid;
     place-items: center;
-
     width: 40px;
     height: 40px;
-
     flex-shrink: 0;
-
     background: rgba(255, 255, 255, 0.65);
-
     border-radius: 50%;
-
     font-size: 1.5rem;
     line-height: 1;
 }
@@ -489,9 +348,6 @@
 .renda-registro[open] .renda-registro-icone {
     transform: rotate(45deg);
 }
-
-
-/* ========== HOVER E FOCO ========== */
 
 .renda-registro summary:hover {
     background: rgba(255, 255, 255, 0.2);
@@ -502,56 +358,38 @@
     outline-offset: -5px;
 }
 
-
-/* ========================================
-   10. FORMULÁRIOS DE RENDA
-======================================== */
+/* FORMULÁRIOS */
 
 .renda-formulario {
     display: flex;
     flex-direction: column;
-
     gap: 18px;
     padding: 24px;
-
     background: #fffdfa;
-
     border-top: 1px solid #e4e4da;
 }
-
-
-/* ========== CAMPOS ========== */
 
 .renda-campo {
     display: flex;
     flex-direction: column;
-
     gap: 8px;
 }
 
 .renda-campo label {
     color: #2c4a3b;
-
     font-size: 0.88rem;
     font-weight: 800;
 }
-
-
-/* ========== INPUTS E SELECT ========== */
 
 .renda-campo input,
 .renda-campo select {
     width: 100%;
     min-height: 49px;
-
     padding: 12px 14px;
-
     background: #ffffff;
     color: #19382b;
-
     border: 1px solid #b9c8bc;
     border-radius: 12px;
-
     font-family: inherit;
     font-size: 0.93rem;
 }
@@ -560,24 +398,16 @@
 .renda-campo select:focus {
     outline: 2px solid #8fb99d;
     outline-offset: 2px;
-
     border-color: #4c8061;
 }
 
-
-/* ========== BOTÃO SALVAR ========== */
-
 .renda-salvar {
     min-height: 49px;
-
     padding: 13px 18px;
-
     background: #193f49;
     color: #ffffff;
-
     border: none;
     border-radius: 13px;
-
     font-family: inherit;
     font-weight: 800;
 }
@@ -587,50 +417,31 @@
     cursor: not-allowed;
 }
 
-
-/* ========== AVISO DE DESENVOLVIMENTO ========== */
-
 .renda-formulario-aviso {
     color: #657469;
-
     font-size: 0.79rem;
     line-height: 1.6;
 }
 
-
-/* ========================================
-   11. HISTÓRICO - FORMATO DE EXTRATO
-======================================== */
+/* HISTÓRICO DE RECEBIMENTOS */
 
 .renda-historico {
     padding: 31px;
-
     background: #ffffff;
-
     border: 1px solid #e3e2db;
     border-radius: 26px;
 }
-
-
-/* ========== ÁREA DA TABELA ========== */
 
 .renda-tabela-area {
     width: 100%;
     overflow-x: auto;
 }
 
-
-/* ========== TABELA ========== */
-
 .renda-tabela {
     width: 100%;
-
     border-collapse: collapse;
     text-align: left;
 }
-
-
-/* ========== CABEÇALHO DA TABELA ========== */
 
 .renda-tabela thead {
     background: #f0f3eb;
@@ -638,9 +449,7 @@
 
 .renda-tabela th {
     padding: 15px 17px;
-
     color: #385545;
-
     font-size: 0.79rem;
     font-weight: 800;
 }
@@ -653,102 +462,70 @@
     border-radius: 0 12px 12px 0;
 }
 
-
-/* ========== CONTEÚDO DA TABELA ========== */
-
 .renda-tabela td {
     padding: 19px 17px;
-
     color: #52645a;
-
     font-size: 0.9rem;
-
     border-bottom: 1px solid #edf0ea;
 }
 
 .renda-tabela-vazia {
     text-align: center;
-
     padding: 34px 18px !important;
-
     color: #6e7d73 !important;
 }
 
-
-/* ========== ACESSIBILIDADE DA LEGENDA ========== */
+/* ACESSIBILIDADE */
 
 .sr-only {
     position: absolute;
-
     width: 1px;
     height: 1px;
-
     padding: 0;
     margin: -1px;
-
     overflow: hidden;
-
     clip-path: inset(50%);
     white-space: nowrap;
-
     border: 0;
 }
 
-
-/* ========================================
-   12. RECEBIMENTOS PENDENTES
-======================================== */
+/* RECEBIMENTOS PENDENTES */
 
 .renda-pendentes {
     display: grid;
-
     grid-template-columns: 1fr 0.85fr;
-
     align-items: center;
     gap: 28px;
-
     padding: 30px;
-
     background: #faeddf;
-
     border: 1px solid #ecddce;
     border-radius: 25px;
 }
 
 .renda-pendentes h2 {
     margin-bottom: 12px;
-
     color: #694b3c;
-
     font-size: clamp(1.4rem, 2.4vw, 1.9rem);
     line-height: 1.3;
 }
 
 .renda-pendentes p:not(.renda-etiqueta) {
     color: #796251;
-
     font-size: 0.93rem;
     line-height: 1.7;
 }
 
-
-/* ========== SEM PREVISÕES ========== */
-
 .renda-pendentes-vazio {
     display: flex;
     align-items: center;
-
     gap: 15px;
     padding: 20px;
-
     background: rgba(255, 255, 255, 0.62);
-
     border-radius: 17px;
 }
 
 .renda-pendentes-vazio span {
     color: #b47754;
-
     font-size: 2.5rem;
     line-height: 1;
 }
@@ -757,145 +534,96 @@
     font-size: 0.87rem !important;
 }
 
-
-/* ========================================
-   13. EVOLUÇÃO DA RENDA
-======================================== */
+/* EVOLUÇÃO DA RENDA */
 
 .renda-evolucao {
     display: grid;
-
     grid-template-columns: 1.2fr 0.8fr;
-
     align-items: center;
     gap: 35px;
-
     padding: 34px;
-
     background: #e8e2f2;
-
     border: 1px solid #d9cfe9;
     border-radius: 27px;
 }
 
 .renda-evolucao h2 {
     margin-bottom: 13px;
-
     color: #4f456b;
-
     font-size: clamp(1.5rem, 2.5vw, 2rem);
     line-height: 1.3;
 }
 
 .renda-evolucao-texto > p:not(.renda-etiqueta) {
     color: #6d6281;
-
     font-size: 0.94rem;
     line-height: 1.7;
 }
 
 .renda-evolucao-aviso {
     margin-top: 17px;
-
     font-weight: 700;
 }
 
-
-/* ========== ILUSTRAÇÃO DO GRÁFICO ========== */
+/* GRÁFICO */
 
 .renda-evolucao-ilustracao {
     display: flex;
     align-items: flex-end;
     justify-content: center;
-
     gap: 14px;
-
     height: 165px;
     padding: 20px;
-
     border-bottom: 2px solid #afa5cb;
 }
 
 .renda-evolucao-ilustracao span {
     display: block;
-
     width: 35px;
-
     background: rgba(140, 122, 183, 0.16);
-
     border: 2px dashed #b3a5d3;
     border-radius: 12px 12px 0 0;
 }
 
-.renda-evolucao-ilustracao span:nth-child(1) {
-    height: 45px;
-}
+.renda-evolucao-ilustracao span:nth-child(1) { height: 45px; }
+.renda-evolucao-ilustracao span:nth-child(2) { height: 88px; }
+.renda-evolucao-ilustracao span:nth-child(3) { height: 65px; }
+.renda-evolucao-ilustracao span:nth-child(4) { height: 120px; }
 
-.renda-evolucao-ilustracao span:nth-child(2) {
-    height: 88px;
-}
-
-.renda-evolucao-ilustracao span:nth-child(3) {
-    height: 65px;
-}
-
-.renda-evolucao-ilustracao span:nth-child(4) {
-    height: 120px;
-}
-
-
-/* ========================================
-   14. DICA - RENDA VARIÁVEL
-======================================== */
+/* DICA FINANCEIRA */
 
 .renda-dica {
     display: flex;
     align-items: flex-start;
-
     gap: 20px;
-
     padding: 27px 30px;
-
     background: #e7ecd8;
-
     border-left: 5px solid #82a778;
     border-radius: 13px 24px 24px 13px;
 }
 
 .renda-dica-icone {
     color: #4e8a59;
-
     font-size: 2rem;
     line-height: 1;
 }
 
 .renda-dica h2 {
     margin-bottom: 10px;
-
     color: #345540;
-
     font-size: 1.25rem;
 }
 
 .renda-dica p {
     color: #566e59;
-
     font-size: 0.94rem;
     line-height: 1.75;
 }
 
-
-/* ========================================
-   15. VOLTAR À MINHA ÁREA
-======================================== */
-
 .renda-voltar {
     align-self: flex-start;
-
     padding: 10px 0;
-
     color: #326b4e;
-
     font-size: 0.92rem;
     font-weight: 800;
 }
@@ -904,146 +632,8 @@
     text-decoration: underline;
 }
 
+/* AÇÕES DOS RECEBIMENTOS */
 
-/* ========================================
-   16. RESPONSIVIDADE - TABLETS
-======================================== */
-
-@media (max-width: 1050px) {
-
-    .pagina-renda .painel-layout {
-        grid-template-columns: 205px minmax(0, 1fr);
-        gap: 22px;
-    }
-
-    .renda-valores {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .renda-total {
-        grid-column: 1 / -1;
-
-        border-left: 0;
-        border-bottom: 1px solid #496b73;
-    }
-
-    .renda-valores > div {
-        padding: 19px;
-    }
-
-    .renda-valores > div:first-child {
-        padding-left: 19px;
-    }
-
-    .renda-valor-menor:nth-child(2) {
-        border-left: 0;
-    }
-
-    .renda-registros-grade,
-    .renda-pendentes,
-    .renda-evolucao {
-        grid-template-columns: 1fr;
-    }
-
-}
-
-
-/* ========================================
-   17. RESPONSIVIDADE - CELULARES
-======================================== */
-
-@media (max-width: 760px) {
-
-    /* ========== ESTRUTURA GERAL ========== */
-
-    .pagina-renda .painel-layout {
-        width: calc(100% - 32px);
-
-        grid-template-columns: 1fr;
-
-        gap: 24px;
-        padding-top: 25px;
-    }
-
-
-    /* ========== APRESENTAÇÃO ========== */
-
-    .renda-apresentacao h1 {
-        font-size: clamp(2.3rem, 8vw, 3.2rem);
-    }
-
-    .renda-detalhe {
-        display: none;
-    }
-
-
-    /* ========== RESUMO ========== */
-
-    .renda-visao {
-        padding: 26px 22px;
-    }
-
-    .renda-visao-topo {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .renda-valores {
-        grid-template-columns: 1fr;
-    }
-
-    .renda-valores > div,
-    .renda-valores > div:first-child {
-        grid-column: auto;
-
-        padding: 21px 0;
-
-        border-left: none;
-    }
-
-    .renda-valores > div + div {
-        border-left: none;
-        border-top: 1px solid #496b73;
-    }
-
-    .renda-total {
-        border-bottom: none;
-    }
-
-
-    /* ========== DINHEIRO PREVISTO ========== */
-
-    .renda-prevista {
-        flex-direction: column;
-        align-items: stretch;
-
-        padding: 24px;
-    }
-
-
-    /* ========== HISTÓRICO ========== */
-
-    .renda-historico {
-        padding: 22px;
-    }
-
-    .renda-tabela {
-        min-width: 490px;
-    }
-
-
-    /* ========== PENDENTES E EVOLUÇÃO ========== */
-
-    .renda-pendentes,
-    .renda-evolucao {
-        padding: 24px;
-    }
-
-    .renda-dica {
-        padding: 22px;
-    }
-
-}
 .renda-pendente-item {
     display: flex;
     align-items: center;
@@ -1053,19 +643,10 @@
     padding: 16px;
 }
 
-.renda-pendente-descricao {
-    font-weight: 700;
-}
+.renda-pendente-descricao { font-weight: 700; }
+.renda-pendente-detalhes { font-size: 13px; color: #666; }
+.renda-pendente-valor { font-weight: 700; white-space: nowrap; }
 
-.renda-pendente-detalhes {
-    font-size: 13px;
-    color: #666;
-}
-
-.renda-pendente-valor {
-    font-weight: 700;
-    white-space: nowrap;
-}
 .renda-botao-receber {
     padding: 10px 14px;
     border: none;
@@ -1076,14 +657,9 @@
     cursor: pointer;
 }
 
-.renda-botao-receber:hover {
-    background: #285b4d;
-}
+.renda-botao-receber:hover { background: #285b4d; }
+.renda-botao-receber:disabled { opacity: 0.6; cursor: wait; }
 
-.renda-botao-receber:disabled {
-    opacity: 0.6;
-    cursor: wait;
-}
 .renda-botao-editar,
 .renda-botao-excluir {
     padding: 8px 12px;
@@ -1105,28 +681,483 @@
     border: 1px solid #e8b9b0;
 }
 
-.renda-botao-editar:hover {
-    background: #cce2b7;
-}
-
-.renda-botao-excluir:hover {
-    background: #f9d9d2;
-}
-
-.renda-botao-excluir:disabled {
-    opacity: 0.5;
-    cursor: wait;
-}
-
+.renda-botao-editar:hover { background: #cce2b7; }
+.renda-botao-excluir:hover { background: #f9d9d2; }
+.renda-botao-excluir:disabled { opacity: 0.5; cursor: wait; }
 
 /* ========================================
-   18. ACESSIBILIDADE
+   NOVO — PLANEJAMENTO POR RECEBIMENTOS
 ======================================== */
 
-@media (prefers-reduced-motion: reduce) {
+.b6-plano {
+    --b6-plano-ink: #19382b;
+    --b6-plano-muted: #53655b;
+    --b6-plano-line: #cddbd1;
 
+    min-width: 0;
+    max-width: 100%;
+    padding: clamp(16px, 3vw, 32px);
+    color: var(--b6-plano-ink);
+    background: #fffdf8;
+    border: 1px solid var(--b6-plano-line);
+    border-radius: 24px;
+    display: grid;
+    gap: 20px;
+    scroll-margin-top: 120px;
+    overflow-wrap: anywhere;
+}
+
+.b6-plano *,
+.b6-plano *::before,
+.b6-plano *::after {
+    box-sizing: border-box;
+}
+
+.b6-plano [hidden] { display: none !important; }
+
+.b6-plano h2,
+.b6-plano h3,
+.b6-plano p,
+.b6-plano dl,
+.b6-plano dd {
+    margin: 0;
+}
+
+.b6-plano h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.b6-plano h3 {
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.b6-plano p,
+.b6-plano small {
+    color: var(--b6-plano-muted);
+    line-height: 1.6;
+}
+
+.b6-plano .b6-plano-etiqueta {
+    color: #356d4b;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.b6-plano-topo,
+.b6-plano-nota,
+.b6-plano-orientacao,
+.b6-plano-exemplo {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+
+.b6-plano-nota,
+.b6-plano-orientacao {
+    padding: 16px;
+    background: #e8f1e5;
+    border-radius: 14px;
+}
+
+.b6-plano-detalhes {
+    min-width: 0;
+    border: 1px solid var(--b6-plano-line);
+    border-radius: 14px;
+}
+
+.b6-plano-detalhes summary {
+    padding: 16px;
+    cursor: pointer;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.b6-plano-detalhes > :not(summary) {
+    margin: 0 16px 16px;
+}
+
+.b6-plano-selo {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #f0e8d4;
+    color: #69531f;
+    font-size: 0.72rem;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+/* FORMULÁRIO DO SALÁRIO DIVIDIDO */
+
+.b6-plano-form {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.b6-plano-grade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.b6-plano-campo {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+.b6-plano-campo label,
+.b6-plano-parcela legend {
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.b6-plano-campo input,
+.b6-plano-campo select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px;
+    min-height: 46px;
+    border: 1px solid #aabfb0;
+    border-radius: 10px;
+    color: var(--b6-plano-ink);
+    background: #fff;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.b6-plano-campo input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.b6-plano-parcela {
+    min-width: 0;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--b6-plano-line);
+    border-radius: 12px;
+    display: grid;
+    gap: 12px;
+    background: #f5f8f2;
+}
+
+.b6-plano-parcela legend {
+    padding: 0 6px;
+}
+
+.b6-plano-botao {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    background: #c7f238;
+    color: #19382b;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-weight: 800;
+    white-space: normal;
+    cursor: pointer;
+}
+
+.b6-plano-botao:disabled {
+    background: #e5e9e2;
+    color: #59665d;
+    cursor: not-allowed;
+}
+
+.b6-plano :is(a, button, input, select, summary):focus-visible {
+    outline: 3px solid #477e60;
+    outline-offset: 3px;
+}
+
+.b6-plano .b6-plano-aviso {
+    font-size: 0.86rem;
+    padding: 12px 14px;
+    background: #f6f0df;
+    color: #5e4a20;
+    border-radius: 10px;
+}
+
+/* INDICADORES E RESULTADOS */
+
+.b6-plano-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.b6-plano-indicadores > div {
+    min-width: 0;
+    padding: 16px;
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    background: #edf3eb;
+    border: 1px solid #dce7db;
+    border-radius: 12px;
+}
+
+.b6-plano-indicadores dt {
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.b6-plano-indicadores dd {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.b6-plano-indicadores small { font-size: 0.78rem; }
+
+.b6-plano-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px;
+    background: #edf3eb;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+.b6-plano-total output,
+.b6-plano-total strong {
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.b6-plano-medidor {
+    height: 12px;
+    background: #e0e8de;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.b6-plano-medidor span {
+    display: block;
+    width: 90%;
+    height: 100%;
+    background: #ae642f;
+}
+
+.b6-plano-fatores {
+    margin: 0;
+    padding-left: 1.2em;
+    display: grid;
+    gap: 8px;
+}
+
+.b6-plano-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+}
+
+.b6-plano-link {
+    color: #245b3b;
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    max-width: 100%;
+}
+
+/* ========================================
+   RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 1100px) {
+    .b6-plano-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1050px) {
+
+    .pagina-renda .painel-layout {
+        grid-template-columns: 205px minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .renda-valores {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .renda-total {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-bottom: 1px solid #496b73;
+    }
+
+    .renda-valores > div,
+    .renda-valores > div:first-child {
+        padding: 19px;
+    }
+
+    .renda-valor-menor:nth-child(2) {
+        border-left: 0;
+    }
+
+    .renda-registros-grade,
+    .renda-pendentes,
+    .renda-evolucao {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ========================================
+   RESPONSIVIDADE — CELULARES
+======================================== */
+
+@media (max-width: 760px) {
+
+    .pagina-renda .painel-layout {
+        width: calc(100% - 32px);
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding-top: 25px;
+    }
+
+    .renda-apresentacao h1 {
+        font-size: clamp(2.3rem, 8vw, 3.2rem);
+    }
+
+    .renda-detalhe {
+        display: none;
+    }
+
+    .renda-visao {
+        padding: 26px 22px;
+    }
+
+    .renda-visao-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .renda-valores {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .renda-valores > div,
+    .renda-valores > div:first-child {
+        grid-column: auto;
+        padding: 21px 0;
+        border-left: none;
+    }
+
+    .renda-valores > div + div {
+        border-left: none;
+        border-top: 1px solid #496b73;
+    }
+
+    .renda-total {
+        border-bottom: none;
+    }
+
+    .renda-prevista {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 24px;
+    }
+
+    .renda-historico {
+        padding: 22px;
+    }
+
+    .renda-tabela {
+        min-width: 490px;
+    }
+
+    .renda-pendentes,
+    .renda-evolucao {
+        padding: 24px;
+    }
+
+    .renda-dica {
+        padding: 22px;
+    }
+
+    .b6-plano {
+        padding: 18px;
+        border-radius: 18px;
+        scroll-margin-top: 150px;
+    }
+
+    .b6-plano-campo input,
+    .b6-plano-campo select {
+        font-size: max(16px, 1rem);
+    }
+
+    .b6-plano-acoes {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 520px) {
+
+    .b6-plano-grade,
+    .b6-plano-indicadores {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .b6-plano {
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .b6-plano-detalhes summary {
+        padding: 12px;
+    }
+
+    .b6-plano-detalhes > :not(summary) {
+        margin-inline: 10px;
+    }
+
+    .b6-plano-parcela {
+        padding: 10px;
+    }
+
+    .b6-plano-campo input,
+    .b6-plano-campo select {
+        padding: 10px;
+    }
+}
+
+/* ACESSIBILIDADE — REDUÇÃO DE MOVIMENTOS */
+
+@media (prefers-reduced-motion: reduce) {
     .renda-registro-icone {
         transition: none;
     }
-
 }
+
+
+
+
+/* ========================================
+   REMOVER AVISOS INTERNOS DE DESENVOLVIMENTO
+======================================== */
+
+.b6-plano-selo,
+.b6-plano-aviso,
+#renda-dividida-aviso,
+#rf-planejamento-estado,
+#diag-periodo-estado {
+    display: none !important;
+}   
