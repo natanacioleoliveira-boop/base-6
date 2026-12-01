@@ -1391,6 +1391,7 @@
     background: #c6a765;
 }
 
+
 /* ========================================
    GRÁFICO DE GASTOS
 ======================================== */
@@ -1401,6 +1402,7 @@
     border-radius: 50%;
     margin: 20px auto;
 }
+
 
 /* ========================================
    LEGENDA COM VALORES
@@ -1428,6 +1430,10 @@
     flex-shrink: 0;
 }
 
+.gastos-legenda .legenda-cor {
+    flex-shrink: 0;
+}
+
 .gastos-categoria-nome {
     flex: 1;
     font-weight: 700;
@@ -1443,7 +1449,10 @@
     font-size: 0.85rem;
 }
 
-/* RESPEITAR OS ELEMENTOS OCULTOS */
+
+/* ========================================
+   RESPEITAR OS ELEMENTOS OCULTOS
+======================================== */
 
 #gastos-legenda-padrao[hidden],
 #gastos-categorias-valores[hidden],
@@ -1453,6 +1462,11 @@
     display: none !important;
 }
 
+
+/* ========================================
+   RESPONSIVIDADE - ATÉ 600PX
+======================================== */
+
 @media (max-width: 600px) {
 
     #gastos-categorias-valores li {
@@ -1461,6 +1475,29 @@
 
     .gastos-categoria-nome {
         min-width: 100px;
+    }
+
+}
+
+
+/* ========================================
+   RESPONSIVIDADE - ATÉ 480PX
+======================================== */
+
+@media (max-width: 480px) {
+
+    .gastos-legenda ul {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #gastos-grafico-real {
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    .gastos-legenda li {
+        min-width: 0;
+        overflow-wrap: anywhere;
     }
 
 }
