@@ -32,10 +32,10 @@
     <link rel="stylesheet" href="../css/minha-area.css">
 
     <link rel="stylesheet" href="../css/contas-vencimentos.css">
-    
+
 
     <style>
-        body{
+        body {
             visibility: hidden;
         }
     </style>
@@ -1199,6 +1199,52 @@
         </div>
 
     </footer>
+    <!-- ========================================
+     CANCELAR RECORRÊNCIA
+======================================== -->
+
+    <dialog class="cv-modal-recorrencia" id="cv-dialogo-recorrencia" aria-labelledby="cv-titulo-cancelamento">
+
+        <form id="cv-form-cancelar-recorrencia">
+
+            <h2 id="cv-titulo-cancelamento">
+                Cancelar recorrência?
+            </h2>
+
+            <p id="cv-recorrencia-selecionada"></p>
+
+            <p>
+                Os próximos vencimentos pendentes
+                dos meses seguintes serão removidos.
+
+                Os pagamentos realizados e as contas
+                do mês atual serão mantidos.
+            </p>
+
+            <input type="hidden" id="cv-recorrencia-id">
+
+            <p id="cv-mensagem-recorrencia" role="status" aria-live="polite" hidden>
+            </p>
+
+            <div class="cv-modal-acoes">
+
+                <button type="button" id="cv-voltar-recorrencia">
+
+                    Voltar
+
+                </button>
+
+                <button type="submit" id="cv-confirmar-recorrencia">
+
+                    Cancelar recorrência
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
 
     <script type="module" src="../js/auth.js"></script>
     <script type="module" src="../js/contas-vencimentos.js"></script>

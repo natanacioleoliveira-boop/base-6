@@ -1402,3 +1402,126 @@
     }
 
 }
+
+/* ========================================
+   RECORRÊNCIA MENSAL
+======================================== */
+
+.cv-recorrencia-info {
+    display: block;
+    margin-top: 8px;
+    color: #35684c;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.cv-cancelar-recorrencia {
+    padding: 9px 12px;
+    margin-top: 10px;
+
+    background: transparent;
+    color: #b42318;
+
+    border: 1px solid #b42318;
+    border-radius: 9px;
+
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.cv-cancelar-recorrencia:hover {
+    background: #b42318;
+    color: #ffffff;
+}
+
+/* ========================================
+   MODAL DE CANCELAMENTO
+======================================== */
+
+.cv-modal-recorrencia {
+    position: fixed;
+    inset: 0;
+
+    width: min(460px, calc(100% - 32px));
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 28px;
+
+    background: #fffdf9;
+    color: #19382b;
+
+    border: none;
+    border-radius: 22px;
+
+    box-shadow: 0 20px 60px #00000040;
+}
+
+.cv-modal-recorrencia::backdrop {
+    background: #10271dcc;
+    backdrop-filter: blur(4px);
+}
+
+.cv-modal-recorrencia h2 {
+    margin-bottom: 16px;
+    font-size: 1.5rem;
+}
+
+.cv-modal-recorrencia p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+#cv-recorrencia-selecionada {
+    font-weight: 800;
+}
+
+.cv-modal-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.cv-modal-acoes button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#cv-voltar-recorrencia {
+    background: #ffffff;
+    color: #19382b;
+    border: 1px solid #b7c9bd;
+}
+
+#cv-confirmar-recorrencia {
+    background: #b42318;
+    color: #ffffff;
+    border: 1px solid #b42318;
+}
+
+.cv-modal-acoes button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cv-modal-acoes button:focus-visible,
+.cv-cancelar-recorrencia:focus-visible {
+    outline: 3px solid #54876b;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   ESTADOS OCULTOS
+======================================== */
+
+.pagina-contas [hidden] {
+    display: none !important;
+}

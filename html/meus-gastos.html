@@ -29,13 +29,13 @@
     <link rel="stylesheet" href="../css/minha-area.css">
 
     <link rel="stylesheet" href="../css/meus-gastos.css">
-    
+
 
     <link rel="stylesheet" href="../css/estados-financeiros.css">
 
 
     <style>
-        body{
+        body {
             visibility: hidden;
         }
     </style>
@@ -682,7 +682,8 @@
                                 Categorias dos seus gastos
                             </p>
 
-                            <ul>
+                            <ul id="gastos-legenda-padrao">
+
                                 <li>
                                     <span class="legenda-cor cor-alimentacao" aria-hidden="true"></span>
                                     Alimentação
@@ -704,12 +705,26 @@
                                 </li>
 
                                 <li>
-                                    <span class="legenda-cor cor-outros" aria-hidden="true"></span>
-                                    Outras despesas
+                                    <span class="legenda-cor cor-educacao" aria-hidden="true"></span>
+                                    Educação
                                 </li>
-                            </ul>
 
-                            <!-- RESULTADOS POR CATEGORIA -->
+                                <li>
+                                    <span class="legenda-cor cor-lazer" aria-hidden="true"></span>
+                                    Lazer
+                                </li>
+
+                                <li>
+                                    <span class="legenda-cor cor-dividas" aria-hidden="true"></span>
+                                    Dívidas e parcelas
+                                </li>
+
+                                <li>
+                                    <span class="legenda-cor cor-outros" aria-hidden="true"></span>
+                                    Outros
+                                </li>
+
+                            </ul>
 
                             <ul id="gastos-categorias-valores" class="lista-resultado" hidden>
                             </ul>
@@ -719,9 +734,10 @@
                                 Os valores de cada categoria
                                 aparecerão após o primeiro
                                 registro de despesa.
+
                             </p>
+
                         </div>
-                    </div>
                 </section>
 
 
@@ -1093,12 +1109,16 @@
             </a>
         </div>
     </footer>
+    
 
     <script type="module" src="../js/auth.js"></script>
     <script type="module" src="../js/meus-gastos.js"></script>
     <script src="../js/spake.js" defer></script>
     <script src="../js/acessibilidade.js" defer></script>
+
+
     
+
 </body>
 
 </html>

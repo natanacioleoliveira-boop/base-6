@@ -1355,3 +1355,112 @@
     }
 
 }
+/* ========================================
+   CORES FIXAS DAS CATEGORIAS
+======================================== */
+
+.cor-alimentacao {
+    background: #d78768;
+}
+
+.cor-moradia {
+    background: #598e7b;
+}
+
+.cor-transporte {
+    background: #729bc5;
+}
+
+.cor-saude {
+    background: #9e86bd;
+}
+
+.cor-educacao {
+    background: #4757a8;
+}
+
+.cor-lazer {
+    background: #d79b35;
+}
+
+.cor-dividas {
+    background: #b45462;
+}
+
+.cor-outros {
+    background: #c6a765;
+}
+
+/* ========================================
+   GRÁFICO DE GASTOS
+======================================== */
+
+#gastos-grafico-real {
+    width: min(220px, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    margin: 20px auto;
+}
+
+/* ========================================
+   LEGENDA COM VALORES
+======================================== */
+
+#gastos-categorias-valores {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+#gastos-categorias-valores li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 10px;
+}
+
+#gastos-categorias-valores .legenda-cor {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.gastos-categoria-nome {
+    flex: 1;
+    font-weight: 700;
+}
+
+.gastos-categoria-valor {
+    font-weight: 700;
+    color: #19382b;
+}
+
+.gastos-categoria-percentual {
+    color: #465f67;
+    font-size: 0.85rem;
+}
+
+/* RESPEITAR OS ELEMENTOS OCULTOS */
+
+#gastos-legenda-padrao[hidden],
+#gastos-categorias-valores[hidden],
+#gastos-grafico-real[hidden],
+#gastos-grafico-vazio[hidden],
+#gastos-categorias-vazio[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+
+    #gastos-categorias-valores li {
+        flex-wrap: wrap;
+    }
+
+    .gastos-categoria-nome {
+        min-width: 100px;
+    }
+
+}

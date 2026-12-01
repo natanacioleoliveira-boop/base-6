@@ -692,92 +692,241 @@ async function excluirGasto(gasto) {
 // =====================================
 
 function mostrarCategorias() {
-    const mes = mesAtual();
 
-    const pagos = gastos.filter(g =>
-        g.status === "pago" &&
-        (g.data_pagamento || g.data || "").slice(0, 7) === mes
+    const grafico = document.getElementById(
+        "gastos-grafico-real"
     );
+
+    const graficoVazio = document.getElementById(
+        "gastos-grafico-vazio"
+    );
+
+    const legenda = document.getElementById(
+        "gastos-categorias-valores"
+    );
+
+    const legendaPadrao = document.getElementById(
+        "gastos-legenda-padrao"
+    );
+
+    const aviso = document.getElementById(
+        "gastos-categorias-vazio"
+    );
+
+    if (!grafico || !legenda) return;
+
+    // CORES FIXAS DE CADA CATEGORIA
+
+    const cores = {
+
+        alimentacao: "#d78768",
+        moradia: "#598e7b",
+        transporte: "#729bc5",
+        saude: "#9e86bd",
+        educacao: "#4757a8",
+        lazer: "#d79b35",
+        dividas: "#b45462",
+        outros: "#c6a765"
+
+    };
+
+    const nomes = {
+
+        alimentacao: "Alimentação",
+        moradia: "Moradia",
+        transporte: "Transporte",
+        saude: "Saúde",
+        educacao: "Educação",
+        lazer: "Lazer",
+        dividas: "Dívidas e parcelas",
+        outros: "Outros"
+
+    };
+
+    // IDENTIFICAR O MÊS ATUAL
+
+    const hoje = new Date();
+
+    const mesAtual =
+        `${hoje.getFullYear()}-` +
+        `${String(hoje.getMonth() + 1).padStart(2, "0")}`;
+
+    // FILTRAR GASTOS PAGOS DO MÊS
+
+    const gastosPagos = gastos.filter(gasto => {
+
+        const data =
+            gasto.data_pagamento || gasto.data;
+
+        return (
+            gasto.status === "pago" &&
+            typeof data === "string" &&
+            data.slice(0, 7) === mesAtual
+        );
+
+    });
+
+    // AGRUPAR VALORES POR CATEGORIA
 
     const valores = {};
 
-    for (const gasto of pagos) {
-        valores[gasto.categoria] =
-            (valores[gasto.categoria] || 0) +
-            Number(gasto.valor);
-    }
+    gastosPagos.forEach(gasto => {
 
-    const itens = Object.entries(valores)
-        .sort((a, b) => b[1] - a[1]);
+        const categoria = Object.hasOwn(
+            cores,
+            gasto.categoria
+        )
+            ? gasto.categoria
+            : "outros";
 
-    const vazio = $("gastos-grafico-vazio");
-    const grafico = $("gastos-grafico-real");
-    const lista = $("gastos-categorias-valores");
-    const aviso = $("gastos-categorias-vazio");
+        const valor = Math.round(
+            Number(gasto.valor) * 100
+        );
 
-    lista.replaceChildren();
+        if (!Number.isFinite(valor) || valor <= 0) {
+            return;
+        }
 
-    vazio.hidden = itens.length > 0;
-    grafico.hidden = itens.length === 0;
-    lista.hidden = itens.length === 0;
-    aviso.hidden = itens.length > 0;
+        valores[categoria] =
+            (valores[categoria] || 0) + valor;
 
-    if (!itens.length) {
-        grafico.replaceChildren();
-        return;
-    }
+    });
+
+    // ORDENAR DO MAIOR PARA O MENOR
+
+    const itens = Object.entries(valores).sort(
+        (a, b) => b[1] - a[1]
+    );
+
+    // CALCULAR TOTAL
 
     const total = itens.reduce(
-        (s, [, v]) => s + v,
+        (soma, [, valor]) => soma + valor,
         0
     );
 
-    const cores = [
-        "#147d52",
-        "#38a169",
-        "#9bd8b5",
-        "#b7a35b",
-        "#6b9f89",
-        "#8cbb99",
-        "#c5d9ce",
-        "#557b69"
-    ];
+    // LIMPAR RESULTADOS ANTERIORES
 
-    let acumulado = 0;
+    legenda.replaceChildren();
 
-    const fatias = itens.map(([, valor], i) => {
-        const inicio = acumulado;
+    const possuiDados = total > 0;
 
-        acumulado += valor / total * 100;
+    grafico.hidden = !possuiDados;
+    legenda.hidden = !possuiDados;
 
-        return `${cores[i % cores.length]} ${inicio}% ${acumulado}%`;
-    });
+    if (graficoVazio) {
+        graficoVazio.hidden = possuiDados;
+    }
 
-    grafico.style.width = "180px";
-    grafico.style.height = "180px";
-    grafico.style.borderRadius = "50%";
-    grafico.style.background =
-        `conic-gradient(${fatias.join(", ")})`;
+    if (legendaPadrao) {
+        legendaPadrao.hidden = possuiDados;
+    }
 
-    grafico.setAttribute("role", "img");
+    if (aviso) {
+        aviso.hidden = possuiDados;
+    }
 
-    grafico.setAttribute(
-        "aria-label",
-        "Distribuição de gastos pagos neste mês por categoria. Confira os valores na lista."
-    );
+    if (!possuiDados) {
 
-    for (const [categoria, valor] of itens) {
+        grafico.style.background = "";
+
+        return;
+
+    }
+
+    // MONTAR GRÁFICO
+
+    let inicio = 0;
+
+    const partes = [];
+
+    itens.forEach(([categoria, valor], indice) => {
+
+        const porcentagem =
+            (valor / total) * 100;
+
+        const fim = indice === itens.length - 1
+            ? 100
+            : inicio + porcentagem;
+
+        const cor = cores[categoria];
+
+        partes.push(
+            `${cor} ${inicio}% ${fim}%`
+        );
+
+        inicio = fim;
+
+        // CRIAR ITEM DA LEGENDA
+
         const li = document.createElement("li");
 
-        li.textContent =
-            `${categorias[categoria] || categoria}: ` +
-            `${moeda(valor)} ` +
-            `(${(valor / total * 100).toFixed(1).replace(".", ",")}%)`;
+        // MARCADOR COLORIDO
 
-        lista.appendChild(li);
-    }
+        const marcador = document.createElement("span");
+
+        marcador.className = "legenda-cor";
+
+        marcador.style.backgroundColor = cor;
+
+        marcador.setAttribute("aria-hidden", "true");
+
+        // NOME DA CATEGORIA
+
+        const nome = document.createElement("span");
+
+        nome.className = "gastos-categoria-nome";
+
+        nome.textContent = nomes[categoria];
+
+        // VALOR
+
+        const valorTexto = document.createElement("span");
+
+        valorTexto.className = "gastos-categoria-valor";
+
+        valorTexto.textContent =
+            (valor / 100).toLocaleString("pt-BR", {
+
+                style: "currency",
+                currency: "BRL"
+
+            });
+
+        // PORCENTAGEM
+
+        const percentualTexto =
+            document.createElement("span");
+
+        percentualTexto.className =
+            "gastos-categoria-percentual";
+
+        percentualTexto.textContent =
+            porcentagem.toLocaleString("pt-BR", {
+
+                maximumFractionDigits: 1
+
+            }) + "%";
+
+        // ADICIONAR ELEMENTOS
+
+        li.append(
+            marcador,
+            nome,
+            valorTexto,
+            percentualTexto
+        );
+
+        legenda.appendChild(li);
+
+    });
+
+    // APLICAR CORES AO GRÁFICO
+
+    grafico.style.background =
+        `conic-gradient(${partes.join(", ")})`;
+
 }
-
 // =====================================
 // EVENTOS DOS FORMULÁRIOS
 // =====================================
