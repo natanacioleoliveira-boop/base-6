@@ -1220,3 +1220,91 @@
     background: #8270ac;
     border-radius: 6px;
 }
+
+/* ==========================================
+   PROTEÇÃO VISUAL DA PÁGINA
+========================================== */
+
+body.pagina-renda {
+    visibility: hidden;
+}
+
+/* ==========================================
+   CHECKBOX DE RECORRÊNCIA
+========================================== */
+
+.renda-recorrencia {
+    margin: 12px 0;
+}
+
+.renda-recorrencia label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.renda-recorrencia input[type="checkbox"] {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    display: inline-block !important;
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: 20px !important;
+    height: 20px !important;
+    min-width: 20px;
+    margin: 0 !important;
+    padding: 0 !important;
+    accent-color: #17643d;
+    cursor: pointer;
+    flex: 0 0 20px;
+}
+
+.renda-recorrencia input[type="checkbox"]:focus-visible {
+    outline: 2px solid #17643d;
+    outline-offset: 4px;
+}
+
+/* ==========================================
+   PAINEL DE RECORRÊNCIAS
+========================================== */
+
+#renda-recorrencias-ativas {
+    display: block;
+}
+
+#renda-recorrencias-lista {
+    margin-top: 20px;
+}
+
+#renda-recorrencias-lista:empty {
+    display: none;
+}
+
+#renda-recorrencias-mensagem {
+    margin-top: 15px;
+}
+
+#renda-recorrencias-mensagem:empty {
+    display: none;
+}
+
+/* ==========================================
+   MENSAGENS DOS FORMULÁRIOS
+========================================== */
+
+.mensagem-formulario.erro {
+    color: #a52b23;
+}
+
+.mensagem-formulario.sucesso {
+    color: #17643d;
+}
+
+.renda-recorrencia input:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed;
+}

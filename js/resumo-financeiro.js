@@ -296,7 +296,7 @@ function atualizarPlanejamento(saldo) {
             "rf-planejamento-estado",
             (
                 erroRecorrencia
-                    ? "Não foi possível atualizar as contas recorrentes. Confira seus vencimentos e recarregue a página."
+                    ? "Não foi possível atualizar todas as recorrências. Confira suas rendas e contas e recarregue a página."
                     : "Registre a data do seu próximo recebimento para calcular as contas até lá."
             ) + atraso
         );
@@ -440,10 +440,9 @@ function atualizarContas() {
         const li = document.createElement("li");
 
         li.textContent =
-            `${c.descricao} — ${moeda(c.valor)} — ${dataBR(c.data)}${
-                dia(c.data) < hojeISO()
-                    ? " (atrasada)"
-                    : ""
+            `${c.descricao} — ${moeda(c.valor)} — ${dataBR(c.data)}${dia(c.data) < hojeISO()
+                ? " (atrasada)"
+                : ""
             }`;
 
         lista.append(li);
@@ -561,21 +560,28 @@ async function carregarDados() {
 
     usuarioId = data.user.id;
 
-    // ATUALIZAR CONTAS RECORRENTES
+    // ATUALIZAR CONTAS E RENDAS RECORRENTES
 
     erroRecorrencia = false;
 
-    try {
-        const { error } = await supabase.rpc(
-            "gerar_contas_recorrentes"
-        );
+    for (const funcao of [
+        "gerar_contas_recorrentes",
+        "gerar_rendas_recorrentes"
+    ]) {
 
-        if (error) throw error;
+        try {
 
-    } catch (e) {
-        erroRecorrencia = true;
+            const { error } = await supabase.rpc(funcao);
 
-        console.error("Erro nas recorrências:", e);
+            if (error) throw error;
+
+        } catch (e) {
+
+            erroRecorrencia = true;
+
+            console.error(`Erro em ${funcao}:`, e);
+
+        }
     }
 
     // BUSCAR RENDAS E GASTOS
