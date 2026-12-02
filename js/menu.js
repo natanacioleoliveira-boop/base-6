@@ -1,4 +1,9 @@
 import { supabase } from "./supabase.js";
+import { avisarB6 } from "./modais.js";
+
+// ==========================================
+// MENU DE NAVEGAÇÃO — BASE 6
+// ==========================================
 
 const container = document.querySelector("#conta-container");
 const botaoConta = document.querySelector("#botaoConta");
@@ -9,7 +14,9 @@ const sairConta = document.querySelector("#sairConta");
 let usuarioLogado = false;
 
 
+// ==========================================
 // FECHAR MENU
+// ==========================================
 
 function fecharMenu() {
 
@@ -20,7 +27,9 @@ function fecharMenu() {
 }
 
 
+// ==========================================
 // ATUALIZAR PERFIL
+// ==========================================
 
 function atualizarMenu(session) {
 
@@ -29,11 +38,13 @@ function atualizarMenu(session) {
     if (usuarioLogado) {
 
         textoConta.textContent = "Meu perfil";
+
         botaoConta.href = "resumo-financeiro.html";
 
     } else {
 
         textoConta.textContent = "Entrar";
+
         botaoConta.href = "login.html";
 
         fecharMenu();
@@ -43,7 +54,9 @@ function atualizarMenu(session) {
 }
 
 
+// ==========================================
 // VERIFICAR LOGIN
+// ==========================================
 
 async function verificarUsuario() {
 
@@ -52,6 +65,7 @@ async function verificarUsuario() {
     if (error) {
 
         console.error(error);
+
         return;
 
     }
@@ -61,7 +75,9 @@ async function verificarUsuario() {
 }
 
 
-// ABRIR E FECHAR AO CLICAR NO PERFIL
+// ==========================================
+// ABRIR E FECHAR MENU
+// ==========================================
 
 botaoConta.addEventListener("click", function (event) {
 
@@ -107,7 +123,9 @@ container.addEventListener("keydown", function (event) {
 });
 
 
+// ==========================================
 // SAIR DA CONTA
+// ==========================================
 
 sairConta.addEventListener("click", async function () {
 
@@ -116,7 +134,8 @@ sairConta.addEventListener("click", async function () {
     if (error) {
 
         console.error(error);
-        alert("Não foi possível sair da conta.");
+
+        avisarB6("Não foi possível sair da conta.");
 
         return;
 
@@ -127,7 +146,9 @@ sairConta.addEventListener("click", async function () {
 });
 
 
+// ==========================================
 // MONITORAR LOGIN E LOGOUT
+// ==========================================
 
 supabase.auth.onAuthStateChange(function (evento, session) {
 

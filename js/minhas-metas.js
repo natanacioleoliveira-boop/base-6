@@ -1,5 +1,6 @@
 
 import { supabase } from "./supabase.js";
+import { avisarB6, confirmarB6, perguntarB6 } from "./modais.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -240,13 +241,24 @@ $("metas-form-criar").addEventListener("submit", async (event) => {
     event.target.reset();
     await carregarMetas();
 
-    mensagem("metas-mensagem-criacao", "Meta criada com sucesso!");
+      mensagem("metas-mensagem-criacao", "Meta criada com sucesso!");
+
+    // OCULTAR MENSAGEM APÓS 3 SEGUNDOS
+
+    setTimeout(() => {
+        const aviso = $("metas-mensagem-criacao");
+
+        if (aviso.textContent === "Meta criada com sucesso!") {
+            limparMensagem("metas-mensagem-criacao");
+        }
+    }, 3000);
+
   } catch (error) {
     mensagem("metas-mensagem-criacao", erroTexto(error), true);
   } finally {
     botao.disabled = false;
   }
-});
+}); 
 
 // BOTÕES DAS METAS
 $("metas-lista-ativas").addEventListener("click", async (event) => {
@@ -474,3 +486,155 @@ async function iniciar() {
 }
 
 iniciar();
+
+
+
+
+// ==========================================
+// EXCLUIR METAS — BASE 6
+// ==========================================
+
+let excluindoMeta = false;
+
+async function excluirMeta(event) {
+
+    const botao = event.target.closest(
+        '[data-acao="excluir-meta"]'
+    );
+
+    if (!botao || excluindoMeta || !usuario) return;
+
+
+    // IDENTIFICAR A META
+
+    const meta = obterMeta(
+        botao.closest("li[data-id]")?.dataset.id
+    );
+
+    if (!meta) return;
+
+
+    // VERIFICAR VALOR RESERVADO
+
+    const reservado = Number(
+        meta.valor_reservado || 0
+    );
+
+    const aviso = reservado > 0
+
+        ? `\n\n${moeda(reservado)} deixarão de constar no total reservado das metas.`
+
+        : "";
+
+
+    // CONFIRMAR EXCLUSÃO
+
+    if (!confirm(
+        `Deseja excluir a meta "${meta.nome}" definitivamente?${aviso}`
+    )) return;
+
+
+    // BLOQUEAR CLIQUES REPETIDOS
+
+    excluindoMeta = true;
+
+    botao.disabled = true;
+
+
+    try {
+
+        // EXCLUIR META DO SUPABASE
+
+        const { data, error } = await supabase
+
+            .from("metas")
+
+            .delete()
+
+            .eq("id", meta.id)
+
+            .eq("user_id", usuario.id)
+
+            .eq("status", meta.status)
+
+            .eq("valor_reservado", meta.valor_reservado)
+
+            .select("id");
+
+
+        if (error) throw error;
+
+
+        // VERIFICAR SE A EXCLUSÃO FUNCIONOU
+
+        if (data?.length !== 1) {
+
+            alert(
+                "Não foi possível excluir a meta. Recarregue a página e confira as permissões ou alterações recentes."
+            );
+
+            return;
+
+        }
+
+
+        // ATUALIZAR METAS E INDICADORES
+
+        metas = metas.filter(
+            item => item.id !== meta.id
+        );
+
+        renderizar();
+
+        
+        limparMensagem("metas-mensagem-criacao");
+
+
+        // CONFIRMAR SUCESSO
+
+        alert("Meta excluída com sucesso!");
+
+
+    } catch (error) {
+
+        console.error(
+            "Erro ao excluir meta:",
+            error
+        );
+
+        alert(
+            "Não foi possível confirmar a exclusão. Recarregue a página para conferir."
+        );
+
+
+    } finally {
+
+        excluindoMeta = false;
+
+        botao.disabled = false;
+
+    }
+
+}
+
+
+// ==========================================
+// HABILITAR EXCLUSÃO EM TODAS AS METAS
+// ==========================================
+
+for (const id of [
+
+    "metas-lista-ativas",
+
+    "metas-lista-pausadas",
+
+    "metas-lista-concluidas"
+
+]) {
+
+    $(id).addEventListener(
+        "click",
+        excluirMeta
+    );
+
+}

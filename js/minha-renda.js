@@ -1,5 +1,6 @@
 
 import { supabase } from "./supabase.js";
+import { avisarB6, confirmarB6, perguntarB6 } from "./modais.js";
 
 // ==========================================
 // 1. ELEMENTOS DO HTML
@@ -848,3 +849,447 @@ formulario.addEventListener("submit", async function (event) {
 // ==========================================
 
 carregarRendas();
+
+
+
+
+
+// ==========================================
+// 8. SALÁRIO DIVIDIDO — BASE 6
+// ==========================================
+
+const formDividido = document.querySelector(
+    "#form-renda-dividida"
+);
+
+const botaoDividido = document.querySelector(
+    "#renda-dividida-salvar"
+);
+
+const totalDividido = document.querySelector(
+    "#renda-dividida-total"
+);
+
+
+// ==========================================
+// 9. REMOVER AVISOS INTERNOS
+// ==========================================
+
+document.querySelector(
+    "#renda-dividida .b6-plano-selo"
+)?.remove();
+
+document.querySelector(
+    "#renda-dividida-aviso"
+)?.remove();
+
+
+// ORIENTAÇÃO AO USUÁRIO
+
+const notaDividida = document.querySelector(
+    "#renda-dividida .b6-plano-nota"
+);
+
+if (notaDividida) {
+
+    notaDividida.replaceChildren();
+
+    const titulo = document.createElement("strong");
+
+    titulo.textContent =
+        "Organize seu salário por datas.";
+
+    const texto = document.createElement("p");
+
+    texto.textContent =
+        "Registre cada parte do salário sem cadastrar novamente o valor total.";
+
+    notaDividida.append(titulo, texto);
+
+}
+
+
+// ==========================================
+// 10. MENSAGENS DO FORMULÁRIO
+// ==========================================
+
+const mensagemDividida = document.createElement("p");
+
+mensagemDividida.id = "mensagem-renda-dividida";
+
+mensagemDividida.className = "mensagem-formulario";
+
+mensagemDividida.setAttribute("role", "status");
+
+mensagemDividida.hidden = true;
+
+formDividido.appendChild(mensagemDividida);
+
+formDividido.setAttribute(
+    "aria-describedby",
+    mensagemDividida.id
+);
+
+
+// EXIBIR MENSAGEM
+
+function mostrarMensagemDividida(texto, erro = false) {
+
+    mensagemDividida.textContent = texto;
+
+    mensagemDividida.classList.toggle("erro", erro);
+
+    mensagemDividida.classList.toggle("sucesso", !erro);
+
+    mensagemDividida.hidden = !texto;
+
+}
+
+
+// ==========================================
+// 11. CALCULAR TOTAL AUTOMATICAMENTE
+// ==========================================
+
+function calcularTotalDividido() {
+
+    const valor1 = Number(
+        document.querySelector(
+            "#renda-dividida-valor-1"
+        ).value
+    ) || 0;
+
+    const valor2 = Number(
+        document.querySelector(
+            "#renda-dividida-valor-2"
+        ).value
+    ) || 0;
+
+    const total = (
+        Math.round(valor1 * 100) +
+        Math.round(valor2 * 100)
+    ) / 100;
+
+    totalDividido.textContent = formatarMoeda(total);
+
+}
+
+formDividido.addEventListener(
+    "input",
+    calcularTotalDividido
+);
+
+calcularTotalDividido();
+
+
+// ==========================================
+// 12. VALIDAR DATAS
+// ==========================================
+
+function validarDataDividida(data) {
+
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) {
+        return false;
+    }
+
+    const valor = new Date(data);
+
+    return !isNaN(valor.getTime()) &&
+        valor.toISOString().slice(0, 10) === data;
+
+}
+
+
+// DATA ATUAL
+
+function hojeRendaDividida() {
+
+    const hoje = new Date();
+
+    return [
+        hoje.getFullYear(),
+        String(hoje.getMonth() + 1).padStart(2, "0"),
+        String(hoje.getDate()).padStart(2, "0")
+    ].join("-");
+
+}
+
+
+// ==========================================
+// 13. SALVAR OS DOIS RECEBIMENTOS
+// ==========================================
+
+let salvandoDividido = false;
+
+formDividido.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    if (salvandoDividido) return;
+
+    if (!formDividido.reportValidity()) return;
+
+    mostrarMensagemDividida("");
+
+
+    // INFORMAÇÕES GERAIS
+
+    const descricao = document.querySelector(
+        "#renda-dividida-descricao"
+    ).value.trim();
+
+    const tipo = document.querySelector(
+        "#renda-dividida-tipo"
+    ).value;
+
+
+    // PRIMEIRO PAGAMENTO
+
+    const valor1 = Number(
+        document.querySelector(
+            "#renda-dividida-valor-1"
+        ).value
+    );
+
+    const data1 = document.querySelector(
+        "#renda-dividida-data-1"
+    ).value;
+
+    const status1 = document.querySelector(
+        "#renda-dividida-status-1"
+    ).value;
+
+
+    // SEGUNDO PAGAMENTO
+
+    const valor2 = Number(
+        document.querySelector(
+            "#renda-dividida-valor-2"
+        ).value
+    );
+
+    const data2 = document.querySelector(
+        "#renda-dividida-data-2"
+    ).value;
+
+    const status2 = document.querySelector(
+        "#renda-dividida-status-2"
+    ).value;
+
+
+    // VALIDAR INFORMAÇÕES
+
+    if (
+        !descricao ||
+        descricao.length > 86 ||
+        !["fixa", "variavel"].includes(tipo) ||
+        !Number.isFinite(valor1) ||
+        !Number.isFinite(valor2) ||
+        valor1 <= 0 ||
+        valor2 <= 0 ||
+        Math.abs(valor1 * 100 - Math.round(valor1 * 100)) > 0.0001 ||
+        Math.abs(valor2 * 100 - Math.round(valor2 * 100)) > 0.0001 ||
+        !validarDataDividida(data1) ||
+        !validarDataDividida(data2) ||
+        !["recebido", "previsto"].includes(status1) ||
+        !["recebido", "previsto"].includes(status2)
+    ) {
+
+        mostrarMensagemDividida(
+            "Confira os campos e utilize um nome de até 86 caracteres.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    // IMPEDIR DATAS IGUAIS
+
+    if (data1 === data2) {
+
+        mostrarMensagemDividida(
+            "Escolha datas diferentes para os pagamentos.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    // VALIDAR RECEBIMENTOS FUTUROS
+
+    const hoje = hojeRendaDividida();
+
+    if (
+        (status1 === "recebido" && data1 > hoje) ||
+        (status2 === "recebido" && data2 > hoje)
+    ) {
+
+        mostrarMensagemDividida(
+            "Pagamentos futuros devem ser registrados como previstos.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    // BLOQUEAR ENVIOS REPETIDOS
+
+    salvandoDividido = true;
+
+    botaoDividido.disabled = true;
+
+    botaoDividido.textContent = "Salvando...";
+
+
+    try {
+
+        // IDENTIFICAR USUÁRIO
+
+        const { data: usuarioData, error: erroUsuario } =
+            await supabase.auth.getUser();
+
+        if (erroUsuario || !usuarioData?.user) {
+
+            mostrarMensagemDividida(
+                "Entre novamente na sua conta para continuar.",
+                true
+            );
+
+            return;
+
+        }
+
+        const usuarioId = usuarioData.user.id;
+
+
+        // ORGANIZAR OS DOIS RECEBIMENTOS
+
+        const recebimentos = [
+
+            {
+                user_id: usuarioId,
+
+                descricao: descricao + " — 1ª parte",
+
+                tipo: tipo,
+
+                valor: valor1,
+
+                data: data1,
+
+                status: status1,
+
+                data_recebimento:
+                    status1 === "recebido"
+                        ? data1
+                        : null
+            },
+
+            {
+                user_id: usuarioId,
+
+                descricao: descricao + " — 2ª parte",
+
+                tipo: tipo,
+
+                valor: valor2,
+
+                data: data2,
+
+                status: status2,
+
+                data_recebimento:
+                    status2 === "recebido"
+                        ? data2
+                        : null
+            }
+
+        ];
+
+
+        // SALVAR NA TABELA EXISTENTE DO SUPABASE
+
+        const { error } = await supabase
+            .from("rendas")
+            .insert(recebimentos);
+
+        if (error) {
+
+            console.error(
+                "Erro ao salvar salário dividido:",
+                error
+            );
+
+            mostrarMensagemDividida(
+                "Não foi possível confirmar o cadastro. Confira seus registros antes de tentar novamente.",
+                true
+            );
+
+            return;
+
+        }
+
+
+        // LIMPAR FORMULÁRIO
+
+        formDividido.reset();
+
+        calcularTotalDividido();
+
+
+        // CONFIRMAR CADASTRO
+
+        mostrarMensagemDividida(
+            "Os dois pagamentos foram cadastrados com sucesso!"
+        );
+
+
+        // ATUALIZAR HISTÓRICO E INDICADORES
+
+        try {
+
+            await carregarRendas();
+
+        } catch (erroAtualizacao) {
+
+            console.error(erroAtualizacao);
+
+            mostrarMensagemDividida(
+                "Pagamentos salvos. Recarregue a página para atualizar seus registros."
+            );
+
+        }
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        mostrarMensagemDividida(
+            "Confira sua conexão e seus registros antes de tentar novamente.",
+            true
+        );
+
+    } finally {
+
+        salvandoDividido = false;
+
+        botaoDividido.disabled = false;
+
+        botaoDividido.textContent =
+            "Salvar os dois pagamentos";
+
+    }
+
+});
+
+
+// ==========================================
+// 14. HABILITAR O FORMULÁRIO
+// ==========================================
+
+botaoDividido.disabled = false;

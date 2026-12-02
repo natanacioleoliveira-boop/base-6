@@ -1,5 +1,6 @@
 
 import { supabase } from "./supabase.js";
+import { avisarB6, confirmarB6, perguntarB6 } from "./modais.js";
 
 // BASE 6 — MEUS GASTOS
 
