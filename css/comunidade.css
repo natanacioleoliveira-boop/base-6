@@ -1864,3 +1864,31 @@ button.comunidade-botao:not(:disabled):hover {
         align-items: flex-end;
     }
 }
+
+
+
+/* ========================================
+   OCULTAR FORMULÁRIO DE SUGESTÕES
+======================================== */
+
+#enviar-ideia,
+.participacao-card:has(a[href="#enviar-ideia"]) {
+    display: none !important;
+}
+
+
+
+
+/* ========================================
+   ORGANIZAÇÃO DOS CARTÕES DE PARTICIPAÇÃO
+======================================== */
+
+.participacao-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 900px) {
+    .participacao-grid {
+        grid-template-columns: 1fr;
+    }
+}

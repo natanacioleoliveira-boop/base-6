@@ -1161,3 +1161,62 @@
 #diag-periodo-estado {
     display: none !important;
 }   
+
+
+
+
+
+/* ========================================
+   GRÁFICO DE EVOLUÇÃO DA RENDA
+======================================== */
+
+.renda-evolucao-ilustracao {
+    height: auto;
+    min-height: 165px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: none;
+}
+
+.renda-evolucao [hidden] {
+    display: none !important;
+}
+
+#renda-grafico-real {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    min-height: 0;
+}
+
+.renda-grafico-linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+}
+
+.renda-grafico-linha small {
+    color: #4f456b;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+}
+
+.renda-grafico-linha strong {
+    color: #4f456b;
+    font-size: 0.85rem;
+}
+
+.renda-grafico-trilho {
+    grid-column: 1 / -1;
+    height: 15px;
+    background: #d9cfe9;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.renda-grafico-barra {
+    height: 100%;
+    background: #8270ac;
+    border-radius: 6px;
+}

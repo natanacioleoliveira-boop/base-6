@@ -696,3 +696,63 @@
     }
 
 }
+
+
+
+
+
+/* ========================================
+   MENU DE PERFIL — AULAS
+======================================== */
+
+.pagina-aulas #conta-container {
+    position: relative;
+    justify-self: end;
+}
+
+.pagina-aulas #menuConta {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 50;
+
+    min-width: 160px;
+    padding: 10px;
+
+    background: #123c2b;
+    border: 1px solid #477261;
+    border-radius: 15px;
+}
+
+.pagina-aulas #menuConta[hidden] {
+    display: none;
+}
+
+.pagina-aulas #sairConta {
+    width: 100%;
+    padding: 12px;
+
+    background: transparent;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.pagina-aulas #sairConta:hover {
+    background: #c7f238;
+    color: #071b14;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .pagina-aulas #conta-container {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+}

@@ -14,6 +14,7 @@ const totalFixoElemento = document.querySelector("#renda-total-fixa");
 const totalVariavelElemento = document.querySelector("#renda-total-variavel");
 const periodoElemento = document.querySelector("#renda-periodo");
 
+
 // ==========================================
 // 2. FORMATAR VALORES EM REAIS
 // ==========================================
@@ -24,6 +25,7 @@ function formatarMoeda(valor) {
         currency: "BRL"
     });
 }
+
 
 // ==========================================
 // HISTÓRICO DE RECEBIMENTOS
@@ -198,15 +200,19 @@ function mostrarHistorico(rendas) {
                 avisarB6("Recebimento atualizado com sucesso!");
 
             } catch (erro) {
+
                 console.error("Erro inesperado:", erro);
                 avisarB6("Ocorreu um erro ao editar.");
 
             } finally {
+
                 botaoEditar.disabled = false;
+
             }
         });
 
         acoes.appendChild(botaoEditar);
+
 
         // ==========================================
         // EXCLUIR RECEBIMENTO
@@ -264,11 +270,14 @@ function mostrarHistorico(rendas) {
                 avisarB6("Recebimento excluído com sucesso!");
 
             } catch (erro) {
+
                 console.error("Erro inesperado:", erro);
                 avisarB6("Ocorreu um erro ao excluir.");
 
             } finally {
+
                 botaoExcluir.disabled = false;
+
             }
         });
 
@@ -283,6 +292,7 @@ function mostrarHistorico(rendas) {
         corpoTabela.appendChild(linha);
     });
 }
+
 
 // ==========================================
 // RECEBIMENTOS PENDENTES
@@ -338,6 +348,7 @@ function mostrarPendentes(rendas) {
         detalhes.classList.add("renda-pendente-detalhes");
         valor.classList.add("renda-pendente-valor");
 
+
         // ==========================================
         // MARCAR COMO RECEBIDO
         // ==========================================
@@ -360,13 +371,17 @@ function mostrarPendentes(rendas) {
             botaoReceber.textContent = "Salvando...";
 
             try {
+
                 await marcarComoRecebido(renda.id);
 
             } finally {
+
                 botaoReceber.disabled = false;
                 botaoReceber.textContent = "Marcar como recebido";
+
             }
         });
+
 
         // ==========================================
         // EDITAR PREVISÃO
@@ -421,8 +436,10 @@ function mostrarPendentes(rendas) {
                 Number.isNaN(new Date(novaData).getTime()) ||
                 new Date(novaData).toISOString().slice(0, 10) !== novaData
             ) {
+
                 avisarB6("Confira os dados informados.");
                 return;
+
             }
 
             const { data: usuarioData, error: erroUsuario } =
@@ -461,6 +478,7 @@ function mostrarPendentes(rendas) {
 
             avisarB6("Previsão atualizada com sucesso!");
         });
+
 
         // ==========================================
         // EXCLUIR PREVISÃO
@@ -502,15 +520,19 @@ function mostrarPendentes(rendas) {
                     .select("id");
 
                 if (error) {
+
                     console.error("Erro ao excluir previsão:", error);
                     avisarB6("Não foi possível excluir a previsão.");
                     return;
+
                 }
 
                 if (!data || data.length !== 1) {
+
                     avisarB6(
                         "A previsão não foi excluída. Verifique as permissões."
                     );
+
                     return;
                 }
 
@@ -519,12 +541,15 @@ function mostrarPendentes(rendas) {
                 avisarB6("Previsão excluída com sucesso!");
 
             } catch (erro) {
+
                 console.error("Erro inesperado:", erro);
                 avisarB6("Ocorreu um erro ao excluir a previsão.");
 
             } finally {
+
                 botaoExcluir.disabled = false;
                 botaoExcluir.textContent = "Excluir";
+
             }
         });
 
@@ -539,6 +564,7 @@ function mostrarPendentes(rendas) {
         lista.appendChild(item);
     });
 }
+
 
 // ==========================================
 // CONFIRMAR RECEBIMENTO
@@ -574,12 +600,15 @@ async function marcarComoRecebido(id) {
         .select("id");
 
     if (error) {
+
         console.error("Erro ao confirmar recebimento:", error);
         avisarB6("Não foi possível confirmar o recebimento.");
         return;
+
     }
 
     if (!data || data.length !== 1) {
+
         avisarB6(
             "Essa previsão não está mais pendente. Vamos atualizar a lista."
         );
@@ -593,6 +622,7 @@ async function marcarComoRecebido(id) {
 
     avisarB6("Recebimento confirmado com sucesso!");
 }
+
 
 // ==========================================
 // 3. CARREGAR RENDAS DO SUPABASE
@@ -615,12 +645,16 @@ async function carregarRendas() {
         .order("data", { ascending: false });
 
     if (error) {
+
         console.error("Erro ao carregar rendas:", error);
         return;
+
     }
 
     mostrarHistorico(rendas);
     mostrarPendentes(rendas);
+    mostrarEvolucaoRenda(rendas);
+
 
     // IDENTIFICAR MÊS E ANO ATUAIS
 
@@ -643,6 +677,7 @@ async function carregarRendas() {
 
         return ano === anoAtual && mes === mesAtual;
     });
+
 
     // ==========================================
     // 4. CALCULAR INDICADORES
@@ -667,6 +702,7 @@ async function carregarRendas() {
             0
         );
 
+
     // ==========================================
     // 5. ATUALIZAR O HTML
     // ==========================================
@@ -689,6 +725,7 @@ async function carregarRendas() {
 
     console.log("Rendas do mês:", rendasDoMes);
 
+
     // RECEBIMENTOS PREVISTOS
 
     const rendasPrevistas = rendas.filter(renda =>
@@ -708,6 +745,7 @@ async function carregarRendas() {
             ? `${rendasPrevistas.length} recebimento(s) aguardando.`
             : "Nenhuma previsão cadastrada.";
 }
+
 
 // ==========================================
 // 6. SALVAR RECEBIMENTO PREVISTO
@@ -741,6 +779,7 @@ formularioPrevisto.addEventListener("submit", async function (event) {
         valor <= 0 ||
         !data
     ) {
+
         mensagemPrevista.textContent =
             "Preencha os campos corretamente.";
 
@@ -774,6 +813,7 @@ formularioPrevisto.addEventListener("submit", async function (event) {
             });
 
         if (error) {
+
             console.error("Erro ao salvar previsão:", error);
 
             mensagemPrevista.textContent =
@@ -794,6 +834,7 @@ formularioPrevisto.addEventListener("submit", async function (event) {
         await carregarRendas();
 
     } catch (erro) {
+
         console.error("Erro inesperado:", erro);
 
         mensagemPrevista.textContent =
@@ -802,9 +843,12 @@ formularioPrevisto.addEventListener("submit", async function (event) {
         mensagemPrevista.hidden = false;
 
     } finally {
+
         botaoSalvarPrevisto.disabled = false;
+
     }
 });
+
 
 // ==========================================
 // 7. SALVAR DINHEIRO RECEBIDO
@@ -826,6 +870,7 @@ formulario.addEventListener("submit", async function (event) {
         valor <= 0 ||
         !data
     ) {
+
         mensagem.textContent =
             "Preencha os campos corretamente.";
 
@@ -859,6 +904,7 @@ formulario.addEventListener("submit", async function (event) {
             });
 
         if (error) {
+
             console.error("Erro ao salvar renda:", error);
 
             mensagem.textContent =
@@ -879,6 +925,7 @@ formulario.addEventListener("submit", async function (event) {
         await carregarRendas();
 
     } catch (erro) {
+
         console.error("Erro inesperado:", erro);
 
         mensagem.textContent =
@@ -887,9 +934,12 @@ formulario.addEventListener("submit", async function (event) {
         mensagem.hidden = false;
 
     } finally {
+
         botaoSalvar.disabled = false;
+
     }
 });
+
 
 // ==========================================
 // 8. SALÁRIO DIVIDIDO — BASE 6
@@ -907,6 +957,7 @@ const totalDividido = document.querySelector(
     "#renda-dividida-total"
 );
 
+
 // ==========================================
 // 9. REMOVER AVISOS INTERNOS
 // ==========================================
@@ -918,6 +969,7 @@ document.querySelector(
 document.querySelector(
     "#renda-dividida-aviso"
 )?.remove();
+
 
 // ORIENTAÇÃO AO USUÁRIO
 
@@ -941,6 +993,7 @@ if (notaDividida) {
 
     notaDividida.append(titulo, texto);
 }
+
 
 // ==========================================
 // 10. MENSAGENS DO FORMULÁRIO
@@ -972,6 +1025,7 @@ function mostrarMensagemDividida(texto, erro = false) {
     mensagemDividida.hidden = !texto;
 }
 
+
 // ==========================================
 // 11. CALCULAR TOTAL AUTOMATICAMENTE
 // ==========================================
@@ -1001,6 +1055,7 @@ formDividido.addEventListener(
 
 calcularTotalDividido();
 
+
 // ==========================================
 // 12. VALIDAR DATAS
 // ==========================================
@@ -1028,6 +1083,7 @@ function hojeRendaDividida() {
     ].join("-");
 }
 
+
 // ==========================================
 // 13. SALVAR OS DOIS RECEBIMENTOS
 // ==========================================
@@ -1044,6 +1100,7 @@ formDividido.addEventListener("submit", async function (event) {
 
     mostrarMensagemDividida("");
 
+
     // INFORMAÇÕES GERAIS
 
     const descricao = document.querySelector(
@@ -1053,6 +1110,7 @@ formDividido.addEventListener("submit", async function (event) {
     const tipo = document.querySelector(
         "#renda-dividida-tipo"
     ).value;
+
 
     // PRIMEIRO PAGAMENTO
 
@@ -1068,6 +1126,7 @@ formDividido.addEventListener("submit", async function (event) {
         "#renda-dividida-status-1"
     ).value;
 
+
     // SEGUNDO PAGAMENTO
 
     const valor2 = Number(
@@ -1081,6 +1140,7 @@ formDividido.addEventListener("submit", async function (event) {
     const status2 = document.querySelector(
         "#renda-dividida-status-2"
     ).value;
+
 
     // VALIDAR INFORMAÇÕES
 
@@ -1099,6 +1159,7 @@ formDividido.addEventListener("submit", async function (event) {
         !["recebido", "previsto"].includes(status1) ||
         !["recebido", "previsto"].includes(status2)
     ) {
+
         mostrarMensagemDividida(
             "Confira os campos e utilize um nome de até 86 caracteres.",
             true
@@ -1106,6 +1167,7 @@ formDividido.addEventListener("submit", async function (event) {
 
         return;
     }
+
 
     // IMPEDIR DATAS IGUAIS
 
@@ -1119,6 +1181,7 @@ formDividido.addEventListener("submit", async function (event) {
         return;
     }
 
+
     // VALIDAR RECEBIMENTOS FUTUROS
 
     const hoje = hojeRendaDividida();
@@ -1127,6 +1190,7 @@ formDividido.addEventListener("submit", async function (event) {
         (status1 === "recebido" && data1 > hoje) ||
         (status2 === "recebido" && data2 > hoje)
     ) {
+
         mostrarMensagemDividida(
             "Pagamentos futuros devem ser registrados como previstos.",
             true
@@ -1134,6 +1198,7 @@ formDividido.addEventListener("submit", async function (event) {
 
         return;
     }
+
 
     // BLOQUEAR ENVIOS REPETIDOS
 
@@ -1160,6 +1225,7 @@ formDividido.addEventListener("submit", async function (event) {
         }
 
         const usuarioId = usuarioData.user.id;
+
 
         // ORGANIZAR OS DOIS RECEBIMENTOS
 
@@ -1188,6 +1254,7 @@ formDividido.addEventListener("submit", async function (event) {
             }
         ];
 
+
         // SALVAR NA TABELA EXISTENTE DO SUPABASE
 
         const { error } = await supabase
@@ -1209,17 +1276,20 @@ formDividido.addEventListener("submit", async function (event) {
             return;
         }
 
+
         // LIMPAR FORMULÁRIO
 
         formDividido.reset();
 
         calcularTotalDividido();
 
+
         // CONFIRMAR CADASTRO
 
         mostrarMensagemDividida(
             "Os dois pagamentos foram cadastrados com sucesso!"
         );
+
 
         // ATUALIZAR HISTÓRICO E INDICADORES
 
@@ -1256,6 +1326,7 @@ formDividido.addEventListener("submit", async function (event) {
     }
 });
 
+
 // ==========================================
 // 14. HABILITAR FORMULÁRIO E INICIAR
 // ==========================================
@@ -1263,3 +1334,137 @@ formDividido.addEventListener("submit", async function (event) {
 botaoDividido.disabled = false;
 
 carregarRendas();
+
+
+// ==========================================
+// 15. GRÁFICO DE EVOLUÇÃO DA RENDA
+// ==========================================
+
+function mostrarEvolucaoRenda(rendas) {
+
+    const grafico = document.getElementById("renda-grafico-real");
+
+    const mensagemGrafico = document.getElementById("renda-grafico-mensagem");
+
+    const aviso = document.getElementById("renda-evolucao-vazio");
+
+    if (!grafico || !mensagemGrafico || !aviso) return;
+
+    const hoje = new Date();
+
+    const dataHoje = hojeRendaDividida();
+
+    const meses = [];
+
+
+    // ORGANIZAR OS ÚLTIMOS SEIS MESES
+
+    for (let i = 5; i >= 0; i--) {
+
+        const data = new Date(
+            hoje.getFullYear(),
+            hoje.getMonth() - i,
+            1
+        );
+
+        meses.push({
+
+            chave: `${data.getFullYear()}-${String(data.getMonth() + 1).padStart(2, "0")}`,
+
+            nome: data.toLocaleDateString("pt-BR", {
+                month: "short",
+                year: "2-digit"
+            }),
+
+            total: 0
+
+        });
+
+    }
+
+
+    // SOMAR APENAS RECEBIMENTOS CONFIRMADOS
+
+    rendas.forEach(renda => {
+
+        if (renda.status !== "recebido") return;
+
+        const data = renda.data_recebimento || renda.data;
+
+        const valor = Math.round(Number(renda.valor) * 100);
+
+        if (
+            !data ||
+            !validarDataDividida(data) ||
+            data > dataHoje ||
+            !Number.isFinite(valor) ||
+            valor <= 0
+        ) return;
+
+        const mes = meses.find(item =>
+            item.chave === data.slice(0, 7)
+        );
+
+        if (mes) mes.total += valor;
+
+    });
+
+
+    // VERIFICAR SE EXISTEM DADOS
+
+    const maior = Math.max(
+        ...meses.map(mes => mes.total)
+    );
+
+    grafico.replaceChildren();
+
+    grafico.hidden = maior === 0;
+
+    mensagemGrafico.hidden = maior > 0;
+
+    aviso.hidden = maior > 0;
+
+    mensagemGrafico.textContent =
+        "Nenhum recebimento registrado nos últimos seis meses.";
+
+    if (maior === 0) return;
+
+
+    // CONSTRUIR O GRÁFICO
+
+    meses.forEach(mes => {
+
+        const linha = document.createElement("div");
+
+        linha.className = "renda-grafico-linha";
+
+        const nome = document.createElement("small");
+
+        nome.textContent = mes.nome;
+
+        const valor = document.createElement("strong");
+
+        valor.textContent = formatarMoeda(mes.total / 100);
+
+        const trilho = document.createElement("div");
+
+        trilho.className = "renda-grafico-trilho";
+
+        trilho.setAttribute("aria-hidden", "true");
+
+        const barra = document.createElement("div");
+
+        barra.className = "renda-grafico-barra";
+
+        barra.style.width =
+            `${mes.total / maior * 100}%`;
+
+        trilho.append(barra);
+
+        linha.append(nome, valor, trilho);
+
+        grafico.append(linha);
+
+    });
+
+}

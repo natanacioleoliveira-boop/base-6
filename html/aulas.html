@@ -108,11 +108,29 @@
 
             </nav>
 
-            <!-- ENTRAR -->
+            <!-- ENTRAR / PERFIL -->
 
-            <a href="login.html" class="botao-cabecalho">
-                Entrar
-            </a>
+<div id="conta-container">
+
+    <a href="login.html"
+       id="botaoConta"
+       class="botao-cabecalho"
+       aria-controls="menuConta"
+       aria-expanded="false">
+
+        <span id="textoConta">Entrar</span>
+
+    </a>
+
+    <div id="menuConta" hidden>
+
+        <button id="sairConta" type="button">
+            Sair da conta
+        </button>
+
+    </div>
+
+</div>
 
         </div>
 
@@ -497,6 +515,8 @@
     <script src="../js/acessibilidade.js" defer></script>
 
     <script src="../js/spake.js" defer></script>
+
+    <script type="module" src="../js/menu.js"></script>
 
 </body>
 
