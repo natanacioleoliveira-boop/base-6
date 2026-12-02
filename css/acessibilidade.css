@@ -441,3 +441,13 @@ body:not(.a6-vlibras-ativo) [vw] {
     transition: none;
   }
 }
+
+
+
+/* ========================================
+   OCULTAR OPÇÃO DE LEGENDAS TEMPORARIAMENTE
+======================================== */
+
+.a6-opcao:has(#a6-legendas) {
+    display: none !important;
+}

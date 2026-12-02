@@ -1,12 +1,13 @@
-
 import { supabase } from "./supabase.js";
 import { avisarB6, confirmarB6, perguntarB6 } from "./modais.js";
 
+// ==========================================
 // BASE 6 — MEUS GASTOS
+// ==========================================
 
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const moeda = (valor) =>
+const moeda = valor =>
     new Intl.NumberFormat("pt-BR", {
         style: "currency",
         currency: "BRL"
@@ -23,17 +24,13 @@ const categorias = {
     outros: "Outros"
 };
 
-const dataBR = (data) =>
+const dataBR = data =>
     data ? data.split("-").reverse().join("/") : "—";
 
 function hojeLocal() {
     const agora = new Date();
 
-    return `${agora.getFullYear()}-${String(
-        agora.getMonth() + 1
-    ).padStart(2, "0")}-${String(
-        agora.getDate()
-    ).padStart(2, "0")}`;
+    return `${agora.getFullYear()}-${String(agora.getMonth() + 1).padStart(2, "0")}-${String(agora.getDate()).padStart(2, "0")}`;
 }
 
 const mesAtual = () => hojeLocal().slice(0, 7);
@@ -41,9 +38,9 @@ const mesAtual = () => hojeLocal().slice(0, 7);
 let gastos = [];
 let usuarioId = null;
 
-// =====================================
+// ==========================================
 // MENSAGENS
-// =====================================
+// ==========================================
 
 function mensagem(id, texto, erro = false) {
     const elemento = $(id);
@@ -55,28 +52,28 @@ function mensagem(id, texto, erro = false) {
     elemento.style.color = erro ? "#b42318" : "#147d52";
 }
 
-// =====================================
+// ==========================================
 // AUTENTICAÇÃO
-// =====================================
+// ==========================================
 
 async function obterUsuario() {
     const { data, error } = await supabase.auth.getUser();
 
     if (error || !data.user) {
-        throw new Error(
-            "Sessão expirada. Faça login novamente."
-        );
+        throw new Error("Sessão expirada. Faça login novamente.");
     }
 
     usuarioId = data.user.id;
+
     return usuarioId;
 }
 
-// =====================================
+// ==========================================
 // DADOS DOS FORMULÁRIOS
-// =====================================
+// ==========================================
 
 function dadosFormulario(prefixo) {
+
     const descricao = $(`${prefixo}-descricao`).value.trim();
     const valor = Number($(`${prefixo}-valor`).value);
     const categoria = $(`${prefixo}-categoria`).value;
@@ -110,11 +107,12 @@ function dadosFormulario(prefixo) {
     };
 }
 
-// =====================================
+// ==========================================
 // CADASTRAR GASTOS
-// =====================================
+// ==========================================
 
 async function registrar(prefixo) {
+
     const ehPago = prefixo === "pago";
 
     const form = $(
@@ -132,9 +130,11 @@ async function registrar(prefixo) {
     if (!form.reportValidity()) return;
 
     botao.disabled = true;
+
     mensagem(msgId, "Salvando...");
 
     try {
+
         const user_id = await obterUsuario();
 
         const dados = dadosFormulario(
@@ -177,7 +177,12 @@ async function registrar(prefixo) {
     }
 }
 
+// ==========================================
+// CARREGAR COMPRAS PARCELADAS
+// ==========================================
+
 async function carregarParcelamentos() {
+
     try {
         const user_id = await obterUsuario();
 
@@ -206,9 +211,9 @@ async function carregarParcelamentos() {
         vazio.hidden = true;
 
         for (const compra of data) {
+
             const parcelas = gastos.filter(
-                gasto =>
-                    gasto.compra_parcelada_id === compra.id
+                gasto => gasto.compra_parcelada_id === compra.id
             );
 
             const pagas = parcelas.filter(
@@ -220,8 +225,7 @@ async function carregarParcelamentos() {
             );
 
             const totalPendente = pendentes.reduce(
-                (total, gasto) =>
-                    total + Number(gasto.valor),
+                (total, gasto) => total + Number(gasto.valor),
                 0
             );
 
@@ -242,7 +246,6 @@ async function carregarParcelamentos() {
             restante.textContent =
                 `Falta pagar: ${moeda(totalPendente)}`;
 
-
             const botaoExcluir = document.createElement("button");
 
             botaoExcluir.type = "button";
@@ -250,6 +253,7 @@ async function carregarParcelamentos() {
             botaoExcluir.className = "gastos-acao";
 
             botaoExcluir.addEventListener("click", async function () {
+
                 botaoExcluir.disabled = true;
 
                 try {
@@ -267,21 +271,21 @@ async function carregarParcelamentos() {
                 botaoExcluir
             );
 
-
             lista.appendChild(item);
         }
 
     } catch (erro) {
-        console.error(
-            "Erro ao carregar parcelamentos:",
-            erro
-        );
+        console.error("Erro ao carregar parcelamentos:", erro);
     }
 }
 
+// ==========================================
+// EXCLUIR COMPRA PARCELADA
+// ==========================================
+
 async function excluirCompraParcelada(compra) {
 
-    const confirmou = confirm(
+    const confirmou = await confirmarB6(
         `Deseja excluir a compra "${compra.descricao}" e todas as suas parcelas?`
     );
 
@@ -305,19 +309,21 @@ async function excluirCompraParcelada(compra) {
 
         await carregarGastos();
 
-        alert("Compra parcelada excluída com sucesso!");
+        avisarB6("Compra parcelada excluída com sucesso!");
 
     } catch (erro) {
         console.error("Erro ao excluir compra:", erro);
-        alert("Não foi possível excluir a compra parcelada.");
+
+        avisarB6("Não foi possível excluir a compra parcelada.");
     }
 }
 
-// =====================================
+// ==========================================
 // CARREGAR GASTOS DO SUPABASE
-// =====================================
+// ==========================================
 
 async function carregarGastos() {
+
     try {
         const user_id = await obterUsuario();
 
@@ -336,23 +342,24 @@ async function carregarGastos() {
         atualizarIndicadores();
         mostrarHistorico();
         mostrarCategorias();
-        await carregarParcelamentos();
 
+        await carregarParcelamentos();
 
     } catch (erro) {
         console.error("Erro ao carregar gastos:", erro);
 
-        alert(
+        avisarB6(
             erro.message || "Não foi possível carregar os gastos."
         );
     }
 }
 
-// =====================================
+// ==========================================
 // INDICADORES FINANCEIROS
-// =====================================
+// ==========================================
 
 function atualizarIndicadores() {
+
     const mes = mesAtual();
 
     const pagosMes = gastos.filter(g =>
@@ -360,7 +367,7 @@ function atualizarIndicadores() {
         (g.data_pagamento || g.data || "").slice(0, 7) === mes
     );
 
-    const soma = (lista) =>
+    const soma = lista =>
         lista.reduce(
             (total, g) => total + Number(g.valor),
             0
@@ -389,20 +396,23 @@ function atualizarIndicadores() {
         }).format(new Date());
 }
 
-// =====================================
+// ==========================================
 // ELEMENTOS DO HISTÓRICO
-// =====================================
+// ==========================================
 
 function celula(tr, texto) {
+
     const td = document.createElement("td");
 
     td.textContent = texto;
+
     tr.appendChild(td);
 
     return td;
 }
 
 function botaoAcao(texto, acao) {
+
     const botao = document.createElement("button");
 
     botao.type = "button";
@@ -410,6 +420,7 @@ function botaoAcao(texto, acao) {
     botao.className = "gastos-acao";
 
     botao.addEventListener("click", async () => {
+
         botao.disabled = true;
 
         try {
@@ -422,11 +433,12 @@ function botaoAcao(texto, acao) {
     return botao;
 }
 
-// =====================================
+// ==========================================
 // MOSTRAR HISTÓRICO
-// =====================================
+// ==========================================
 
 function mostrarHistorico() {
+
     const corpo = $("gastos-historico-corpo");
 
     corpo.replaceChildren();
@@ -447,6 +459,7 @@ function mostrarHistorico() {
     );
 
     if (!filtrados.length) {
+
         const tr = document.createElement("tr");
         const td = celula(tr, "Nenhum gasto encontrado.");
 
@@ -454,19 +467,24 @@ function mostrarHistorico() {
         td.className = "gastos-tabela-vazia";
 
         corpo.appendChild(tr);
+
         return;
     }
 
     for (const gasto of filtrados) {
+
         const tr = document.createElement("tr");
 
         celula(tr, gasto.descricao);
+
         celula(
             tr,
             categorias[gasto.categoria] || gasto.categoria
         );
+
         celula(tr, dataBR(gasto.data));
         celula(tr, moeda(gasto.valor));
+
         celula(
             tr,
             gasto.status === "pago" ? "Pago" : "Pendente"
@@ -475,6 +493,7 @@ function mostrarHistorico() {
         const acoes = celula(tr, "");
 
         if (gasto.status === "previsto") {
+
             acoes.appendChild(
                 botaoAcao(
                     "Marcar como pago",
@@ -482,7 +501,9 @@ function mostrarHistorico() {
                 )
             );
         }
+
         if (!gasto.compra_parcelada_id) {
+
             acoes.appendChild(
                 botaoAcao("Editar", () => editarGasto(gasto))
             );
@@ -496,11 +517,12 @@ function mostrarHistorico() {
     }
 }
 
-// =====================================
+// ==========================================
 // ATUALIZAR REGISTRO NO SUPABASE
-// =====================================
+// ==========================================
 
 async function atualizarRegistro(gasto, alteracoes) {
+
     try {
         const user_id = await obterUsuario();
 
@@ -521,12 +543,13 @@ async function atualizarRegistro(gasto, alteracoes) {
         }
 
         await carregarGastos();
+
         return true;
 
     } catch (erro) {
         console.error("Erro ao atualizar gasto:", erro);
 
-        alert(
+        avisarB6(
             erro.message || "Não foi possível atualizar o gasto."
         );
 
@@ -534,16 +557,15 @@ async function atualizarRegistro(gasto, alteracoes) {
     }
 }
 
-// =====================================
+// ==========================================
 // MARCAR CONTA COMO PAGA
-// =====================================
+// ==========================================
 
 async function marcarComoPago(gasto) {
-    if (
-        !confirm(
-            `Marcar "${gasto.descricao}" como pago hoje?`
-        )
-    ) return;
+
+    if (!await confirmarB6(
+        `Marcar "${gasto.descricao}" como pago hoje?`
+    )) return;
 
     const sucesso = await atualizarRegistro(gasto, {
         status: "pago",
@@ -551,44 +573,45 @@ async function marcarComoPago(gasto) {
     });
 
     if (sucesso) {
-        alert("Pagamento registrado!");
+        avisarB6("Pagamento registrado!");
     }
 }
 
-// =====================================
+// ==========================================
 // EDITAR GASTO
-// =====================================
+// ==========================================
 
 async function editarGasto(gasto) {
-    const descricaoInput = prompt(
+
+    const descricaoInput = await perguntarB6(
         "Descrição:",
         gasto.descricao
     );
 
     if (descricaoInput === null) return;
 
-    const valorInput = prompt(
+    const valorInput = await perguntarB6(
         "Valor (R$):",
         gasto.valor
     );
 
     if (valorInput === null) return;
 
-    const categoriaInput = prompt(
+    const categoriaInput = await perguntarB6(
         `Categoria (${Object.keys(categorias).join(", ")}):`,
         gasto.categoria
     );
 
     if (categoriaInput === null) return;
 
-    const tipoInput = prompt(
+    const tipoInput = await perguntarB6(
         "Tipo (fixo ou variavel):",
         gasto.tipo
     );
 
     if (tipoInput === null) return;
 
-    const dataInput = prompt(
+    const dataInput = await perguntarB6(
         "Data (AAAA-MM-DD):",
         gasto.data
     );
@@ -596,6 +619,7 @@ async function editarGasto(gasto) {
     if (dataInput === null) return;
 
     const descricao = descricaoInput.trim();
+
     const valor = Number(
         valorInput.trim().replace(",", ".")
     );
@@ -617,9 +641,8 @@ async function editarGasto(gasto) {
         !["fixo", "variavel"].includes(tipo) ||
         !dataValida
     ) {
-        alert(
-            "Dados inválidos. Nenhuma alteração foi salva."
-        );
+        avisarB6("Dados inválidos. Nenhuma alteração foi salva.");
+
         return;
     }
 
@@ -641,16 +664,17 @@ async function editarGasto(gasto) {
     );
 
     if (sucesso) {
-        alert("Gasto atualizado!");
+        avisarB6("Gasto atualizado!");
     }
 }
 
-// =====================================
+// ==========================================
 // EXCLUIR GASTO
-// =====================================
+// ==========================================
 
 async function excluirGasto(gasto) {
-    const confirmou = confirm(
+
+    const confirmou = await confirmarB6(
         `Excluir definitivamente "${gasto.descricao}" (${moeda(gasto.valor)})?`
     );
 
@@ -677,49 +701,34 @@ async function excluirGasto(gasto) {
 
         await carregarGastos();
 
-        alert("Gasto excluído!");
+        avisarB6("Gasto excluído!");
 
     } catch (erro) {
         console.error("Erro ao excluir gasto:", erro);
 
-        alert(
+        avisarB6(
             erro.message || "Não foi possível excluir o gasto."
         );
     }
 }
 
-// =====================================
+// ==========================================
 // GASTOS POR CATEGORIA
-// =====================================
+// ==========================================
 
 function mostrarCategorias() {
 
-    const grafico = document.getElementById(
-        "gastos-grafico-real"
-    );
-
-    const graficoVazio = document.getElementById(
-        "gastos-grafico-vazio"
-    );
-
-    const legenda = document.getElementById(
-        "gastos-categorias-valores"
-    );
-
-    const legendaPadrao = document.getElementById(
-        "gastos-legenda-padrao"
-    );
-
-    const aviso = document.getElementById(
-        "gastos-categorias-vazio"
-    );
+    const grafico = $("gastos-grafico-real");
+    const graficoVazio = $("gastos-grafico-vazio");
+    const legenda = $("gastos-categorias-valores");
+    const legendaPadrao = $("gastos-legenda-padrao");
+    const aviso = $("gastos-categorias-vazio");
 
     if (!grafico || !legenda) return;
 
     // CORES FIXAS DE CADA CATEGORIA
 
     const cores = {
-
         alimentacao: "#d78768",
         moradia: "#598e7b",
         transporte: "#729bc5",
@@ -728,11 +737,9 @@ function mostrarCategorias() {
         lazer: "#d79b35",
         dividas: "#b45462",
         outros: "#c6a765"
-
     };
 
     const nomes = {
-
         alimentacao: "Alimentação",
         moradia: "Moradia",
         transporte: "Transporte",
@@ -741,7 +748,6 @@ function mostrarCategorias() {
         lazer: "Lazer",
         dividas: "Dívidas e parcelas",
         outros: "Outros"
-
     };
 
     // IDENTIFICAR O MÊS ATUAL
@@ -756,15 +762,13 @@ function mostrarCategorias() {
 
     const gastosPagos = gastos.filter(gasto => {
 
-        const data =
-            gasto.data_pagamento || gasto.data;
+        const data = gasto.data_pagamento || gasto.data;
 
         return (
             gasto.status === "pago" &&
             typeof data === "string" &&
             data.slice(0, 7) === mesAtual
         );
-
     });
 
     // AGRUPAR VALORES POR CATEGORIA
@@ -773,24 +777,16 @@ function mostrarCategorias() {
 
     gastosPagos.forEach(gasto => {
 
-        const categoria = Object.hasOwn(
-            cores,
-            gasto.categoria
-        )
+        const categoria = Object.hasOwn(cores, gasto.categoria)
             ? gasto.categoria
             : "outros";
 
-        const valor = Math.round(
-            Number(gasto.valor) * 100
-        );
+        const valor = Math.round(Number(gasto.valor) * 100);
 
-        if (!Number.isFinite(valor) || valor <= 0) {
-            return;
-        }
+        if (!Number.isFinite(valor) || valor <= 0) return;
 
         valores[categoria] =
             (valores[categoria] || 0) + valor;
-
     });
 
     // ORDENAR DO MAIOR PARA O MENOR
@@ -798,8 +794,6 @@ function mostrarCategorias() {
     const itens = Object.entries(valores).sort(
         (a, b) => b[1] - a[1]
     );
-
-    // CALCULAR TOTAL
 
     const total = itens.reduce(
         (soma, [, valor]) => soma + valor,
@@ -828,11 +822,8 @@ function mostrarCategorias() {
     }
 
     if (!possuiDados) {
-
         grafico.style.background = "";
-
         return;
-
     }
 
     // MONTAR GRÁFICO
@@ -843,8 +834,7 @@ function mostrarCategorias() {
 
     itens.forEach(([categoria, valor], indice) => {
 
-        const porcentagem =
-            (valor / total) * 100;
+        const porcentagem = (valor / total) * 100;
 
         const fim = indice === itens.length - 1
             ? 100
@@ -852,9 +842,7 @@ function mostrarCategorias() {
 
         const cor = cores[categoria];
 
-        partes.push(
-            `${cor} ${inicio}% ${fim}%`
-        );
+        partes.push(`${cor} ${inicio}% ${fim}%`);
 
         inicio = fim;
 
@@ -862,25 +850,17 @@ function mostrarCategorias() {
 
         const li = document.createElement("li");
 
-        // MARCADOR COLORIDO
-
         const marcador = document.createElement("span");
 
         marcador.className = "legenda-cor";
-
         marcador.style.backgroundColor = cor;
 
         marcador.setAttribute("aria-hidden", "true");
 
-        // NOME DA CATEGORIA
-
         const nome = document.createElement("span");
 
         nome.className = "gastos-categoria-nome";
-
         nome.textContent = nomes[categoria];
-
-        // VALOR
 
         const valorTexto = document.createElement("span");
 
@@ -888,28 +868,18 @@ function mostrarCategorias() {
 
         valorTexto.textContent =
             (valor / 100).toLocaleString("pt-BR", {
-
                 style: "currency",
                 currency: "BRL"
-
             });
 
-        // PORCENTAGEM
+        const percentualTexto = document.createElement("span");
 
-        const percentualTexto =
-            document.createElement("span");
-
-        percentualTexto.className =
-            "gastos-categoria-percentual";
+        percentualTexto.className = "gastos-categoria-percentual";
 
         percentualTexto.textContent =
             porcentagem.toLocaleString("pt-BR", {
-
                 maximumFractionDigits: 1
-
             }) + "%";
-
-        // ADICIONAR ELEMENTOS
 
         li.append(
             marcador,
@@ -919,18 +889,15 @@ function mostrarCategorias() {
         );
 
         legenda.appendChild(li);
-
     });
-
-    // APLICAR CORES AO GRÁFICO
 
     grafico.style.background =
         `conic-gradient(${partes.join(", ")})`;
-
 }
-// =====================================
+
+// ==========================================
 // EVENTOS DOS FORMULÁRIOS
-// =====================================
+// ==========================================
 
 $("salvar-gasto-pago").addEventListener(
     "click",
@@ -958,9 +925,9 @@ $("form-conta-pendente").addEventListener(
     }
 );
 
-// =====================================
+// ==========================================
 // FILTROS
-// =====================================
+// ==========================================
 
 $("filtro-categoria").addEventListener(
     "change",
@@ -977,10 +944,9 @@ $("gastos-form-filtros").addEventListener(
     e => e.preventDefault()
 );
 
-// =====================================
-// COMPRAS PARCELADAS — PRÓXIMA ETAPA
-// =====================================
-
+// ==========================================
+// COMPRAS PARCELADAS
+// ==========================================
 
 $("salvar-compra-parcelada").addEventListener(
     "click",
@@ -996,6 +962,7 @@ $("form-compra-parcelada").addEventListener(
 );
 
 async function registrarCompraParcelada() {
+
     const formulario = $("form-compra-parcelada");
     const botao = $("salvar-compra-parcelada");
 
@@ -1004,6 +971,7 @@ async function registrarCompraParcelada() {
     const descricao = $("parcela-descricao").value.trim();
     const valorTotal = Number($("parcela-total").value);
     const quantidade = Number($("parcela-quantidade").value);
+
     const primeiroVencimento =
         $("parcela-primeiro-vencimento").value;
 
@@ -1022,13 +990,19 @@ async function registrarCompraParcelada() {
             "Confira os dados da compra.",
             true
         );
+
         return;
     }
 
     botao.disabled = true;
-    mensagem("mensagem-parcelamento", "Salvando parcelas...");
+
+    mensagem(
+        "mensagem-parcelamento",
+        "Salvando parcelas..."
+    );
 
     try {
+
         await obterUsuario();
 
         const { data, error } = await supabase.rpc(
@@ -1069,10 +1043,9 @@ async function registrarCompraParcelada() {
     }
 }
 
-
-// =====================================
+// ==========================================
 // COLUNA DE AÇÕES
-// =====================================
+// ==========================================
 
 const cabecalhoHistorico = document.querySelector(
     ".gastos-tabela thead tr"
@@ -1090,8 +1063,8 @@ if (
     cabecalhoHistorico.appendChild(th);
 }
 
-// =====================================
+// ==========================================
 // INICIALIZAÇÃO
-// =====================================
+// ==========================================
 
 carregarGastos();

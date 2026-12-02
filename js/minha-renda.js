@@ -1,4 +1,3 @@
-
 import { supabase } from "./supabase.js";
 import { avisarB6, confirmarB6, perguntarB6 } from "./modais.js";
 
@@ -26,19 +25,22 @@ function formatarMoeda(valor) {
     });
 }
 
+// ==========================================
+// HISTÓRICO DE RECEBIMENTOS
+// ==========================================
+
 function mostrarHistorico(rendas) {
 
     const corpoTabela = document.querySelector("#renda-historico-corpo");
 
-    // Separar somente o dinheiro já recebido
-    const recebimentos = rendas.filter(function (renda) {
-        return renda.status === "recebido";
-    });
+    const recebimentos = rendas.filter(renda =>
+        renda.status === "recebido"
+    );
 
-    // Limpar o conteúdo anterior da tabela
     corpoTabela.replaceChildren();
 
-    // Mostrar mensagem se não houver recebimentos
+    // HISTÓRICO VAZIO
+
     if (recebimentos.length === 0) {
 
         const linha = document.createElement("tr");
@@ -46,7 +48,9 @@ function mostrarHistorico(rendas) {
 
         coluna.colSpan = 5;
         coluna.className = "renda-tabela-vazia";
-        coluna.textContent = "Você ainda não registrou nenhum recebimento.";
+
+        coluna.textContent =
+            "Você ainda não registrou nenhum recebimento.";
 
         linha.appendChild(coluna);
         corpoTabela.appendChild(linha);
@@ -54,7 +58,8 @@ function mostrarHistorico(rendas) {
         return;
     }
 
-    // Criar uma linha para cada recebimento
+    // MOSTRAR RECEBIMENTOS
+
     recebimentos.forEach(function (renda) {
 
         const linha = document.createElement("tr");
@@ -69,7 +74,8 @@ function mostrarHistorico(rendas) {
 
         const data = document.createElement("td");
 
-        const dataRecebimento = renda.data_recebimento || renda.data;
+        const dataRecebimento =
+            renda.data_recebimento || renda.data;
 
         data.textContent = dataRecebimento
             ? dataRecebimento.split("-").reverse().join("/")
@@ -78,8 +84,11 @@ function mostrarHistorico(rendas) {
         const valor = document.createElement("td");
         valor.textContent = formatarMoeda(renda.valor);
 
-
         const acoes = document.createElement("td");
+
+        // ==========================================
+        // EDITAR RECEBIMENTO
+        // ==========================================
 
         const botaoEditar = document.createElement("button");
 
@@ -87,10 +96,9 @@ function mostrarHistorico(rendas) {
         botaoEditar.className = "renda-botao-editar";
         botaoEditar.textContent = "Editar";
 
-
         botaoEditar.addEventListener("click", async function () {
 
-            const novaDescricao = prompt(
+            const novaDescricao = await perguntarB6(
                 "Descrição do recebimento:",
                 renda.descricao
             );
@@ -100,11 +108,11 @@ function mostrarHistorico(rendas) {
             const descricao = novaDescricao.trim();
 
             if (!descricao) {
-                alert("A descrição não pode ficar vazia.");
+                avisarB6("A descrição não pode ficar vazia.");
                 return;
             }
 
-            const novoValor = prompt(
+            const novoValor = await perguntarB6(
                 "Novo valor do recebimento:",
                 renda.valor
             );
@@ -114,11 +122,11 @@ function mostrarHistorico(rendas) {
             const valor = Number(novoValor.replace(",", "."));
 
             if (!Number.isFinite(valor) || valor <= 0) {
-                alert("Digite um valor válido.");
+                avisarB6("Digite um valor válido.");
                 return;
             }
 
-            const novoTipo = prompt(
+            const novoTipo = await perguntarB6(
                 "Tipo de renda (fixa ou variavel):",
                 renda.tipo
             );
@@ -128,11 +136,11 @@ function mostrarHistorico(rendas) {
             const tipo = novoTipo.trim().toLowerCase();
 
             if (!["fixa", "variavel"].includes(tipo)) {
-                alert("Escolha fixa ou variavel.");
+                avisarB6("Escolha fixa ou variavel.");
                 return;
             }
 
-            const novaData = prompt(
+            const novaData = await perguntarB6(
                 "Data do recebimento (AAAA-MM-DD):",
                 renda.data_recebimento || renda.data
             );
@@ -142,13 +150,14 @@ function mostrarHistorico(rendas) {
             const dataValida = /^\d{4}-\d{2}-\d{2}$/.test(novaData);
 
             if (!dataValida) {
-                alert("Use o formato AAAA-MM-DD.");
+                avisarB6("Use o formato AAAA-MM-DD.");
                 return;
             }
 
             botaoEditar.disabled = true;
 
             try {
+
                 const { data: usuarioData, error: erroUsuario } =
                     await supabase.auth.getUser();
 
@@ -173,22 +182,25 @@ function mostrarHistorico(rendas) {
 
                 if (error) {
                     console.error("Erro ao editar renda:", error);
-                    alert("Não foi possível editar o recebimento.");
+                    avisarB6("Não foi possível editar o recebimento.");
                     return;
                 }
 
                 if (!data || data.length !== 1) {
-                    alert("O recebimento não foi encontrado ou não pôde ser alterado.");
+                    avisarB6(
+                        "O recebimento não foi encontrado ou não pôde ser alterado."
+                    );
                     return;
                 }
 
                 await carregarRendas();
 
-                alert("Recebimento atualizado com sucesso!");
+                avisarB6("Recebimento atualizado com sucesso!");
 
             } catch (erro) {
                 console.error("Erro inesperado:", erro);
-                alert("Ocorreu um erro ao editar.");
+                avisarB6("Ocorreu um erro ao editar.");
+
             } finally {
                 botaoEditar.disabled = false;
             }
@@ -196,6 +208,9 @@ function mostrarHistorico(rendas) {
 
         acoes.appendChild(botaoEditar);
 
+        // ==========================================
+        // EXCLUIR RECEBIMENTO
+        // ==========================================
 
         const botaoExcluir = document.createElement("button");
 
@@ -205,7 +220,7 @@ function mostrarHistorico(rendas) {
 
         botaoExcluir.addEventListener("click", async function () {
 
-            const confirmou = window.confirm(
+            const confirmou = await confirmarB6(
                 `Deseja realmente excluir "${renda.descricao}" de ${formatarMoeda(renda.valor)}?`
             );
 
@@ -214,6 +229,7 @@ function mostrarHistorico(rendas) {
             botaoExcluir.disabled = true;
 
             try {
+
                 const { data: usuarioData, error: erroUsuario } =
                     await supabase.auth.getUser();
 
@@ -232,30 +248,31 @@ function mostrarHistorico(rendas) {
 
                 if (error) {
                     console.error("Erro ao excluir renda:", error);
-                    alert("Não foi possível excluir o recebimento.");
+                    avisarB6("Não foi possível excluir o recebimento.");
                     return;
                 }
 
                 if (!data || data.length !== 1) {
-                    alert("O registro não foi excluído. Verifique as permissões.");
+                    avisarB6(
+                        "O registro não foi excluído. Verifique as permissões."
+                    );
                     return;
                 }
 
                 await carregarRendas();
 
-                alert("Recebimento excluído com sucesso!");
+                avisarB6("Recebimento excluído com sucesso!");
 
             } catch (erro) {
                 console.error("Erro inesperado:", erro);
-                alert("Ocorreu um erro ao excluir.");
+                avisarB6("Ocorreu um erro ao excluir.");
+
             } finally {
                 botaoExcluir.disabled = false;
             }
         });
 
         acoes.appendChild(botaoExcluir);
-
-
 
         linha.appendChild(origem);
         linha.appendChild(tipo);
@@ -267,22 +284,26 @@ function mostrarHistorico(rendas) {
     });
 }
 
+// ==========================================
+// RECEBIMENTOS PENDENTES
+// ==========================================
+
 function mostrarPendentes(rendas) {
 
     const lista = document.querySelector("#renda-pendentes-lista");
-    const mensagemVazia = document.querySelector("#renda-pendentes-vazio");
+
+    const mensagemVazia = document.querySelector(
+        "#renda-pendentes-vazio"
+    );
 
     if (!lista) return;
 
-    // Separar apenas as rendas previstas
-    const pendentes = rendas.filter(function (renda) {
-        return renda.status === "previsto";
-    });
+    const pendentes = rendas.filter(renda =>
+        renda.status === "previsto"
+    );
 
-    // Limpar a lista antes de atualizar
     lista.replaceChildren();
 
-    // Esconder a lista quando não houver previsões
     if (pendentes.length === 0) {
         lista.hidden = true;
         mensagemVazia.hidden = false;
@@ -292,12 +313,10 @@ function mostrarPendentes(rendas) {
     lista.hidden = false;
     mensagemVazia.hidden = true;
 
-    // Exibir a lista
-    lista.hidden = false;
-
     pendentes.forEach(function (renda) {
 
         const item = document.createElement("li");
+
         item.classList.add("renda-pendente-item");
 
         const descricao = document.createElement("strong");
@@ -319,6 +338,9 @@ function mostrarPendentes(rendas) {
         detalhes.classList.add("renda-pendente-detalhes");
         valor.classList.add("renda-pendente-valor");
 
+        // ==========================================
+        // MARCAR COMO RECEBIDO
+        // ==========================================
 
         const botaoReceber = document.createElement("button");
 
@@ -328,7 +350,7 @@ function mostrarPendentes(rendas) {
 
         botaoReceber.addEventListener("click", async function () {
 
-            const confirmou = window.confirm(
+            const confirmou = await confirmarB6(
                 `Você recebeu ${formatarMoeda(renda.valor)} de ${renda.descricao} hoje?`
             );
 
@@ -339,12 +361,16 @@ function mostrarPendentes(rendas) {
 
             try {
                 await marcarComoRecebido(renda.id);
+
             } finally {
                 botaoReceber.disabled = false;
                 botaoReceber.textContent = "Marcar como recebido";
             }
         });
 
+        // ==========================================
+        // EDITAR PREVISÃO
+        // ==========================================
 
         const botaoEditar = document.createElement("button");
 
@@ -354,28 +380,28 @@ function mostrarPendentes(rendas) {
 
         botaoEditar.addEventListener("click", async function () {
 
-            const novaDescricao = prompt(
+            const novaDescricao = await perguntarB6(
                 "Nova descrição:",
                 renda.descricao
             );
 
             if (novaDescricao === null) return;
 
-            const novoValor = prompt(
+            const novoValor = await perguntarB6(
                 "Novo valor:",
                 renda.valor
             );
 
             if (novoValor === null) return;
 
-            const novoTipo = prompt(
+            const novoTipo = await perguntarB6(
                 "Tipo (fixa ou variavel):",
                 renda.tipo
             );
 
             if (novoTipo === null) return;
 
-            const novaData = prompt(
+            const novaData = await perguntarB6(
                 "Nova data prevista (AAAA-MM-DD):",
                 renda.data
             );
@@ -395,7 +421,7 @@ function mostrarPendentes(rendas) {
                 Number.isNaN(new Date(novaData).getTime()) ||
                 new Date(novaData).toISOString().slice(0, 10) !== novaData
             ) {
-                alert("Confira os dados informados.");
+                avisarB6("Confira os dados informados.");
                 return;
             }
 
@@ -403,7 +429,7 @@ function mostrarPendentes(rendas) {
                 await supabase.auth.getUser();
 
             if (erroUsuario || !usuarioData.user) {
-                alert("Sessão expirada. Faça login novamente.");
+                avisarB6("Sessão expirada. Faça login novamente.");
                 return;
             }
 
@@ -422,20 +448,23 @@ function mostrarPendentes(rendas) {
 
             if (error) {
                 console.error(error);
-                alert("Erro ao editar previsão.");
+                avisarB6("Erro ao editar previsão.");
                 return;
             }
 
             if (!data || data.length !== 1) {
-                alert("A previsão não foi atualizada.");
+                avisarB6("A previsão não foi atualizada.");
                 return;
             }
 
             await carregarRendas();
 
-            alert("Previsão atualizada com sucesso!");
+            avisarB6("Previsão atualizada com sucesso!");
         });
 
+        // ==========================================
+        // EXCLUIR PREVISÃO
+        // ==========================================
 
         const botaoExcluir = document.createElement("button");
 
@@ -443,10 +472,9 @@ function mostrarPendentes(rendas) {
         botaoExcluir.className = "renda-botao-excluir";
         botaoExcluir.textContent = "Excluir";
 
-
         botaoExcluir.addEventListener("click", async function () {
 
-            const confirmou = window.confirm(
+            const confirmou = await confirmarB6(
                 `Deseja realmente excluir a previsão "${renda.descricao}" de ${formatarMoeda(renda.valor)}?`
             );
 
@@ -456,11 +484,12 @@ function mostrarPendentes(rendas) {
             botaoExcluir.textContent = "Excluindo...";
 
             try {
+
                 const { data: usuarioData, error: erroUsuario } =
                     await supabase.auth.getUser();
 
                 if (erroUsuario || !usuarioData.user) {
-                    alert("Sessão expirada. Faça login novamente.");
+                    avisarB6("Sessão expirada. Faça login novamente.");
                     return;
                 }
 
@@ -474,29 +503,30 @@ function mostrarPendentes(rendas) {
 
                 if (error) {
                     console.error("Erro ao excluir previsão:", error);
-                    alert("Não foi possível excluir a previsão.");
+                    avisarB6("Não foi possível excluir a previsão.");
                     return;
                 }
 
                 if (!data || data.length !== 1) {
-                    alert("A previsão não foi excluída. Verifique as permissões.");
+                    avisarB6(
+                        "A previsão não foi excluída. Verifique as permissões."
+                    );
                     return;
                 }
 
                 await carregarRendas();
 
-                alert("Previsão excluída com sucesso!");
+                avisarB6("Previsão excluída com sucesso!");
 
             } catch (erro) {
                 console.error("Erro inesperado:", erro);
-                alert("Ocorreu um erro ao excluir a previsão.");
+                avisarB6("Ocorreu um erro ao excluir a previsão.");
 
             } finally {
                 botaoExcluir.disabled = false;
                 botaoExcluir.textContent = "Excluir";
             }
         });
-
 
         item.appendChild(descricao);
         item.appendChild(detalhes);
@@ -507,10 +537,12 @@ function mostrarPendentes(rendas) {
         item.appendChild(botaoReceber);
 
         lista.appendChild(item);
-
     });
 }
 
+// ==========================================
+// CONFIRMAR RECEBIMENTO
+// ==========================================
 
 async function marcarComoRecebido(id) {
 
@@ -522,8 +554,8 @@ async function marcarComoRecebido(id) {
         return;
     }
 
-    // Data local de hoje, no formato YYYY-MM-DD
     const hoje = new Date();
+
     const dataRecebimento = [
         hoje.getFullYear(),
         String(hoje.getMonth() + 1).padStart(2, "0"),
@@ -543,19 +575,23 @@ async function marcarComoRecebido(id) {
 
     if (error) {
         console.error("Erro ao confirmar recebimento:", error);
-        alert("Não foi possível confirmar o recebimento.");
+        avisarB6("Não foi possível confirmar o recebimento.");
         return;
     }
 
     if (!data || data.length !== 1) {
-        alert("Essa previsão não está mais pendente. Vamos atualizar a lista.");
+        avisarB6(
+            "Essa previsão não está mais pendente. Vamos atualizar a lista."
+        );
+
         await carregarRendas();
+
         return;
     }
 
     await carregarRendas();
 
-    alert("Recebimento confirmado com sucesso!");
+    avisarB6("Recebimento confirmado com sucesso!");
 }
 
 // ==========================================
@@ -582,22 +618,24 @@ async function carregarRendas() {
         console.error("Erro ao carregar rendas:", error);
         return;
     }
+
     mostrarHistorico(rendas);
     mostrarPendentes(rendas);
 
-    // Identificar mês e ano atuais
+    // IDENTIFICAR MÊS E ANO ATUAIS
+
     const hoje = new Date();
     const anoAtual = hoje.getFullYear();
     const mesAtual = hoje.getMonth() + 1;
 
-    // Selecionar somente recebimentos do mês
     const rendasDoMes = rendas.filter(function (renda) {
 
         if (renda.status !== "recebido") {
             return false;
         }
 
-        const dataRecebimento = renda.data_recebimento || renda.data;
+        const dataRecebimento =
+            renda.data_recebimento || renda.data;
 
         const [ano, mes] = dataRecebimento
             .split("-")
@@ -607,7 +645,7 @@ async function carregarRendas() {
     });
 
     // ==========================================
-    // 4. CALCULAR OS INDICADORES
+    // 4. CALCULAR INDICADORES
     // ==========================================
 
     const totalRecebido = rendasDoMes.reduce(
@@ -651,39 +689,44 @@ async function carregarRendas() {
 
     console.log("Rendas do mês:", rendasDoMes);
 
+    // RECEBIMENTOS PREVISTOS
 
-    // Calcular rendas previstas ainda não recebidas
-    const rendasPrevistas = rendas.filter(function (renda) {
-        return renda.status === "previsto";
-    });
+    const rendasPrevistas = rendas.filter(renda =>
+        renda.status === "previsto"
+    );
 
     const totalPrevisto = rendasPrevistas.reduce(
         (total, renda) => total + Number(renda.valor),
         0
     );
 
-    // Atualizar o valor previsto no HTML
     document.querySelector("#renda-total-previsto").textContent =
         formatarMoeda(totalPrevisto);
 
-    // Atualizar a mensagem abaixo do valor
     document.querySelector("#renda-estado-previsto").textContent =
         rendasPrevistas.length > 0
             ? `${rendasPrevistas.length} recebimento(s) aguardando.`
             : "Nenhuma previsão cadastrada.";
-
 }
 
 // ==========================================
-// 6. SALVAR RECEBIMENTO
+// 6. SALVAR RECEBIMENTO PREVISTO
 // ==========================================
 
+const formularioPrevisto = document.querySelector(
+    "#form-renda-prevista"
+);
 
-const formularioPrevisto = document.querySelector("#form-renda-prevista");
-const mensagemPrevista = document.querySelector("#mensagem-renda-prevista");
-const botaoSalvarPrevisto = document.querySelector("#salvar-renda-prevista");
+const mensagemPrevista = document.querySelector(
+    "#mensagem-renda-prevista"
+);
+
+const botaoSalvarPrevisto = document.querySelector(
+    "#salvar-renda-prevista"
+);
 
 formularioPrevisto.addEventListener("submit", async function (event) {
+
     event.preventDefault();
 
     const descricao = document.querySelector("#previsto-descricao").value.trim();
@@ -698,14 +741,18 @@ formularioPrevisto.addEventListener("submit", async function (event) {
         valor <= 0 ||
         !data
     ) {
-        mensagemPrevista.textContent = "Preencha os campos corretamente.";
+        mensagemPrevista.textContent =
+            "Preencha os campos corretamente.";
+
         mensagemPrevista.hidden = false;
+
         return;
     }
 
     botaoSalvarPrevisto.disabled = true;
 
     try {
+
         const { data: usuarioData, error: erroUsuario } =
             await supabase.auth.getUser();
 
@@ -728,12 +775,18 @@ formularioPrevisto.addEventListener("submit", async function (event) {
 
         if (error) {
             console.error("Erro ao salvar previsão:", error);
-            mensagemPrevista.textContent = "Não foi possível salvar a previsão.";
+
+            mensagemPrevista.textContent =
+                "Não foi possível salvar a previsão.";
+
             mensagemPrevista.hidden = false;
+
             return;
         }
 
-        mensagemPrevista.textContent = "Previsão salva com sucesso!";
+        mensagemPrevista.textContent =
+            "Previsão salva com sucesso!";
+
         mensagemPrevista.hidden = false;
 
         formularioPrevisto.reset();
@@ -742,34 +795,30 @@ formularioPrevisto.addEventListener("submit", async function (event) {
 
     } catch (erro) {
         console.error("Erro inesperado:", erro);
-        mensagemPrevista.textContent = "Ocorreu um erro. Tente novamente.";
+
+        mensagemPrevista.textContent =
+            "Ocorreu um erro. Tente novamente.";
+
         mensagemPrevista.hidden = false;
+
     } finally {
         botaoSalvarPrevisto.disabled = false;
     }
 });
 
+// ==========================================
+// 7. SALVAR DINHEIRO RECEBIDO
+// ==========================================
+
 formulario.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    const descricao = document
-        .querySelector("#recebido-descricao")
-        .value.trim();
+    const descricao = document.querySelector("#recebido-descricao").value.trim();
+    const tipo = document.querySelector("#recebido-tipo").value;
+    const valor = Number(document.querySelector("#recebido-valor").value);
+    const data = document.querySelector("#recebido-data").value;
 
-    const tipo = document
-        .querySelector("#recebido-tipo")
-        .value;
-
-    const valor = Number(
-        document.querySelector("#recebido-valor").value
-    );
-
-    const data = document
-        .querySelector("#recebido-data")
-        .value;
-
-    // Validar campos
     if (
         !descricao ||
         !["fixa", "variavel"].includes(tipo) ||
@@ -777,8 +826,11 @@ formulario.addEventListener("submit", async function (event) {
         valor <= 0 ||
         !data
     ) {
-        mensagem.textContent = "Preencha os campos corretamente.";
+        mensagem.textContent =
+            "Preencha os campos corretamente.";
+
         mensagem.hidden = false;
+
         return;
     }
 
@@ -786,7 +838,6 @@ formulario.addEventListener("submit", async function (event) {
 
     try {
 
-        // Identificar usuário autenticado
         const { data: usuarioData, error: erroUsuario } =
             await supabase.auth.getUser();
 
@@ -795,7 +846,6 @@ formulario.addEventListener("submit", async function (event) {
             return;
         }
 
-        // Salvar no Supabase
         const { error } = await supabase
             .from("rendas")
             .insert({
@@ -815,10 +865,10 @@ formulario.addEventListener("submit", async function (event) {
                 "Não foi possível salvar o recebimento.";
 
             mensagem.hidden = false;
+
             return;
         }
 
-        // Confirmar salvamento
         mensagem.textContent =
             "Recebimento salvo com sucesso!";
 
@@ -826,11 +876,9 @@ formulario.addEventListener("submit", async function (event) {
 
         formulario.reset();
 
-        // Atualizar indicadores automaticamente
         await carregarRendas();
 
     } catch (erro) {
-
         console.error("Erro inesperado:", erro);
 
         mensagem.textContent =
@@ -839,20 +887,9 @@ formulario.addEventListener("submit", async function (event) {
         mensagem.hidden = false;
 
     } finally {
-
         botaoSalvar.disabled = false;
     }
 });
-
-// ==========================================
-// 7. CARREGAR AO ABRIR A PÁGINA
-// ==========================================
-
-carregarRendas();
-
-
-
-
 
 // ==========================================
 // 8. SALÁRIO DIVIDIDO — BASE 6
@@ -870,7 +907,6 @@ const totalDividido = document.querySelector(
     "#renda-dividida-total"
 );
 
-
 // ==========================================
 // 9. REMOVER AVISOS INTERNOS
 // ==========================================
@@ -882,7 +918,6 @@ document.querySelector(
 document.querySelector(
     "#renda-dividida-aviso"
 )?.remove();
-
 
 // ORIENTAÇÃO AO USUÁRIO
 
@@ -905,9 +940,7 @@ if (notaDividida) {
         "Registre cada parte do salário sem cadastrar novamente o valor total.";
 
     notaDividida.append(titulo, texto);
-
 }
-
 
 // ==========================================
 // 10. MENSAGENS DO FORMULÁRIO
@@ -916,7 +949,6 @@ if (notaDividida) {
 const mensagemDividida = document.createElement("p");
 
 mensagemDividida.id = "mensagem-renda-dividida";
-
 mensagemDividida.className = "mensagem-formulario";
 
 mensagemDividida.setAttribute("role", "status");
@@ -930,21 +962,15 @@ formDividido.setAttribute(
     mensagemDividida.id
 );
 
-
-// EXIBIR MENSAGEM
-
 function mostrarMensagemDividida(texto, erro = false) {
 
     mensagemDividida.textContent = texto;
 
     mensagemDividida.classList.toggle("erro", erro);
-
     mensagemDividida.classList.toggle("sucesso", !erro);
 
     mensagemDividida.hidden = !texto;
-
 }
-
 
 // ==========================================
 // 11. CALCULAR TOTAL AUTOMATICAMENTE
@@ -953,15 +979,11 @@ function mostrarMensagemDividida(texto, erro = false) {
 function calcularTotalDividido() {
 
     const valor1 = Number(
-        document.querySelector(
-            "#renda-dividida-valor-1"
-        ).value
+        document.querySelector("#renda-dividida-valor-1").value
     ) || 0;
 
     const valor2 = Number(
-        document.querySelector(
-            "#renda-dividida-valor-2"
-        ).value
+        document.querySelector("#renda-dividida-valor-2").value
     ) || 0;
 
     const total = (
@@ -970,7 +992,6 @@ function calcularTotalDividido() {
     ) / 100;
 
     totalDividido.textContent = formatarMoeda(total);
-
 }
 
 formDividido.addEventListener(
@@ -979,7 +1000,6 @@ formDividido.addEventListener(
 );
 
 calcularTotalDividido();
-
 
 // ==========================================
 // 12. VALIDAR DATAS
@@ -995,11 +1015,7 @@ function validarDataDividida(data) {
 
     return !isNaN(valor.getTime()) &&
         valor.toISOString().slice(0, 10) === data;
-
 }
-
-
-// DATA ATUAL
 
 function hojeRendaDividida() {
 
@@ -1010,9 +1026,7 @@ function hojeRendaDividida() {
         String(hoje.getMonth() + 1).padStart(2, "0"),
         String(hoje.getDate()).padStart(2, "0")
     ].join("-");
-
 }
-
 
 // ==========================================
 // 13. SALVAR OS DOIS RECEBIMENTOS
@@ -1030,7 +1044,6 @@ formDividido.addEventListener("submit", async function (event) {
 
     mostrarMensagemDividida("");
 
-
     // INFORMAÇÕES GERAIS
 
     const descricao = document.querySelector(
@@ -1041,13 +1054,10 @@ formDividido.addEventListener("submit", async function (event) {
         "#renda-dividida-tipo"
     ).value;
 
-
     // PRIMEIRO PAGAMENTO
 
     const valor1 = Number(
-        document.querySelector(
-            "#renda-dividida-valor-1"
-        ).value
+        document.querySelector("#renda-dividida-valor-1").value
     );
 
     const data1 = document.querySelector(
@@ -1058,13 +1068,10 @@ formDividido.addEventListener("submit", async function (event) {
         "#renda-dividida-status-1"
     ).value;
 
-
     // SEGUNDO PAGAMENTO
 
     const valor2 = Number(
-        document.querySelector(
-            "#renda-dividida-valor-2"
-        ).value
+        document.querySelector("#renda-dividida-valor-2").value
     );
 
     const data2 = document.querySelector(
@@ -1074,7 +1081,6 @@ formDividido.addEventListener("submit", async function (event) {
     const status2 = document.querySelector(
         "#renda-dividida-status-2"
     ).value;
-
 
     // VALIDAR INFORMAÇÕES
 
@@ -1093,16 +1099,13 @@ formDividido.addEventListener("submit", async function (event) {
         !["recebido", "previsto"].includes(status1) ||
         !["recebido", "previsto"].includes(status2)
     ) {
-
         mostrarMensagemDividida(
             "Confira os campos e utilize um nome de até 86 caracteres.",
             true
         );
 
         return;
-
     }
-
 
     // IMPEDIR DATAS IGUAIS
 
@@ -1114,9 +1117,7 @@ formDividido.addEventListener("submit", async function (event) {
         );
 
         return;
-
     }
-
 
     // VALIDAR RECEBIMENTOS FUTUROS
 
@@ -1126,25 +1127,20 @@ formDividido.addEventListener("submit", async function (event) {
         (status1 === "recebido" && data1 > hoje) ||
         (status2 === "recebido" && data2 > hoje)
     ) {
-
         mostrarMensagemDividida(
             "Pagamentos futuros devem ser registrados como previstos.",
             true
         );
 
         return;
-
     }
-
 
     // BLOQUEAR ENVIOS REPETIDOS
 
     salvandoDividido = true;
 
     botaoDividido.disabled = true;
-
     botaoDividido.textContent = "Salvando...";
-
 
     try {
 
@@ -1161,56 +1157,36 @@ formDividido.addEventListener("submit", async function (event) {
             );
 
             return;
-
         }
 
         const usuarioId = usuarioData.user.id;
 
-
         // ORGANIZAR OS DOIS RECEBIMENTOS
 
         const recebimentos = [
-
             {
                 user_id: usuarioId,
-
                 descricao: descricao + " — 1ª parte",
-
                 tipo: tipo,
-
                 valor: valor1,
-
                 data: data1,
-
                 status: status1,
 
                 data_recebimento:
-                    status1 === "recebido"
-                        ? data1
-                        : null
+                    status1 === "recebido" ? data1 : null
             },
-
             {
                 user_id: usuarioId,
-
                 descricao: descricao + " — 2ª parte",
-
                 tipo: tipo,
-
                 valor: valor2,
-
                 data: data2,
-
                 status: status2,
 
                 data_recebimento:
-                    status2 === "recebido"
-                        ? data2
-                        : null
+                    status2 === "recebido" ? data2 : null
             }
-
         ];
-
 
         // SALVAR NA TABELA EXISTENTE DO SUPABASE
 
@@ -1231,9 +1207,7 @@ formDividido.addEventListener("submit", async function (event) {
             );
 
             return;
-
         }
-
 
         // LIMPAR FORMULÁRIO
 
@@ -1241,13 +1215,11 @@ formDividido.addEventListener("submit", async function (event) {
 
         calcularTotalDividido();
 
-
         // CONFIRMAR CADASTRO
 
         mostrarMensagemDividida(
             "Os dois pagamentos foram cadastrados com sucesso!"
         );
-
 
         // ATUALIZAR HISTÓRICO E INDICADORES
 
@@ -1262,7 +1234,6 @@ formDividido.addEventListener("submit", async function (event) {
             mostrarMensagemDividida(
                 "Pagamentos salvos. Recarregue a página para atualizar seus registros."
             );
-
         }
 
     } catch (erro) {
@@ -1282,14 +1253,13 @@ formDividido.addEventListener("submit", async function (event) {
 
         botaoDividido.textContent =
             "Salvar os dois pagamentos";
-
     }
-
 });
 
-
 // ==========================================
-// 14. HABILITAR O FORMULÁRIO
+// 14. HABILITAR FORMULÁRIO E INICIAR
 // ==========================================
 
 botaoDividido.disabled = false;
+
+carregarRendas();

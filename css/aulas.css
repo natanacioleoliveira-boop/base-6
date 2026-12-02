@@ -1,0 +1,698 @@
+/* ========================================
+   BASE 6 — PÁGINA DE VIDEOAULAS
+======================================== */
+
+.pagina-aulas [hidden] {
+    display: none !important;
+}
+
+
+/* ========================================
+   1. APRESENTAÇÃO DAS AULAS
+======================================== */
+
+.aulas-abertura {
+    background:
+        radial-gradient(
+            circle at 85% 35%,
+            #24533d,
+            transparent 55%
+        ),
+        #071b14;
+
+    color: #ffffff;
+}
+
+.aulas-abertura-conteudo {
+    display: grid;
+
+    grid-template-columns: 1.3fr 0.7fr;
+
+    align-items: center;
+
+    gap: 55px;
+
+    padding-block: 65px;
+}
+
+.aulas-apresentacao h1 {
+    max-width: 740px;
+
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+
+    line-height: 1.12;
+
+    letter-spacing: -0.04em;
+}
+
+.aulas-apresentacao h1 span {
+    color: #c7f238;
+}
+
+.aulas-descricao {
+    max-width: 580px;
+
+    margin: 20px 0 28px;
+
+    color: #d1ded4;
+
+    font-size: 1.05rem;
+
+    line-height: 1.8;
+}
+
+
+/* DESTAQUE DA APRESENTAÇÃO */
+
+.aulas-destaque {
+    padding: 30px;
+
+    background: #183c30;
+
+    border: 1px solid #477261;
+
+    border-radius: 22px;
+}
+
+.aulas-estrela {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: #ce8c64;
+
+    font-size: 2.4rem;
+}
+
+.aulas-destaque h2 {
+    font-size: 1.65rem;
+
+    line-height: 1.3;
+}
+
+.aulas-destaque p {
+    margin-top: 15px;
+
+    color: #d1ded4;
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   2. SEÇÃO DE VIDEOAULAS
+======================================== */
+
+.aulas-conteudo {
+    padding-block: 65px 85px;
+
+    background: #f5eee5;
+
+    scroll-margin-top: 30px;
+}
+
+.aulas-cabecalho-secao {
+    margin-bottom: 30px;
+}
+
+.aulas-cabecalho-secao .etiqueta {
+    margin-bottom: 10px;
+}
+
+.aulas-cabecalho-secao h2 {
+    color: #183c30;
+
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+
+    line-height: 1.2;
+
+    letter-spacing: -0.035em;
+}
+
+
+/* ========================================
+   3. ORGANIZAÇÃO DO CONTEÚDO
+======================================== */
+
+.aulas-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2.2fr)
+        minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 25px;
+}
+
+
+/* ========================================
+   4. CARTÃO DA VIDEOAULA
+======================================== */
+
+.aula-cartao {
+    min-width: 0;
+
+    padding: 22px;
+
+    background: #fffdf8;
+
+    border: 1px solid #dfe5dc;
+
+    border-radius: 24px;
+
+    box-shadow: 0 12px 35px #14271d09;
+}
+
+.aula-topo {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.aula-numero {
+    padding: 7px 15px;
+
+    background: #e2edd7;
+
+    color: #315843;
+
+    border-radius: 30px;
+
+    font-size: 0.75rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.aula-duracao {
+    color: #56665c;
+
+    font-size: 0.85rem;
+
+    font-weight: 700;
+}
+
+
+/* ========================================
+   5. PLAYER DE VÍDEO
+======================================== */
+
+.aula-player {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background: #071b14;
+
+    border-radius: 15px;
+}
+
+.aula-player video {
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    background: #071b14;
+}
+
+.aula-player video:focus-visible {
+    outline: 3px solid #c7f238;
+
+    outline-offset: -4px;
+}
+
+
+/* LEGENDAS DO PLAYER */
+
+.aula-player video::cue {
+    color: #ffffff;
+
+    background-color: rgba(0, 0, 0, 0.85);
+
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+
+/* ERRO DE REPRODUÇÃO */
+
+.aula-erro-video {
+    margin-top: 14px;
+
+    padding: 12px;
+
+    background: #f8e4df;
+
+    color: #923d31;
+
+    border: 1px solid #e8bcb3;
+
+    border-radius: 10px;
+
+    font-size: 0.88rem;
+}
+
+
+/* ========================================
+   6. INFORMAÇÕES DA AULA
+======================================== */
+
+.aula-informacoes {
+    padding: 24px 4px 5px;
+}
+
+.aula-categoria {
+    margin-bottom: 8px;
+
+    color: #39734b;
+
+    font-size: 0.72rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1.3px;
+}
+
+.aula-informacoes h3 {
+    color: #183c30;
+
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+
+    line-height: 1.3;
+}
+
+.aula-caracteristicas {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px 22px;
+
+    margin-top: 18px;
+}
+
+.aula-caracteristicas span {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #56665c;
+
+    font-size: 0.85rem;
+}
+
+.aula-caracteristicas svg {
+    width: 20px;
+
+    height: 20px;
+
+    flex-shrink: 0;
+
+    color: #39734b;
+}
+
+
+/* ========================================
+   7. ÁREA LATERAL
+======================================== */
+
+.aula-lateral {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+/* CARTÃO DE PROGRESSO */
+
+.aula-progresso-cartao {
+    padding: 25px;
+
+    background: #e4ecd9;
+
+    border: 1px solid #d0ddc6;
+
+    border-radius: 22px;
+}
+
+.aula-progresso-cartao h2 {
+    margin-bottom: 20px;
+
+    color: #183c30;
+
+    font-size: 1.65rem;
+}
+
+.aula-progresso-topo {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.aula-progresso-topo strong {
+    color: #24563e;
+
+    font-size: 1.65rem;
+
+    font-weight: 800;
+}
+
+.aula-progresso-topo span {
+    color: #465f50;
+
+    font-size: 0.78rem;
+}
+
+
+/* BARRA DE PROGRESSO */
+
+.aula-progresso-cartao progress {
+    display: block;
+
+    width: 100%;
+
+    height: 10px;
+
+    margin: 12px 0 22px;
+
+    appearance: none;
+
+    accent-color: #387c50;
+
+    background: #ccd9c4;
+
+    border: none;
+
+    border-radius: 30px;
+
+    overflow: hidden;
+}
+
+.aula-progresso-cartao progress::-webkit-progress-bar {
+    background: #ccd9c4;
+
+    border-radius: 30px;
+}
+
+.aula-progresso-cartao progress::-webkit-progress-value {
+    background: #387c50;
+
+    border-radius: 30px;
+}
+
+.aula-progresso-cartao progress::-moz-progress-bar {
+    background: #387c50;
+
+    border-radius: 30px;
+}
+
+
+/* BOTÃO DE CONCLUSÃO */
+
+#aula-concluir {
+    width: 100%;
+
+    padding: 12px 15px;
+
+    border-radius: 12px;
+
+    font-size: 0.87rem;
+}
+
+#aula-concluir.aula-concluida {
+    background: #24563e;
+
+    color: #ffffff;
+}
+
+#aula-concluir.aula-concluida:hover {
+    background: #34764f;
+}
+
+
+/* MENSAGENS */
+
+.aula-mensagem {
+    color: #24563e;
+
+    font-size: 0.82rem;
+
+    font-weight: 600;
+}
+
+.aula-mensagem:not(:empty) {
+    margin-top: 12px;
+}
+
+.aula-nota-progresso {
+    display: block;
+
+    margin-top: 12px;
+
+    color: #465f50;
+
+    font-size: 0.76rem;
+}
+
+
+/* ========================================
+   8. CARTÃO DO SPIKE
+======================================== */
+
+.aula-spike-cartao {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 18px;
+
+    background: #f2dfcc;
+
+    border: 1px solid #e5cbb3;
+
+    border-radius: 22px;
+}
+
+.aula-spike-imagem {
+    width: 105px;
+
+    max-width: 40%;
+
+    height: 150px;
+
+    object-fit: contain;
+}
+
+.aula-spike-cartao h3 {
+    margin-bottom: 8px;
+
+    color: #24563e;
+
+    font-size: 1.1rem;
+
+    line-height: 1.3;
+}
+
+.aula-spike-cartao p {
+    color: #56665c;
+
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+}
+
+
+/* ========================================
+   9. COLOQUE EM PRÁTICA
+======================================== */
+
+.aulas-pratica {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 35px;
+
+    margin-top: 40px;
+
+    padding: 35px;
+
+    background: #123c2b;
+
+    color: #ffffff;
+
+    border-radius: 24px;
+}
+
+.aulas-pratica .etiqueta {
+    margin-bottom: 10px;
+}
+
+.aulas-pratica h2 {
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+
+    line-height: 1.25;
+}
+
+.aulas-pratica p:not(.etiqueta) {
+    max-width: 600px;
+
+    margin-top: 12px;
+
+    color: #d1ded4;
+
+    line-height: 1.7;
+}
+
+.aulas-pratica .botao-principal {
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   10. RESPONSIVIDADE — TABLET
+======================================== */
+
+@media (max-width: 950px) {
+
+    .aulas-abertura-conteudo {
+        gap: 30px;
+    }
+
+    .aulas-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aula-lateral {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        align-items: stretch;
+    }
+
+    .aulas-pratica {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ========================================
+   11. RESPONSIVIDADE — CELULAR
+======================================== */
+
+@media (max-width: 700px) {
+
+    .aulas-abertura-conteudo {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding-block: 40px;
+    }
+
+    .aulas-apresentacao h1 {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    .aulas-destaque {
+        padding: 23px;
+    }
+
+    .aulas-conteudo {
+        padding-block: 40px 55px;
+    }
+
+    .aulas-layout {
+        gap: 18px;
+    }
+
+    .aula-cartao {
+        padding: 12px;
+
+        border-radius: 18px;
+    }
+
+    .aula-player {
+        border-radius: 10px;
+    }
+
+    .aula-informacoes {
+        padding: 20px 8px 10px;
+    }
+
+    .aula-lateral {
+        display: flex;
+    }
+
+    .aula-progresso-cartao {
+        padding: 22px;
+    }
+
+    .aula-spike-cartao {
+        justify-content: center;
+    }
+
+    .aulas-pratica {
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 22px;
+
+        padding: 25px;
+
+        margin-top: 25px;
+    }
+
+}
+
+
+/* ========================================
+   12. REDUÇÃO DE MOVIMENTOS
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagina-aulas .botao-principal {
+        transition: none;
+    }
+
+    .pagina-aulas .botao-principal:hover {
+        transform: none;
+    }
+
+}

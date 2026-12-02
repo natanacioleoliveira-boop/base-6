@@ -2,87 +2,105 @@
 <html lang="pt-BR">
 
 <head>
-    <!-- ========== CONFIGURAÇÕES INICIAIS ========== -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/responsive.css">
 
-    <meta name="description" content="Aprenda educação financeira na Base 6, mesmo sem cadastro.">
+    <!-- ========================================
+         CONFIGURAÇÕES INICIAIS
+    ======================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Aprenda educação financeira com as videoaulas da Base 6.">
 
     <title>Aulas | Base 6</title>
 
-    <!-- ========== FONTES DO SITE ========== -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- FONTES -->
 
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Sedgwick+Ave+Display&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
-    <!-- ========== CONEXÃO COM CSS ========== -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Sedgwick+Ave+Display&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+
     <link rel="stylesheet" href="../css/site.css">
+
+    <link rel="stylesheet" href="../css/aulas.css">
+
+    <link rel="stylesheet" href="../css/responsive.css">
 
 </head>
 
-<body>
+<body class="pagina-aulas">
 
-    <!-- ========== ACESSO DIRETO AO CONTEÚDO ========== -->
+    <!-- ACESSIBILIDADE -->
+
     <a href="#conteudo" class="pular-conteudo">
         Pular para o conteúdo
     </a>
 
-
     <!-- ========================================
-         1. CABEÇALHO - BASE 6
+         1. CABEÇALHO — BASE 6
     ======================================== -->
 
     <header class="cabecalho">
 
         <div class="container cabecalho-conteudo">
 
-            <!-- ========== LOGO BASE 6 ========== -->
+            <!-- COROA BASE 6 -->
 
-            <!-- ========== COROA BASE 6 - PÁGINAS INTERNAS ========== -->
+            <a href="inicio.html"
+               class="base6-coroa-link"
+               aria-label="Voltar à página inicial da Base 6">
 
-            <a href="inicio.html" class="base6-coroa-link" aria-label="Voltar à página inicial da Base 6">
+                <svg class="base6-coroa-icone"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 80 50"
+                     width="60"
+                     height="42"
+                     fill="none"
+                     aria-hidden="true">
 
-                <svg class="base6-coroa-icone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 50" width="60"
-                    height="42" fill="none" aria-hidden="true">
+                    <path d="M5 37 L13 12 L30 26 L42 5 L55 26 L72 12 L77 37 Z"
+                          stroke="#C7F238"
+                          stroke-width="5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
 
-                    <!-- ========== DESENHO DA COROA ========== -->
-
-                    <path d="M5 37 L13 12 L30 26 L42 5 L55 26 L72 12 L77 37 Z" stroke="#C7F238" stroke-width="5"
-                        stroke-linecap="round" stroke-linejoin="round" />
-
-                    <!-- ========== BASE DA COROA ========== -->
-
-                    <path d="M8 44 L75 44" stroke="#C7F238" stroke-width="5" stroke-linecap="round" />
+                    <path d="M8 44 L75 44"
+                          stroke="#C7F238"
+                          stroke-width="5"
+                          stroke-linecap="round"/>
 
                 </svg>
 
             </a>
 
+            <!-- MENU PRINCIPAL -->
 
-
-            <!-- ========== MENU PRINCIPAL ========== -->
             <nav class="menu" aria-label="Menu principal">
 
                 <a href="inicio.html">
                     Início
                 </a>
 
-                <a href="aulas.html" aria-current="page" class="ativo">
+                <a href="aulas.html"
+                   class="ativo"
+                   aria-current="page">
                     Aulas
                 </a>
-
-
-                <!-- ========== MINHA ÁREA - ACESSO DE DESENVOLVIMENTO ========== -->
 
                 <a href="minha-area.html">
                     Minha Área
                 </a>
-
 
                 <a href="comunidade.html">
                     Comunidade
@@ -90,8 +108,8 @@
 
             </nav>
 
+            <!-- ENTRAR -->
 
-            <!-- ========== LOGIN OPCIONAL ========== -->
             <a href="login.html" class="botao-cabecalho">
                 Entrar
             </a>
@@ -100,67 +118,68 @@
 
     </header>
 
-
     <!-- ========================================
          2. CONTEÚDO PRINCIPAL
     ======================================== -->
 
     <main id="conteudo">
 
-
         <!-- ========================================
              APRESENTAÇÃO DAS AULAS
         ======================================== -->
 
-        <section class="abertura-aulas" aria-labelledby="titulo-aulas">
+        <section class="aulas-abertura"
+                 aria-labelledby="titulo-aulas">
 
-            <div class="container abertura-conteudo">
+            <div class="container aulas-abertura-conteudo">
 
-                <!-- ========== TEXTO PRINCIPAL ========== -->
-                <div>
+                <div class="aulas-apresentacao">
 
                     <p class="etiqueta">
-                        SEU APRENDIZADO COMEÇA AQUI
+                        APRENDA NO SEU RITMO
                     </p>
 
                     <h1 id="titulo-aulas">
+
                         Bora entender melhor
                         <span>seu dinheiro?</span>
+
                     </h1>
 
-                    <p class="abertura-descricao">
-                        Aprenda a organizar seus gastos,
-                        economizar e planejar seus objetivos.
+                    <p class="aulas-descricao">
 
-                        Aqui você pode estudar no seu ritmo,
-                        mesmo sem criar uma conta.
+                        Conhecimento para transformar
+                        o seu corre e construir o seu futuro.
+
                     </p>
 
-                    <!-- ========== BOTÃO VER AULAS ========== -->
-                    <a href="#lista-aulas" class="botao-principal">
+                    <a href="#videoaula"
+                       class="botao-principal">
 
-                        Explorar aulas
+                        Começar a assistir
                         <span aria-hidden="true">→</span>
 
                     </a>
 
                 </div>
 
+                <!-- DESTAQUE VISUAL -->
 
-                <!-- ========== DESTAQUE VISUAL ========== -->
-                <aside class="destaque-abertura" aria-label="Mensagem da Base 6">
+                <aside class="aulas-destaque">
 
-                    <span class="destaque-icone" aria-hidden="true">✦</span>
+                    <span class="aulas-estrela"
+                          aria-hidden="true">
+                        ✦
+                    </span>
 
-                    <p class="destaque-frase">
-                        Conhecimento não precisa
-                        de cadastro para começar.
-                    </p>
+                    <h2>
+                        Todo futuro começa com uma base.
+                    </h2>
 
-                    <p class="destaque-descricao">
-                        Aprenda primeiro.
-                        Crie sua conta quando quiser
-                        acompanhar sua evolução.
+                    <p>
+                        Aprenda gratuitamente,
+                        no seu tempo e sem precisar
+                        criar uma conta.
                     </p>
 
                 </aside>
@@ -169,228 +188,279 @@
 
         </section>
 
-
         <!-- ========================================
-             3. CONTEÚDOS DISPONÍVEIS
+             3. VIDEOAULA
         ======================================== -->
 
-        <section class="secao-aulas" id="lista-aulas" aria-labelledby="titulo-lista-aulas">
+        <section class="aulas-conteudo"
+                 id="videoaula"
+                 aria-labelledby="titulo-videoaula">
 
             <div class="container">
 
-                <!-- ========== TÍTULO DA SEÇÃO ========== -->
-                <header class="cabecalho-secao">
+                <!-- TÍTULO DA SEÇÃO -->
+
+                <header class="aulas-cabecalho-secao">
 
                     <p class="etiqueta etiqueta-clara">
-                        PRIMEIROS PASSOS
+                        CONHECIMENTO NA PRÁTICA
                     </p>
 
-                    <h2 id="titulo-lista-aulas">
-                        Comece pelo básico.
+                    <h2 id="titulo-videoaula">
+                        Sua jornada começa aqui.
                     </h2>
-
-                    <p>
-                        Separamos alguns assuntos importantes
-                        para você dar os primeiros passos
-                        na educação financeira.
-                    </p>
 
                 </header>
 
+                <div class="aulas-layout">
 
-                <!-- ========== GRADE DE AULAS ========== -->
-                <div class="grade-aulas">
+                    <!-- ========================================
+                         PLAYER DE VÍDEO
+                    ======================================== -->
 
+                    <article class="aula-cartao">
 
-                    <!-- ========== AULA 1 ========== -->
-                    <article class="card-aula">
+                        <!-- INFORMAÇÕES SUPERIORES -->
 
-                        <div class="card-topo">
+                        <div class="aula-topo">
 
-                            <span class="card-icone">
-                                01
+                            <span class="aula-numero">
+                                AULA 01
                             </span>
 
-                            <span class="card-categoria">
-                                ORGANIZAÇÃO
-                            </span>
-
-                        </div>
-
-                        <h3>
-                            Para onde vai meu dinheiro?
-                        </h3>
-
-                        <p>
-                            Entenda como identificar suas
-                            entradas e saídas de dinheiro
-                            e organizar seu orçamento.
-                        </p>
-
-                        <!-- A aula abre sem cadastro -->
-                        <!-- ========== CONTEÚDO DA AULA 1 ========== -->
-                        <!-- Espaço reservado para conteúdo futuro -->
-
-                        <details class="conteudo-aula">
-
-                            <summary>
-                                Ler primeira aula
-                                <span aria-hidden="true">+</span>
-                            </summary>
-
-                            <!-- Conteúdo será adicionado posteriormente -->
-
-                        </details>
-
-                    </article>
-
-
-                    <!-- ========== AULA 2 ========== -->
-                    <article class="card-aula">
-
-                        <div class="card-topo">
-
-                            <span class="card-icone icone-azul">
-                                02
-                            </span>
-
-                            <span class="card-categoria">
-                                CONSUMO
+                            <span class="aula-duracao"
+                                  id="aula-duracao">
+                                2min 29s
                             </span>
 
                         </div>
 
-                        <h3>
-                            Preciso mesmo comprar isso?
-                        </h3>
+                        <!-- VÍDEO -->
 
-                        <p>
-                            Aprenda a diferenciar
-                            necessidades e desejos
-                            antes de gastar.
-                        </p>
+                        <div class="aula-player">
 
-                        <!-- A aula abre sem cadastro -->
+                            <video id="video-aula-01"
+                                   controls
+                                   playsinline
+                                   preload="metadata"
+                                   aria-label="Videoaula de educação financeira da Base 6">
 
-                        <!-- ========== CONTEÚDO DA AULA 2 ========== -->
-                        <!-- Espaço reservado para conteúdo futuro -->
+                                <source
+                                    src="../srcc/videos/WhatsApp Video 2026-12-02 at 16.06.56.mp4"
+                                    type="video/mp4">
 
-                        <details class="conteudo-aula">
+                             
 
-                            <summary>
-                                Ler segunda aula
-                                <span aria-hidden="true">+</span>
-                            </summary>
-
-                            <!-- Conteúdo será adicionado posteriormente -->
-
-                        </details>
-
-                    </article>
+<!-- LEGENDAS — ACESSIBILIDADE -->
 
 
-                    <!-- ========== AULA 3 ========== -->
-                    <article class="card-aula">
+                                Seu navegador não suporta
+                                a reprodução deste vídeo.
 
-                        <div class="card-topo">
+                                <a href="../srcc/videos/aula-01.mp4">
+                                    Abrir o vídeo
+                                </a>
 
-                            <span class="card-icone icone-terracota">
-                                03
-                            </span>
-
-                            <span class="card-categoria">
-                                PLANEJAMENTO
-                            </span>
+                            </video>
 
                         </div>
 
-                        <h3>
-                            Transforme planos em metas.
-                        </h3>
+                        <!-- MENSAGEM DE ERRO DO PLAYER -->
 
-                        <p>
-                            Descubra como planejar
-                            objetivos financeiros
-                            de maneira realista.
+                        <p id="aula-erro-video"
+                           class="aula-erro-video"
+                           role="alert"
+                           hidden>
                         </p>
 
-                        <!-- A aula abre sem cadastro -->
+                        <!-- INFORMAÇÕES DA AULA -->
 
-                        <!-- ========== CONTEÚDO DA AULA 3 ========== -->
-                        <!-- Espaço reservado para conteúdo futuro -->
+                        <div class="aula-informacoes">
 
-                        <details class="conteudo-aula">
+                            <p class="aula-categoria">
+                                EDUCAÇÃO FINANCEIRA
+                            </p>
 
-                            <summary>
-                                Ler terceira aula
-                                <span aria-hidden="true">+</span>
-                            </summary>
+                            <h3>
+                                Educação financeira na prática
+                            </h3>
 
-                            <!-- Conteúdo será adicionado posteriormente -->
+                            <div class="aula-caracteristicas">
 
-                        </details>
+                                <span>
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         aria-hidden="true">
+
+                                        <rect x="3"
+                                              y="5"
+                                              width="18"
+                                              height="14"
+                                              rx="3"/>
+
+                                        <path d="m10 9 5 3-5 3z"/>
+
+                                    </svg>
+
+                                    Videoaula
+
+                                </span>
+
+                                <span>
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         aria-hidden="true">
+
+                                        <path d="m3 12 9-5 9 5-9 5z"/>
+                                        <path d="M6 14v4l6 3 6-3v-4"/>
+
+                                    </svg>
+
+                                    Acesso gratuito
+
+                                </span>
+
+                            </div>
+
+                        </div>
 
                     </article>
+
+                    <!-- ========================================
+                         PROGRESSO DO ALUNO
+                    ======================================== -->
+
+                    <aside class="aula-lateral"
+                           aria-labelledby="titulo-jornada">
+
+                        <div class="aula-progresso-cartao">
+
+                            <p class="aula-categoria">
+                                SUA EVOLUÇÃO
+                            </p>
+
+                            <h2 id="titulo-jornada">
+                                Sua jornada
+                            </h2>
+
+                            <!-- PORCENTAGEM -->
+
+                            <div class="aula-progresso-topo">
+
+                                <strong id="aula-porcentagem">
+                                    0%
+                                </strong>
+
+                                <span id="aula-contagem">
+                                    0 de 1 aula concluída
+                                </span>
+
+                            </div>
+
+                            <!-- BARRA DE PROGRESSO -->
+
+                            <progress id="aula-progresso"
+                                      value="0"
+                                      max="100"
+                                      aria-label="Progresso das aulas">
+
+                                0%
+
+                            </progress>
+
+                            <!-- BOTÃO DE CONCLUSÃO -->
+
+                            <button type="button"
+                                    id="aula-concluir"
+                                    class="botao-principal"
+                                    hidden>
+
+                                Marcar aula como concluída
+
+                            </button>
+
+                            <p id="aula-mensagem"
+                               class="aula-mensagem"
+                               role="status"
+                               aria-live="polite">
+                            </p>
+
+                            <small class="aula-nota-progresso">
+                                Seu progresso fica neste navegador.
+                            </small>
+
+                        </div>
+
+                        <!-- ========================================
+                             SPIKE — INCENTIVO AO APRENDIZADO
+                        ======================================== -->
+
+                        <div class="aula-spike-cartao">
+
+                            <img
+                                src="../srcc/Cachorro Base6 dando joinha.png"
+                                alt=""
+                                class="aula-spike-imagem"
+                                loading="lazy">
+
+                            <div>
+
+                                <h3>
+                                    Cada passo conta!
+                                </h3>
+
+                                <p>
+                                    Aprender também faz
+                                    parte do seu corre.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </aside>
 
                 </div>
 
-            </div>
+                <!-- ========================================
+                     4. COLOQUE EM PRÁTICA
+                ======================================== -->
 
-        </section>
+                <section class="aulas-pratica"
+                         aria-labelledby="titulo-pratica">
 
-
-        <!-- ========================================
-             4. CONVITE PARA CRIAR UMA CONTA
-        ======================================== -->
-
-        <section class="secao-convite" aria-labelledby="titulo-convite">
-
-            <div class="container">
-
-                <div class="convite-conteudo">
-
-                    <!-- ========== TEXTO DO CONVITE ========== -->
                     <div>
 
-                        <p class="etiqueta etiqueta-escura">
-                            SUA EVOLUÇÃO IMPORTA
+                        <p class="etiqueta">
+                            DO APRENDIZADO À AÇÃO
                         </p>
 
-                        <h2 id="titulo-convite">
-                            Quer acompanhar
-                            <span>seu progresso?</span>
+                        <h2 id="titulo-pratica">
+                            Bora colocar em prática?
                         </h2>
 
                         <p>
-                            Você pode continuar estudando
-                            sem cadastro.
-
-                            Mas, com uma conta, poderá
-                            futuramente salvar as aulas
-                            concluídas e acompanhar
-                            sua evolução na Base 6.
+                            Organize sua renda, seus gastos
+                            e seus objetivos com as ferramentas
+                            da Base 6.
                         </p>
 
                     </div>
 
-                    <!-- ========== OPÇÕES DO USUÁRIO ========== -->
-                    <div class="convite-acoes">
+                    <a href="minha-area.html"
+                       class="botao-principal">
 
-                        <a href="cadastro.html" class="botao-principal">
+                        Acessar Minha Área
+                        <span aria-hidden="true">→</span>
 
-                            Criar minha conta
-                            <span aria-hidden="true">→</span>
+                    </a>
 
-                        </a>
-
-                        <a href="#lista-aulas" class="link-discreto">
-
-                            Continuar sem conta
-                        </a>
-
-                    </div>
-
-                </div>
+                </section>
 
             </div>
 
@@ -398,9 +468,8 @@
 
     </main>
 
-
     <!-- ========================================
-         5. RODAPÉ - BASE 6
+         5. RODAPÉ
     ======================================== -->
 
     <footer class="rodape">
@@ -419,12 +488,16 @@
 
     </footer>
 
+    <!-- ========================================
+         6. JAVASCRIPT
+    ======================================== -->
 
-
-
+    <script src="../js/aulas.js" defer></script>
 
     <script src="../js/acessibilidade.js" defer></script>
+
     <script src="../js/spake.js" defer></script>
+
 </body>
 
 </html>
