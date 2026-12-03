@@ -373,10 +373,12 @@
                         Queremos ouvir você!
                     </p>
 
-                    <p>
-                        Nossos canais de contato serão
-                        disponibilizados em breve.
-                    </p>
+                   <p>Para entrar em contato conosco, acesse a aba
+    <a href="comunidade.html" style="color: #a8e600; font-weight: bold;">
+        Comunidade
+    </a>
+    e conheça nossos canais de contato.
+</p>
                 `
 
             }
