@@ -37,7 +37,11 @@ function atualizarMenu(session) {
 
     if (usuarioLogado) {
 
-        textoConta.textContent = "Meu perfil";
+       // EXIBIR NOME DO USUÁRIO LOGADO
+
+const nome = session.user.user_metadata?.nome;
+
+textoConta.textContent = nome || "Meu perfil";
 
         botaoConta.href = "resumo-financeiro.html";
 

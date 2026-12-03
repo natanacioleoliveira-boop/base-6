@@ -14,7 +14,19 @@ async function verificarLogin() {
         return;
     }
 
-    document.body.style.visibility = "visible";
+   // EXIBIR NOME DO USUÁRIO LOGADO
+
+const nome = data.user.user_metadata?.nome;
+
+const textoPerfil = document.querySelector(".perfil-texto");
+
+if (textoPerfil) {
+
+    textoPerfil.textContent = nome || "Meu perfil";
+
+}
+
+document.body.style.visibility = "visible";
 
 }
 
