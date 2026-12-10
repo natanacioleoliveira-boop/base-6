@@ -422,27 +422,43 @@ function atualizarCategorias(mes) {
 
 function atualizarContas() {
 
+    // DEFINIR LIMITE DOS PRÓXIMOS 7 DIAS
+
+    const limite = new Date();
+
+    limite.setDate(limite.getDate() + 7);
+
+    const dataLimite =
+        `${chaveMes(limite)}-${String(limite.getDate()).padStart(2, "0")}`;
+
+    // FILTRAR CONTAS PENDENTES E ATRASADAS
+
     const contas = gastos
         .filter(g =>
             g.status === "previsto" &&
-            dia(g.data)
+            dia(g.data) &&
+            dia(g.data) <= dataLimite
         )
         .sort((a, b) =>
             dia(a.data).localeCompare(dia(b.data))
         )
         .slice(0, 5);
 
+    // ATUALIZAR LISTA
+
     const lista = $("rf-contas-lista");
 
     lista.replaceChildren();
 
     for (const c of contas) {
+
         const li = document.createElement("li");
 
         li.textContent =
-            `${c.descricao} — ${moeda(c.valor)} — ${dataBR(c.data)}${dia(c.data) < hojeISO()
-                ? " (atrasada)"
-                : ""
+            `${c.descricao} — ${moeda(c.valor)} — ${dataBR(c.data)}${
+                dia(c.data) < hojeISO()
+                    ? " (atrasada)"
+                    : ""
             }`;
 
         lista.append(li);
@@ -452,7 +468,6 @@ function atualizarContas() {
 
     $("rf-contas-vazio").hidden = !!contas.length;
 }
-
 // COMPARAÇÃO ENTRE MESES
 
 function atualizarComparacao(agora, balanco) {

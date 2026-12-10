@@ -658,15 +658,6 @@ button.perfil-usuario {
    12. RESUMO FINANCEIRO
 ======================================== */
 
-.grade-indicadores {
-    display: grid;
-
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 17px;
-}
-
-
 /* ========== CARTÕES DO RESUMO ========== */
 
 .indicador {
@@ -734,11 +725,6 @@ button.perfil-usuario {
 /* ========== ORGANIZAÇÃO DOS PASSOS ========== */
 
 .lista-passos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-
-    gap: 16px;
-
     list-style: none;
 }
 
@@ -1046,12 +1032,7 @@ button.perfil-usuario {
 
     /* ========== PRIMEIROS PASSOS ========== */
 
-    .lista-passos {
-        grid-template-columns: 1fr;
-    }
-
     .passo {
-        flex-direction: row;
         align-items: flex-start;
     }
 
@@ -1169,12 +1150,6 @@ button.perfil-usuario {
 
 
     /* ========== RESUMO FINANCEIRO ========== */
-
-    .grade-indicadores {
-        grid-template-columns: 1fr;
-
-        gap: 12px;
-    }
 
     .indicador {
         min-height: 0;

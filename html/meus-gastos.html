@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="../css/meus-gastos.css">
     <link rel="stylesheet" href="../css/estados-financeiros.css">
 
-
     <style>
         body {
             visibility: hidden;
@@ -31,6 +30,8 @@
     <a href="#conteudo" class="pular-conteudo">
         Pular para o conteúdo principal
     </a>
+
+    <!-- CABEÇALHO -->
 
     <header class="cabecalho">
         <div class="container cabecalho-conteudo">
@@ -78,6 +79,8 @@
 
     <main id="conteudo">
         <div class="container painel-layout">
+
+            <!-- MENU LATERAL -->
 
             <aside class="barra-lateral">
 
@@ -505,7 +508,9 @@
                                 </li>
 
                             </ul>
+
                             <ul id="gastos-categorias-valores" hidden></ul>
+
                             <p class="legenda-aviso" id="gastos-categorias-vazio">
                                 Os valores de cada categoria aparecerão após
                                 o primeiro registro de despesa.
@@ -517,7 +522,7 @@
 
                 </section>
 
-                <!-- HISTÓRICO -->
+                <!-- HISTÓRICO DE GASTOS -->
 
                 <section class="gastos-historico" aria-labelledby="titulo-historico">
 
@@ -535,7 +540,11 @@
 
                     </header>
 
+                    <!-- FILTROS DO HISTÓRICO -->
+
                     <form class="gastos-filtros" id="gastos-form-filtros" aria-label="Filtros do histórico">
+
+                        <!-- FILTRO POR CATEGORIA -->
 
                         <div class="gastos-campo">
 
@@ -555,6 +564,8 @@
 
                         </div>
 
+                        <!-- FILTRO POR SITUAÇÃO -->
+
                         <div class="gastos-campo">
 
                             <label for="filtro-situacao">Situação</label>
@@ -567,7 +578,56 @@
 
                         </div>
 
+                        <!-- FILTRO POR TIPO DE GASTO -->
+
+                        <div class="gastos-campo">
+
+                            <label for="filtro-tipo">Tipo de gasto</label>
+
+                            <select id="filtro-tipo" name="tipo">
+                                <option value="todos">Todos</option>
+                                <option value="fixo">Fixos</option>
+                                <option value="variavel">Variáveis</option>
+                            </select>
+
+                        </div>
+
+                        <!-- FILTRO POR MÊS -->
+
+                        <div class="gastos-campo">
+
+                            <label for="filtro-mes">Mês</label>
+
+                            <select id="filtro-mes" name="mes">
+                                <option value="01">Janeiro</option>
+                                <option value="02">Fevereiro</option>
+                                <option value="03">Março</option>
+                                <option value="04">Abril</option>
+                                <option value="05">Maio</option>
+                                <option value="06">Junho</option>
+                                <option value="07">Julho</option>
+                                <option value="08">Agosto</option>
+                                <option value="09">Setembro</option>
+                                <option value="10">Outubro</option>
+                                <option value="11">Novembro</option>
+                                <option value="12">Dezembro</option>
+                            </select>
+
+                        </div>
+
+                        <!-- FILTRO POR ANO -->
+
+                        <div class="gastos-campo">
+
+                            <label for="filtro-ano">Ano</label>
+
+                            <select id="filtro-ano" name="ano"></select>
+
+                        </div>
+
                     </form>
+
+                    <!-- TABELA DO HISTÓRICO -->
 
                     <div class="gastos-tabela-area">
 
@@ -584,13 +644,14 @@
                                     <th scope="col">Data</th>
                                     <th scope="col">Valor</th>
                                     <th scope="col">Situação</th>
+                                    <th scope="col">Ações</th>
                                 </tr>
                             </thead>
 
                             <tbody id="gastos-historico-corpo">
 
                                 <tr id="gastos-historico-vazio">
-                                    <td colspan="5" class="gastos-tabela-vazia">
+                                    <td colspan="6" class="gastos-tabela-vazia">
                                         Você ainda não registrou nenhuma despesa.
                                     </td>
                                 </tr>
@@ -777,6 +838,8 @@
 
                 </section>
 
+                <!-- DICA FINANCEIRA -->
+
                 <aside class="gastos-dica">
 
                     <span class="gastos-dica-icone" aria-hidden="true">✦</span>
@@ -805,6 +868,8 @@
 
     </main>
 
+    <!-- RODAPÉ -->
+
     <footer class="rodape">
 
         <div class="container rodape-conteudo">
@@ -816,6 +881,8 @@
         </div>
 
     </footer>
+
+    <!-- SCRIPTS -->
 
     <script type="module" src="../js/auth.js"></script>
     <script type="module" src="../js/meus-gastos.js"></script>

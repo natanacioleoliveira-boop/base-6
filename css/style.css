@@ -591,18 +591,7 @@ a:focus-visible {
 /* ========== TEXTO E FOTOGRAFIA ========== */
 
 .apresentacao-conteudo {
-    display: grid;
-
-    grid-template-columns:
-        minmax(0, 1.08fr)
-        minmax(0, 0.92fr);
-
-    align-items: center;
-
     gap: clamp(35px, 5vw, 75px);
-
-    padding-top: 78px;
-    padding-bottom: 65px;
 }
 
 
@@ -1085,12 +1074,7 @@ a:focus-visible {
     /* ========== APRESENTAÇÃO MOBILE ========== */
 
     .apresentacao-conteudo {
-        grid-template-columns: 1fr;
-
         gap: 38px;
-
-        padding-top: 55px;
-        padding-bottom: 50px;
     }
 
 
@@ -1693,27 +1677,10 @@ a:focus-visible {
    NOVO FUNDO - PÁGINA INICIAL BASE 6
 ======================================== */
 
-/* ========== IMAGEM DE FUNDO ========== */
-
 .apresentacao {
     min-height: 680px;
 
     background-color: #071b14;
-
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(7, 27, 20, 0.98) 0%,
-            rgba(7, 27, 20, 0.91) 22%,
-            rgba(7, 27, 20, 0.72) 41%,
-            rgba(7, 27, 20, 0.20) 65%,
-            rgba(7, 27, 20, 0.05) 100%
-        ),
-        url("../src/comunidade-base6.png");
-
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
 }
 
 
@@ -1753,23 +1720,10 @@ a:focus-visible {
 
 @media (max-width: 700px) {
 
-    /* ========== FUNDO NO CELULAR ========== */
+    /* ========== ALTURA NO CELULAR ========== */
 
     .apresentacao {
         min-height: 700px;
-
-       
-/* ========== IMAGEM DE FUNDO DA PÁGINA INICIAL ========== */
-
-background-image:
-    linear-gradient(
-        90deg,
-        rgba(7, 27, 20, 0.96) 0%,
-        rgba(7, 27, 20, 0.85) 30%,
-        rgba(7, 27, 20, 0.35) 55%,
-        rgba(7, 27, 20, 0.05) 100%
-    ),
-    url("../srcc/comunidade_unida_na_ladeira_brasileira.png");
     }
 
     /* ========== CONTEÚDO NO CELULAR ========== */
@@ -1824,7 +1778,6 @@ background-image:
             ),
             url("../srcc/comunidade_unida_na_ladeira_brasileira.png");
 
-        background-size: cover;
         background-position: 65% center;
     }
 

@@ -178,28 +178,9 @@
     padding: 80px 0;
 
 
-    /* IMAGEM E DEGRADÊ */
+    /* FUNDO */
 
     background-color: var(--com-fundo);
-
-    background-image:
-
-        linear-gradient(
-            0deg,
-            #071b14 0%,
-            rgba(7, 27, 20, 0) 22%
-        ),
-
-        linear-gradient(
-            90deg,
-            #071b14 0%,
-            rgba(7, 27, 20, 0.97) 22%,
-            rgba(7, 27, 20, 0.88) 38%,
-            rgba(7, 27, 20, 0.40) 65%,
-            rgba(7, 27, 20, 0.08) 100%
-        ),
-
-        url("../srcc/15f6c.png");
 
     background-size: cover;
 
@@ -1463,19 +1444,12 @@ button.comunidade-botao:not(:disabled):hover {
     display: flex;
     align-items: center;
     padding: 110px 20px 90px;
-    background-image:
-        linear-gradient(90deg, rgba(3, 20, 15, 0.92) 0%, rgba(3, 20, 15, 0.82) 40%, rgba(3, 20, 15, 0.45) 100%),
-        url("../src/aprendizado-comunitario.png");
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
     overflow: hidden;
 }
 
 .hero-comunidade-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(8, 36, 27, 0.40) 0%, rgba(12, 68, 44, 0.15) 100%);
     z-index: 1;
 }
 
@@ -1674,74 +1648,17 @@ button.comunidade-botao:not(:disabled):hover {
 .hero-comunidade {
 
     background-color: #071b14;
-
-    background-image:
-        linear-gradient(
-            90deg,
-            #071b14 0%,
-            rgba(7, 27, 20, 0.90) 25%,
-            rgba(7, 27, 20, 0.65) 45%,
-            rgba(7, 27, 20, 0.05) 100%
-        ),
-        url("../srcc/aprendizado-comunitario.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
 }
 
 .hero-comunidade-texto h1 span {
     white-space: nowrap;
 }
 
-.hero-comunidade-overlay {
-    background: none;
-}
-
-
-/* ========================================
-   RESPONSIVIDADE — TABLETS
-======================================== */
-
-@media (max-width: 1024px) {
-
-    .hero-comunidade {
-        background-position: 65% center;
-    }
-
-}
-
-
 /* ========================================
    RESPONSIVIDADE — CELULARES
 ======================================== */
 
 @media (max-width: 767px) {
-
-    .hero-comunidade {
-
-        min-height: 620px;
-
-        display: flex;
-        align-items: flex-end;
-
-        padding: 260px 16px 40px;
-
-        background-image:
-            linear-gradient(
-                to top,
-                #071b14 0%,
-                rgba(7, 27, 20, 0.98) 30%,
-                rgba(7, 27, 20, 0.80) 48%,
-                rgba(7, 27, 20, 0.10) 75%,
-                transparent 100%
-            ),
-            url("../srcc/aprendizado-comunitario.png");
-
-        background-size: cover;
-        background-position: 65% center;
-        background-repeat: no-repeat;
-    }
 
     .hero-comunidade-conteudo {
         min-width: 0;

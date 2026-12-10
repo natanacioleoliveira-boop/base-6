@@ -569,12 +569,8 @@
 
 .renda-evolucao-ilustracao {
     display: flex;
-    align-items: flex-end;
     justify-content: center;
     gap: 14px;
-    height: 165px;
-    padding: 20px;
-    border-bottom: 2px solid #afa5cb;
 }
 
 .renda-evolucao-ilustracao span {

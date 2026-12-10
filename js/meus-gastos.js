@@ -330,7 +330,7 @@ async function carregarGastos() {
         const { data, error } = await supabase
             .from("gastos")
             .select(
-                "id,user_id,descricao,categoria,tipo,valor,data,status,data_pagamento,prioridade,compra_parcelada_id,numero_parcela,total_parcelas"
+                "id,user_id,descricao,categoria,tipo,valor,data,status,data_pagamento,prioridade,compra_parcelada_id,numero_parcela,total_parcelas,recorrencia_id"
             )
             .eq("user_id", user_id)
             .order("data", { ascending: false });
@@ -385,9 +385,14 @@ function atualizarIndicadores() {
         soma(pagosMes.filter(g => g.tipo === "variavel"))
     );
 
-    $("gastos-total-pendente").textContent = moeda(
-        soma(gastos.filter(g => g.status === "previsto"))
-    );
+    // TOTAL PENDENTE APENAS DO MÊS ATUAL
+
+$("gastos-total-pendente").textContent = moeda(
+    soma(gastos.filter(g =>
+        g.status === "previsto" &&
+        (g.data || "").slice(0, 7) === mes
+    ))
+);
 
     $("gastos-periodo").textContent =
         new Intl.DateTimeFormat("pt-BR", {
@@ -434,34 +439,114 @@ function botaoAcao(texto, acao) {
 }
 
 // ==========================================
-// MOSTRAR HISTÓRICO
+// ANOS DISPONÍVEIS NO HISTÓRICO
+// ==========================================
+
+function atualizarAnosHistorico() {
+    const campo = $("filtro-ano");
+    const anoAtual = mesAtual().slice(0, 4);
+    const selecionado = campo.value || anoAtual;
+    const anos = new Set([anoAtual, selecionado]);
+
+    for (const gasto of gastos) {
+        const ano = (gasto.data || "").slice(0, 4);
+
+        if (/^\d{4}$/.test(ano)) anos.add(ano);
+    }
+
+    campo.replaceChildren();
+
+    for (const ano of [...anos].sort((a, b) => Number(b) - Number(a))) {
+        campo.add(new Option(ano, ano));
+    }
+
+    campo.value = selecionado;
+}
+
+// ==========================================
+// CRIAR LINHA DO HISTÓRICO
+// ==========================================
+
+function criarLinhaHistorico(gasto) {
+    const tr = document.createElement("tr");
+
+    celula(tr, gasto.descricao);
+    celula(tr, categorias[gasto.categoria] || gasto.categoria);
+    celula(tr, dataBR(gasto.data));
+    celula(tr, moeda(gasto.valor));
+    celula(tr, gasto.status === "pago" ? "Pago" : "Pendente");
+
+    const acoes = celula(tr, "");
+
+    if (gasto.status === "previsto") {
+
+        acoes.appendChild(botaoAcao(
+            "Marcar como pago",
+            () => marcarComoPago(gasto)
+        ));
+    }
+
+    if (!gasto.compra_parcelada_id) {
+
+        acoes.appendChild(botaoAcao(
+            "Editar",
+            () => editarGasto(gasto)
+        ));
+
+        acoes.appendChild(botaoAcao(
+            "Excluir",
+            () => excluirGasto(gasto)
+        ));
+    }
+
+    return { tr, acoes };
+}
+
+// ==========================================
+// MOSTRAR HISTÓRICO MENSAL
 // ==========================================
 
 function mostrarHistorico() {
+
+    atualizarAnosHistorico();
 
     const corpo = $("gastos-historico-corpo");
 
     corpo.replaceChildren();
 
+    // VALORES DOS FILTROS
+
     const categoria = $("filtro-categoria").value;
     const situacao = $("filtro-situacao").value;
+    const tipo = $("filtro-tipo").value;
+
+    const periodo =
+        `${$("filtro-ano").value}-${$("filtro-mes").value}`;
+
+    // FILTRAR GASTOS DO PERÍODO
 
     const filtrados = gastos.filter(g =>
+        (g.data || "").slice(0, 7) === periodo &&
         (categoria === "todas" || g.categoria === categoria) &&
+        (tipo === "todos" || g.tipo === tipo) &&
         (
             situacao === "todas" ||
-            (
-                situacao === "pendente"
-                    ? g.status === "previsto"
-                    : g.status === situacao
+            g.status === (
+                situacao === "pendente" ? "previsto" : situacao
             )
         )
     );
 
+    // HISTÓRICO SEM REGISTROS
+
     if (!filtrados.length) {
 
         const tr = document.createElement("tr");
-        const td = celula(tr, "Nenhum gasto encontrado.");
+
+        const td = celula(
+            tr,
+            "Nenhum gasto encontrado neste período."
+        );
 
         td.colSpan = 6;
         td.className = "gastos-tabela-vazia";
@@ -471,49 +556,119 @@ function mostrarHistorico() {
         return;
     }
 
+    // IDENTIFICAR RECORRÊNCIAS JÁ EXIBIDAS
+
+    const recorrenciasExibidas = new Set();
+
     for (const gasto of filtrados) {
 
-        const tr = document.createElement("tr");
+        const id = gasto.recorrencia_id;
 
-        celula(tr, gasto.descricao);
+        // EVITAR REPETIÇÃO DA MESMA CONTA
 
-        celula(
-            tr,
-            categorias[gasto.categoria] || gasto.categoria
-        );
+        if (id && recorrenciasExibidas.has(id)) continue;
 
-        celula(tr, dataBR(gasto.data));
-        celula(tr, moeda(gasto.valor));
-
-        celula(
-            tr,
-            gasto.status === "pago" ? "Pago" : "Pendente"
-        );
-
-        const acoes = celula(tr, "");
-
-        if (gasto.status === "previsto") {
-
-            acoes.appendChild(
-                botaoAcao(
-                    "Marcar como pago",
-                    () => marcarComoPago(gasto)
-                )
-            );
-        }
-
-        if (!gasto.compra_parcelada_id) {
-
-            acoes.appendChild(
-                botaoAcao("Editar", () => editarGasto(gasto))
-            );
-
-            acoes.appendChild(
-                botaoAcao("Excluir", () => excluirGasto(gasto))
-            );
-        }
+        const { tr, acoes } = criarLinhaHistorico(gasto);
 
         corpo.appendChild(tr);
+
+        // GASTOS NORMAIS CONTINUAM COMO ANTES
+
+        if (!id) continue;
+
+        recorrenciasExibidas.add(id);
+
+        // IDENTIFICAR VISUALMENTE A CONTA RECORRENTE
+
+        const etiqueta = document.createElement("small");
+
+        etiqueta.className = "gastos-recorrencia-etiqueta";
+        etiqueta.textContent = "Conta recorrente";
+
+        tr.cells[0].appendChild(etiqueta);
+
+        // BUSCAR OS DEMAIS VENCIMENTOS DA MESMA CONTA
+
+        const outros = gastos.filter(g =>
+            g.recorrencia_id === id &&
+            g.id !== gasto.id
+        );
+
+        // BOTÃO DE EXPANSÃO
+
+        const botao = document.createElement("button");
+
+        botao.type = "button";
+        botao.className = "gastos-acao gastos-expandir";
+        botao.textContent = "▾";
+
+        botao.setAttribute("aria-expanded", "false");
+
+        botao.setAttribute(
+            "aria-label",
+            `Mostrar outros vencimentos de ${gasto.descricao}`
+        );
+
+        // OS DETALHES SÃO CRIADOS SOMENTE AO EXPANDIR
+
+        let detalhes = [];
+
+        botao.addEventListener("click", () => {
+
+            const abrir =
+                botao.getAttribute("aria-expanded") === "false";
+
+            // CRIAR O HISTÓRICO DA RECORRÊNCIA
+
+            if (abrir && detalhes.length === 0) {
+
+                detalhes = outros.map(
+                    g => criarLinhaHistorico(g).tr
+                );
+
+                if (!detalhes.length) {
+
+                    const linha = document.createElement("tr");
+
+                    const td = celula(
+                        linha,
+                        "Nenhum outro vencimento registrado."
+                    );
+
+                    td.colSpan = 6;
+
+                    detalhes.push(linha);
+                }
+
+                for (const linha of detalhes) {
+                    linha.classList.add(
+                        "gastos-recorrencia-detalhe"
+                    );
+                }
+
+                tr.after(...detalhes);
+            }
+
+            // ABRIR OU FECHAR OS VENCIMENTOS
+
+            detalhes.forEach(linha => {
+                linha.hidden = !abrir;
+            });
+
+            botao.setAttribute(
+                "aria-expanded",
+                String(abrir)
+            );
+
+            botao.textContent = abrir ? "▴" : "▾";
+
+            botao.setAttribute(
+                "aria-label",
+                `${abrir ? "Ocultar" : "Mostrar"} outros vencimentos de ${gasto.descricao}`
+            );
+        });
+
+        acoes.appendChild(botao);
     }
 }
 
@@ -926,7 +1081,7 @@ $("form-conta-pendente").addEventListener(
 );
 
 // ==========================================
-// FILTROS
+// FILTROS DO HISTÓRICO
 // ==========================================
 
 $("filtro-categoria").addEventListener(
@@ -938,6 +1093,22 @@ $("filtro-situacao").addEventListener(
     "change",
     mostrarHistorico
 );
+
+// SELECIONAR O MÊS E ANO ATUAIS AUTOMATICAMENTE
+
+$("filtro-mes").value = mesAtual().slice(5);
+
+atualizarAnosHistorico();
+
+// ATIVAR FILTROS DE TIPO, MÊS E ANO
+
+for (const id of ["filtro-tipo", "filtro-mes", "filtro-ano"]) {
+
+    $(id).addEventListener(
+        "change",
+        mostrarHistorico
+    );
+}
 
 $("gastos-form-filtros").addEventListener(
     "submit",
