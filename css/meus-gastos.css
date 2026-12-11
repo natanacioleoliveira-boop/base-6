@@ -1266,6 +1266,14 @@
     background: #edf3e9;
 }
 
+.gastos-recorrencia-detalhe[data-status="pago"] {
+    background: #dff2e4;
+}
+
+.gastos-recorrencia-detalhe[data-status="pendente"] {
+    background: #fff0ce;
+}
+
 .gastos-recorrencia-detalhe td {
     font-size: 0.83rem;
 }

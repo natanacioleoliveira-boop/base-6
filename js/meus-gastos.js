@@ -322,7 +322,7 @@ async function excluirCompraParcelada(compra) {
 // CARREGAR GASTOS DO SUPABASE
 // ==========================================
 
-async function carregarGastos() {
+async function carregarGastos(opcoesHistorico) {
 
     try {
         const user_id = await obterUsuario();
@@ -340,7 +340,7 @@ async function carregarGastos() {
         gastos = data || [];
 
         atualizarIndicadores();
-        mostrarHistorico();
+        mostrarHistorico(opcoesHistorico);
         mostrarCategorias();
 
         await carregarParcelamentos();
@@ -506,11 +506,18 @@ function criarLinhaHistorico(gasto) {
 // MOSTRAR HISTÓRICO MENSAL
 // ==========================================
 
-function mostrarHistorico() {
+function mostrarHistorico({ manterExpansao = false } = {}) {
 
     atualizarAnosHistorico();
 
     const corpo = $("gastos-historico-corpo");
+    const recorrenciasAbertas = new Set();
+
+    if (manterExpansao) {
+        for (const botao of corpo.querySelectorAll('.gastos-expandir[aria-expanded="true"]')) {
+            recorrenciasAbertas.add(botao.dataset.recorrenciaId);
+        }
+    }
 
     corpo.replaceChildren();
 
@@ -600,6 +607,7 @@ function mostrarHistorico() {
 
         botao.type = "button";
         botao.className = "gastos-acao gastos-expandir";
+        botao.dataset.recorrenciaId = id;
         botao.textContent = "▾";
 
         botao.setAttribute("aria-expanded", "false");
@@ -613,7 +621,7 @@ function mostrarHistorico() {
 
         let detalhes = [];
 
-        botao.addEventListener("click", () => {
+        function alternarDetalhes() {
 
             const abrir =
                 botao.getAttribute("aria-expanded") === "false";
@@ -622,9 +630,11 @@ function mostrarHistorico() {
 
             if (abrir && detalhes.length === 0) {
 
-                detalhes = outros.map(
-                    g => criarLinhaHistorico(g).tr
-                );
+                detalhes = outros.map(g => {
+                    const { tr: linha } = criarLinhaHistorico(g);
+                    linha.dataset.status = g.status === "pago" ? "pago" : "pendente";
+                    return linha;
+                });
 
                 if (!detalhes.length) {
 
@@ -666,9 +676,15 @@ function mostrarHistorico() {
                 "aria-label",
                 `${abrir ? "Ocultar" : "Mostrar"} outros vencimentos de ${gasto.descricao}`
             );
-        });
+        }
+
+        botao.addEventListener("click", alternarDetalhes);
 
         acoes.appendChild(botao);
+
+        if (recorrenciasAbertas.has(botao.dataset.recorrenciaId)) {
+            alternarDetalhes();
+        }
     }
 }
 
@@ -676,7 +692,7 @@ function mostrarHistorico() {
 // ATUALIZAR REGISTRO NO SUPABASE
 // ==========================================
 
-async function atualizarRegistro(gasto, alteracoes) {
+async function atualizarRegistro(gasto, alteracoes, opcoesHistorico) {
 
     try {
         const user_id = await obterUsuario();
@@ -697,7 +713,7 @@ async function atualizarRegistro(gasto, alteracoes) {
             );
         }
 
-        await carregarGastos();
+        await carregarGastos(opcoesHistorico);
 
         return true;
 
@@ -725,7 +741,7 @@ async function marcarComoPago(gasto) {
     const sucesso = await atualizarRegistro(gasto, {
         status: "pago",
         data_pagamento: hojeLocal()
-    });
+    }, { manterExpansao: Boolean(gasto.recorrencia_id) });
 
     if (sucesso) {
         avisarB6("Pagamento registrado!");

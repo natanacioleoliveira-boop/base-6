@@ -2727,3 +2727,26 @@ body {
     outline-offset: 4px;
 }
 
+
+
+/* ========================================
+   NOME DO PERFIL NO CELULAR
+======================================== */
+
+@media (max-width: 420px) {
+
+    .perfil-texto {
+        display: block;
+        font-size: 0.8rem;
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .perfil-usuario {
+        padding: 6px 12px 6px 6px;
+        gap: 8px;
+    }
+
+}
