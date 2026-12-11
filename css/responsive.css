@@ -46,17 +46,11 @@
         max-width: 100%;
     }
 
-    /* MENUS */
+    /* MENU PRINCIPAL */
 
-    .menu-principal,
-    .lista-menu {
+    .menu-principal {
         flex-wrap: wrap;
         gap: 8px 14px;
-    }
-
-    .lista-menu li,
-    .lateral-link {
-        max-width: 100%;
     }
 
     /* FORMULÁRIOS */
