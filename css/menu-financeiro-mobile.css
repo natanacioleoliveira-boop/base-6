@@ -7,7 +7,7 @@
     gap: 10px;
 }
 
-.barra-lateral .lista-menu > li {
+.barra-lateral .lista-menu>li {
     display: flex;
     min-width: 0;
 }
@@ -42,27 +42,27 @@
     background: var(--verde-medio) var(--icone-menu) center / 20px no-repeat;
 }
 
-.lista-menu [href="resumo-financeiro.html"] {
+.lista-menu [href*="resumo-financeiro"] {
     --icone-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7f238' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4v16h16M9 16v-4m5 4V8m5 8V5'/%3E%3C/svg%3E");
 }
 
-.lista-menu [href="minha-renda.html"] {
+.lista-menu [href*="minha-renda"] {
     --icone-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7f238' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 9V7a2 2 0 0 0-2-2H6a3 3 0 0 0 0 6h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H6a3 3 0 0 1-3-3V8m13 7h2'/%3E%3C/svg%3E");
 }
 
-.lista-menu [href="meus-gastos.html"] {
+.lista-menu [href*="meus-gastos"] {
     --icone-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7f238' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2V3Zm4 7h6m-6 4h6'/%3E%3C/svg%3E");
 }
 
-.lista-menu [href="pra-onde-foi-minha-grana.html"] {
+.lista-menu [href*="pra-onde-foi-minha-grana"] {
     --icone-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7f238' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 3a9 9 0 1 0 10 10H11V3Zm4 0v6h6a7 7 0 0 0-6-6Z'/%3E%3C/svg%3E");
 }
 
-.lista-menu [href="contas-vencimentos.html"] {
+.lista-menu [href*="contas-vencimentos"] {
     --icone-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7f238' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4'/%3E%3C/svg%3E");
 }
 
-.lista-menu [href="minhas-metas.html"] {
+.lista-menu [href*="minhas-metas"] {
     --icone-menu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c7f238' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3C/svg%3E");
 }
 
